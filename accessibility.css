@@ -1,0 +1,10 @@
+/* Garuda Mag accessibility patch: touch targets and contrast (PageSpeed). */
+.gb-endline__tag,.gb-meta__author-link,.gb-meta__comments,.gb-meta__chip,.gb-chip,.gb-thumb-list__cat,.gb-search-overlay__chip{display:inline-flex;align-items:center;min-height:32px;padding-top:6px;padding-bottom:6px}
+.gb-endline__tag{padding-left:4px;padding-right:4px}
+.gb-meta__author-link,.gb-meta__comments{padding-left:2px;padding-right:2px}
+.gb-meta{gap:8px 12px}
+:root{--muted:#454545;--blue:#155a94;--red:#b91c0c}
+html.gb-dark{--muted:#c9c9c9}
+.gb-tabs__tab.is-active{background:#0a6b73;color:#fff}
+.gb-services-btn{background:#b91c0c;color:#fff}
+.gb-footer{color:#e8e8e8}

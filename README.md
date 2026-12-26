@@ -47,6 +47,7 @@ Actual scores vary with hosting, plugins, and content; the theme removes itself 
 - Social icons in the footer, legal links row, footer credit
 - Translation-ready, following the site language
 - Accessible: skip link, keyboard-friendly panels, visible focus, reduced-motion support
+- Touch targets at least 32px tall on tags, author and comment links, and chips; muted, link, button, tab, and footer colors meet contrast ratios (`accessibility.css` carries the patch)
 
 ## Requirements
 
