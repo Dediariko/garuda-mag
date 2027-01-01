@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main class="gb-main gb-search" id="gb-main">
+<main class="gb-main gb-search" id="gb-main" tabindex="-1">
 	<div class="gb-container">
 		<?php garuda_mag_breadcrumb(); ?>
 
@@ -26,7 +26,7 @@ get_header();
 				);
 				?>
 			</h1>
-			<?php get_search_form( array( 'gb_label' => __( 'Cari artikel lain', 'garuda-mag' ) ) ); ?>
+			<?php get_search_form( array( 'garuda_mag_label' => __( 'Cari artikel lain', 'garuda-mag' ) ) ); ?>
 		</header>
 
 		<?php if ( have_posts() ) : ?>

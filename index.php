@@ -13,8 +13,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main class="gb-main gb-index" id="gb-main">
+<main class="gb-main gb-index" id="gb-main" tabindex="-1">
 	<div class="gb-container">
+		<?php
+		$garuda_mag_index_title = get_bloginfo( 'name' );
+		if ( is_home() && ! is_front_page() ) {
+			$garuda_mag_posts_page_id = (int) get_option( 'page_for_posts' );
+			if ( $garuda_mag_posts_page_id ) {
+				$garuda_mag_index_title = get_the_title( $garuda_mag_posts_page_id );
+			}
+		}
+		?>
+		<h1 class="gb-sr-only"><?php echo esc_html( $garuda_mag_index_title ); ?></h1>
 		<?php if ( have_posts() ) : ?>
 			<div class="gb-card-grid gb-card-grid--archive">
 				<?php

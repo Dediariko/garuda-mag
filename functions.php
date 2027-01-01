@@ -15,53 +15,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GARUDA_MAG_VERSION', '1.0.112' );
+define( 'GARUDA_MAG_VERSION', '1.0.113' );
 
-/**
- * Apakah situs ini Garuda Website? Default identitas mockup (logo Garuda,
- * tombol Services, marquee SEO, kolom footer layanan) hanya dipakai di
- * host Garuda; situs lain memakai identitas situsnya sendiri (logo kustom,
- * nama, tagline, halaman, dan kategori nyata). Filter
- * 'garuda_mag_is_garuda_site' dapat memaksa nilai ini.
- */
-function garuda_mag_is_garuda_site() {
-	$host = (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST );
-	$is   = (bool) preg_match( '/(^|\.)garuda\.website$/i', $host );
-	return (bool) apply_filters( 'garuda_mag_is_garuda_site', $is );
-}
-
-/**
- * Bahasa dokumen situs (BCP 47, mis. id-ID) untuk atribut lang dan label
- * formulir komentar. Mengikuti locale situs; locale en_US adalah bawaan
- * instalasi WordPress yang kerap tidak pernah diubah pemilik situs
- * berbahasa Indonesia (tema ini berbahasa sumber Indonesia), jadi en_US
- * diperlakukan sebagai "belum diatur" dan jatuh ke id-ID. Situs yang
- * memang berbahasa Inggris dapat mengatur locale Inggris lain
- * (mis. en_GB) atau memakai filter 'garuda_mag_site_language'.
- */
-function garuda_mag_site_language() {
-	$locale = function_exists( 'get_locale' ) ? (string) get_locale() : '';
-	$lang   = str_replace( '_', '-', $locale );
-	if ( '' === $lang || 'en-US' === $lang ) {
-		$lang = 'id-ID';
-	}
-	return (string) apply_filters( 'garuda_mag_site_language', $lang );
-}
-
-/** Apakah bahasa situs Indonesia/Melayu (label formulir bahasa Indonesia). */
+/** Apakah locale situs Indonesia/Melayu (label formulir bahasa Indonesia). */
 function garuda_mag_is_indonesian() {
-	return (bool) preg_match( '/^(id|ms)(-|$)/i', garuda_mag_site_language() );
+	$locale = function_exists( 'get_locale' ) ? (string) get_locale() : '';
+	return (bool) preg_match( '/^(id|ms)(_|-|$)/i', $locale );
 }
-
-/** Atribut lang dokumen mengikuti bahasa situs, bukan en-US tetap. */
-function garuda_mag_language_attributes( $output ) {
-	$lang = garuda_mag_site_language();
-	if ( preg_match( '/\blang="[^"]*"/', $output ) ) {
-		return preg_replace( '/\blang="[^"]*"/', 'lang="' . esc_attr( $lang ) . '"', $output, 1 );
-	}
-	return trim( $output . ' lang="' . esc_attr( $lang ) . '"' );
-}
-add_filter( 'language_attributes', 'garuda_mag_language_attributes' );
 
 /**
  * Nama aksesibel tautan komentar: memuat angka komentar + judul artikel,
@@ -88,11 +48,13 @@ function garuda_mag_comments_link_label( $post_id = 0 ) {
 
 /**
  * Label formulir komentar mengikuti bahasa situs. Untuk situs Indonesia,
- * field bawaan inti (Name/Email/Website/Comment dari locale en_US)
- * diganti label Indonesia dengan markup/kelas yang sama seperti inti;
+ * field bawaan inti diganti label Indonesia dengan markup/kelas yang sama seperti inti;
  * bahasa lain memakai label inti apa adanya.
  */
 function garuda_mag_comment_form_fields( $fields ) {
+	if ( ! is_array( $fields ) ) {
+		return array();
+	}
 	if ( ! garuda_mag_is_indonesian() ) {
 		return $fields;
 	}
@@ -100,17 +62,17 @@ function garuda_mag_comment_form_fields( $fields ) {
 	$req       = (bool) get_option( 'require_name_email' );
 	$aria_req  = $req ? ' aria-required="true" required' : '';
 	$req_mark  = $req ? ' <span class="required" aria-hidden="true">*</span>' : '';
-	$fields['author'] = '<p class="comment-form-author"><label for="author">Nama' . $req_mark . '</label>'
-		. '<input id="author" name="author" type="text" value="' . esc_attr( $commenter['comment_author'] ) . '" size="30" maxlength="245" autocomplete="name"' . $aria_req . ' /></p>';
-	$fields['email'] = '<p class="comment-form-email"><label for="email">Email' . $req_mark . '</label>'
-		. '<input id="email" name="email" type="email" value="' . esc_attr( $commenter['comment_author_email'] ) . '" size="30" maxlength="100" autocomplete="email" aria-describedby="email-notes"' . $aria_req . ' /></p>';
-	$fields['url'] = '<p class="comment-form-url"><label for="url">Situs Web</label>'
-		. '<input id="url" name="url" type="url" value="' . esc_attr( $commenter['comment_author_url'] ) . '" size="30" maxlength="200" autocomplete="url" /></p>';
-	$fields['comment'] = '<p class="comment-form-comment"><label for="comment">Komentar <span class="required" aria-hidden="true">*</span></label>'
+	$fields['author'] = '<p class="comment-form-author"><label for="author">' . esc_html__( 'Nama', 'garuda-mag' ) . $req_mark . '</label>'
+		. '<input id="author" name="author" type="text" value="' . esc_attr( isset( $commenter['comment_author'] ) ? $commenter['comment_author'] : '' ) . '" size="30" maxlength="245" autocomplete="name"' . $aria_req . ' /></p>';
+	$fields['email'] = '<p class="comment-form-email"><label for="email">' . esc_html__( 'Email', 'garuda-mag' ) . $req_mark . '</label>'
+		. '<input id="email" name="email" type="email" value="' . esc_attr( isset( $commenter['comment_author_email'] ) ? $commenter['comment_author_email'] : '' ) . '" size="30" maxlength="100" autocomplete="email" aria-describedby="email-notes"' . $aria_req . ' /></p>';
+	$fields['url'] = '<p class="comment-form-url"><label for="url">' . esc_html__( 'Situs Web', 'garuda-mag' ) . '</label>'
+		. '<input id="url" name="url" type="url" value="' . esc_attr( isset( $commenter['comment_author_url'] ) ? $commenter['comment_author_url'] : '' ) . '" size="30" maxlength="200" autocomplete="url" /></p>';
+	$fields['comment'] = '<p class="comment-form-comment"><label for="comment">' . esc_html__( 'Komentar', 'garuda-mag' ) . ' <span class="required" aria-hidden="true">*</span></label>'
 		. '<textarea id="comment" name="comment" cols="45" rows="8" maxlength="65525" aria-required="true" required></textarea></p>';
 	if ( isset( $fields['cookies'] ) ) {
 		$fields['cookies'] = '<p class="comment-form-cookies-consent"><input id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" type="checkbox" value="yes" />'
-			. '<label for="wp-comment-cookies-consent">Simpan nama, email, dan situs web saya di peramban ini untuk komentar berikutnya.</label></p>';
+			. '<label for="wp-comment-cookies-consent">' . esc_html__( 'Simpan nama, email, dan situs web saya di peramban ini untuk komentar berikutnya.', 'garuda-mag' ) . '</label></p>';
 	}
 	return $fields;
 }
@@ -118,6 +80,9 @@ add_filter( 'comment_form_default_fields', 'garuda_mag_comment_form_fields' );
 
 /** Teks pendamping formulir komentar berbahasa Indonesia bila situs Indonesia. */
 function garuda_mag_comment_form_defaults( $defaults ) {
+	if ( ! is_array( $defaults ) ) {
+		return array();
+	}
 	if ( ! garuda_mag_is_indonesian() ) {
 		return $defaults;
 	}
@@ -125,11 +90,15 @@ function garuda_mag_comment_form_defaults( $defaults ) {
 	$defaults['title_reply_to']       = __( 'Balas Komentar %s', 'garuda-mag' );
 	$defaults['cancel_reply_link']    = __( 'Batalkan balasan', 'garuda-mag' );
 	$defaults['label_submit']         = __( 'Kirim Komentar', 'garuda-mag' );
-	$defaults['comment_notes_before'] = '<p class="comment-notes"><span id="email-notes">Alamat email Anda tidak akan dipublikasikan.</span> Kolom wajib ditandai <span class="required" aria-hidden="true">*</span></p>';
+	$defaults['comment_notes_before'] = '<p class="comment-notes"><span id="email-notes">' . esc_html__( 'Alamat email Anda tidak akan dipublikasikan.', 'garuda-mag' ) . '</span> ' . esc_html__( 'Kolom wajib ditandai', 'garuda-mag' ) . ' <span class="required" aria-hidden="true">*</span></p>';
 	if ( is_user_logged_in() ) {
 		$user                     = wp_get_current_user();
-		$defaults['logged_in_as'] = '<p class="logged-in-as">Masuk sebagai <a href="' . esc_url( get_edit_user_link() ) . '">'
-			. esc_html( $user->display_name ) . '</a>. <a href="' . esc_url( wp_logout_url( get_permalink() ) ) . '">Keluar?</a></p>';
+		$defaults['logged_in_as'] = '<p class="logged-in-as">' . sprintf(
+				/* translators: 1: tautan profil pengguna, 2: tautan keluar. */
+				esc_html__( 'Masuk sebagai %1$s. %2$s', 'garuda-mag' ),
+				'<a href="' . esc_url( get_edit_user_link() ) . '">' . esc_html( $user->display_name ) . '</a>',
+				'<a href="' . esc_url( wp_logout_url( get_permalink() ) ) . '">' . esc_html__( 'Keluar?', 'garuda-mag' ) . '</a>'
+			) . '</p>';
 	}
 	return $defaults;
 }
@@ -201,9 +170,9 @@ function garuda_mag_setup() {
 	);
 
 	// Ukuran gambar sesuai ukuran tampil kartu (2x untuk layar retina seperlunya).
-	add_image_size( 'garuda-card', 400, 225, true );
-	add_image_size( 'garuda-compact', 190, 190, true );
-	add_image_size( 'garuda-hero', 800, 450, true );
+	add_image_size( 'garuda-mag-card', 400, 225, true );
+	add_image_size( 'garuda-mag-compact', 190, 190, true );
+	add_image_size( 'garuda-mag-hero', 800, 450, true );
 }
 add_action( 'after_setup_theme', 'garuda_mag_setup' );
 
@@ -234,14 +203,14 @@ function garuda_mag_register_block_assets() {
 		register_block_style(
 			'core/quote',
 			array(
-				'name'  => 'garuda-accent',
-				'label' => __( 'Aksen Garuda', 'garuda-mag' ),
+				'name'  => 'garuda-mag-accent',
+				'label' => __( 'Aksen Garuda Mag', 'garuda-mag' ),
 			)
 		);
 		register_block_style(
 			'core/paragraph',
 			array(
-				'name'  => 'garuda-callout',
+				'name'  => 'garuda-mag-callout',
 				'label' => __( 'Kotak Sorotan', 'garuda-mag' ),
 			)
 		);
@@ -265,16 +234,16 @@ function garuda_mag_widgets_init() {
 	// Area widget beranda: widget wp-admin DITEMPEL sesudah isi bawaan
 	// area (seperti sidebar artikel), tidak mengganti isi bawaan;
 	// bila kosong, isi bawaan tema tampil penuh.
-	$gb_home_areas = array(
+	$garuda_mag_home_areas = array(
 		'home-left'     => __( 'Beranda — Sidebar Kiri', 'garuda-mag' ),
 		'home-right'    => __( 'Beranda — Sidebar Kanan', 'garuda-mag' ),
 		'home-sections' => __( 'Beranda — Seksi Bawah Recent Posts', 'garuda-mag' ),
 	);
-	foreach ( $gb_home_areas as $gb_area_id => $gb_area_name ) {
+	foreach ( $garuda_mag_home_areas as $garuda_mag_area_id => $garuda_mag_area_name ) {
 		register_sidebar(
 			array(
-				'name'          => $gb_area_name,
-				'id'            => $gb_area_id,
+				'name'          => $garuda_mag_area_name,
+				'id'            => $garuda_mag_area_id,
 				'description'   => __( 'Widget ditambahkan sesudah isi bawaan area ini; isi bawaan tetap tampil (tidak diganti), juga bila area kosong.', 'garuda-mag' ),
 				'before_widget' => '<section id="%1$s" class="gb-widget %2$s">',
 				'after_widget'  => '</section>',
@@ -295,20 +264,16 @@ function garuda_mag_enqueue_assets() {
 
 	// Versi enqueue = versi tema mutakhir (GARUDA_MAG_VERSION, sama
 	// dengan Version di style.css), bukan versi lama tertinggal.
-	$gb_css = file_exists( get_template_directory() . '/assets/css/main.min.css' )
-		? '/assets/css/main.min.css' : '/assets/css/main.css';
-	$gb_js  = file_exists( get_template_directory() . '/assets/js/main.min.js' )
-		? '/assets/js/main.min.js' : '/assets/js/main.js';
 	wp_enqueue_style(
 		'garuda-mag-main',
-		$uri . $gb_css,
+		$uri . '/assets/css/main.css',
 		array(),
 		GARUDA_MAG_VERSION
 	);
 
 	wp_enqueue_script(
 		'garuda-mag-main',
-		$uri . $gb_js,
+		$uri . '/assets/js/main.js',
 		array(),
 		GARUDA_MAG_VERSION,
 		array(
@@ -317,15 +282,21 @@ function garuda_mag_enqueue_assets() {
 		)
 	);
 
+	wp_localize_script(
+		'garuda-mag-main',
+		'garudaMagStrings',
+		array(
+			'loading'   => __( 'Memuat…', 'garuda-mag' ),
+			'allLoaded' => __( 'Semua artikel sudah dimuat.', 'garuda-mag' ),
+		)
+	);
+
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
 
-	// Lepas bawaan yang tidak dipakai tema.
+	// Lepas gaya tema klasik bawaan yang tidak dipakai tema ini.
 	wp_dequeue_style( 'classic-theme-styles' );
-	wp_dequeue_style( 'wp-emoji-styles' );
-	wp_dequeue_script( 'wp-emoji-release' );
-	wp_dequeue_script( 'wp-embed' );
 }
 add_action( 'wp_enqueue_scripts', 'garuda_mag_enqueue_assets', 20 );
 
@@ -333,7 +304,7 @@ add_action( 'wp_enqueue_scripts', 'garuda_mag_enqueue_assets', 20 );
 // klik harus terpasang sejak awal, kalau tidak tap pertama hanya
 // memicu pemuatan JS tertunda dan kliknya hilang.
 function garuda_mag_main_js_no_optimize( $tag, $handle ) {
-	if ( 'garuda-mag-main' === $handle && false === strpos( $tag, 'data-no-optimize' ) ) {
+	if ( in_array( $handle, array( 'garuda-mag-main', 'garuda-mag-dark-mode' ), true ) && false === strpos( $tag, 'data-no-optimize' ) ) {
 		$tag = preg_replace( '/<script\b/', '<script data-no-optimize="1"', $tag, 1 );
 	}
 	return $tag;
@@ -346,23 +317,24 @@ function garuda_mag_dequeue_block_styles() {
 }
 add_action( 'wp_print_styles', 'garuda_mag_dequeue_block_styles', 100 );
 
-// Emoji: lepas hook-nya sekalian agar tidak ada request tambahan.
-remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
-remove_action( 'wp_print_styles', 'print_emoji_styles' );
-
 /**
  * Mode gelap awal sebelum cat pertama (hindari kedip): kelas gb-dark di <html>
  * dari localStorage, atau prefers-color-scheme bila belum pernah memilih.
- * Toggle-nya sendiri ditangani assets/js/main.js ([data-gb-theme-toggle]).
+ * Didaftarkan sebagai skrip inline tanpa berkas (handle
+ * garuda-mag-dark-mode) dan di-enqueue paling awal di wp_enqueue_scripts
+ * agar tercetak di <head> sebelum gaya tema. Kelas gb-js hanya
+ * ditambahkan assets/js/main.js. Toggle ditangani main.js
+ * ([data-gb-theme-toggle]).
  */
-function garuda_mag_dark_mode_bootstrap() {
-	?>
-<script data-no-optimize="1">
-(function(){document.documentElement.classList.add('gb-js');try{var t=localStorage.getItem('gb-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('gb-dark');}}catch(e){}})();
-</script>
-	<?php
+function garuda_mag_enqueue_dark_mode_bootstrap() {
+	wp_register_script( 'garuda-mag-dark-mode', false, array(), GARUDA_MAG_VERSION, false );
+	wp_add_inline_script(
+		'garuda-mag-dark-mode',
+		"(function(){try{var t=localStorage.getItem('gb-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('gb-dark');}}catch(e){}})();"
+	);
+	wp_enqueue_script( 'garuda-mag-dark-mode' );
 }
-add_action( 'wp_head', 'garuda_mag_dark_mode_bootstrap', 1 );
+add_action( 'wp_enqueue_scripts', 'garuda_mag_enqueue_dark_mode_bootstrap', 1 );
 
 /**
  * Preload font judul Oswald + gambar LCP (hero pertama beranda / featured artikel).
@@ -387,21 +359,21 @@ function garuda_mag_preload_assets() {
 	}
 
 	$lcp_post_id = 0;
-	$lcp_size    = 'garuda-hero';
+	$lcp_size    = 'garuda-mag-hero';
 	$lcp_sizes   = '(max-width: 900px) calc(100vw - 48px), 677px';
 	if ( is_front_page() ) {
-		$gb_used = array();
-		$gb_offcanvas_args = get_term_by( 'slug', 'featured', 'post_tag' )
+		$garuda_mag_used = array();
+		$garuda_mag_offcanvas_args = get_term_by( 'slug', 'featured', 'post_tag' )
 			? array( 'tag' => 'featured' ) : array();
-		garuda_mag_fetch_posts( 5, $gb_used, $gb_offcanvas_args );
+		garuda_mag_fetch_posts( 5, $garuda_mag_used, $garuda_mag_offcanvas_args );
 		garuda_mag_fetch_posts(
 			4,
-			$gb_used,
+			$garuda_mag_used,
 			array( 'orderby' => 'comment_count', 'order' => 'DESC' )
 		);
-		$gb_recent = garuda_mag_fetch_posts( 4, $gb_used );
-		if ( ! empty( $gb_recent ) ) {
-			$lcp_post_id = $gb_recent[0]->ID;
+		$garuda_mag_recent = garuda_mag_fetch_posts( 4, $garuda_mag_used );
+		if ( ! empty( $garuda_mag_recent ) ) {
+			$lcp_post_id = $garuda_mag_recent[0]->ID;
 		}
 	} elseif ( is_singular() && has_post_thumbnail() ) {
 		$lcp_post_id = get_queried_object_id();
@@ -514,43 +486,6 @@ function garuda_mag_fetch_posts( $count, array &$used, array $args = array() ) {
 }
 
 /**
- * Pos hero beranda (8 pos): tengah besar, kiri overlay + judul-bawah,
- * kanan overlay + kompak, dan kartu horizontal di bawah kartu tengah.
- * Sumber: tag "featured" bila ada, diisi pos terbaru. Hasil di-cache statis
- * agar preload LCP (wp_head) dan front-page.php memakai pos yang sama.
- *
- * @return array{center:?WP_Post,left_overlay:?WP_Post,left_below:?WP_Post,
- *               center_horizontal:?WP_Post,right_overlay:?WP_Post,right_compact:WP_Post[],used:int[]}
- */
-function garuda_mag_hero_posts() {
-	static $hero = null;
-	if ( null !== $hero ) {
-		return $hero;
-	}
-
-	$used = array();
-	$args = array();
-	if ( get_term_by( 'slug', 'featured', 'post_tag' ) ) {
-		$args['tag'] = 'featured';
-	}
-	$posts = garuda_mag_fetch_posts( 8, $used, $args );
-	$get   = static function ( $index ) use ( $posts ) {
-		return isset( $posts[ $index ] ) ? $posts[ $index ] : null;
-	};
-
-	$hero = array(
-		'center'            => $get( 0 ),
-		'left_overlay'      => $get( 1 ),
-		'left_below'        => $get( 2 ),
-		'right_overlay'     => $get( 3 ),
-		'center_horizontal' => $get( 4 ),
-		'right_compact'     => array_slice( $posts, 5, 3 ),
-		'used'              => $used,
-	);
-	return $hero;
-}
-
-/**
  * Render satu kartu template-part untuk satu pos.
  *
  * @param WP_Post|null $post Pos yang ditampilkan.
@@ -586,23 +521,51 @@ function garuda_mag_register_latest_more_route() {
 			'methods'             => 'GET',
 			'callback'            => 'garuda_mag_latest_more',
 			'permission_callback' => '__return_true',
+			'args'                => array(
+				'exclude' => array(
+					'description'       => __( 'ID pos yang sudah tampil, pisah koma.', 'garuda-mag' ),
+					'type'              => 'string',
+					'pattern'           => '^[0-9,]*$',
+					'maxLength'         => 10000,
+					'default'           => '',
+					'sanitize_callback' => 'garuda_mag_sanitize_exclude_ids',
+				),
+				'count'   => array(
+					'description'       => __( 'Jumlah artikel berikutnya (1-12).', 'garuda-mag' ),
+					'type'              => 'integer',
+					'minimum'           => 1,
+					'maximum'           => 12,
+					'default'           => 9,
+					'sanitize_callback' => 'absint',
+				),
+			),
 		)
 	);
 }
 add_action( 'rest_api_init', 'garuda_mag_register_latest_more_route' );
 
+/** Sanitasi parameter exclude REST: hanya angka dan koma. */
+function garuda_mag_sanitize_exclude_ids( $value ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+	return (string) preg_replace( '/[^0-9,]/', '', (string) $value );
+}
+
 function garuda_mag_latest_more( WP_REST_Request $request ) {
-	$exclude = array();
-	foreach ( explode( ',', (string) $request->get_param( 'exclude' ) ) as $gb_id ) {
-		$gb_id = absint( $gb_id );
-		if ( $gb_id ) {
-			$exclude[] = $gb_id;
+	$exclude_param = $request->get_param( 'exclude' );
+	$exclude       = array();
+	foreach ( explode( ',', is_scalar( $exclude_param ) ? (string) $exclude_param : '' ) as $garuda_mag_id ) {
+		$garuda_mag_id = absint( $garuda_mag_id );
+		if ( $garuda_mag_id ) {
+			$exclude[] = $garuda_mag_id;
 		}
 		if ( count( $exclude ) >= 600 ) {
 			break;
 		}
 	}
-	$count = min( 12, max( 1, absint( $request->get_param( 'count' ) ?: 9 ) ) );
+	$count_param = $request->get_param( 'count' );
+	$count       = min( 12, max( 1, absint( is_scalar( $count_param ) && '' !== $count_param ? $count_param : 9 ) ) );
 
 	$query = new WP_Query(
 		array(
@@ -621,15 +584,15 @@ function garuda_mag_latest_more( WP_REST_Request $request ) {
 	$posts    = array_slice( $query->posts, 0, $count );
 
 	ob_start();
-	foreach ( $posts as $gb_post ) {
-		garuda_mag_render_card( $gb_post, 'card-grid', array( 'heading' => 'h3' ) );
+	foreach ( $posts as $garuda_mag_post ) {
+		garuda_mag_render_card( $garuda_mag_post, 'card-grid', array( 'heading' => 'h3' ) );
 	}
 	$html = ob_get_clean();
 
 	return rest_ensure_response(
 		array(
 			'html'     => $html,
-			'ids'      => array_map( static function ( $gb_post ) { return (int) $gb_post->ID; }, $posts ),
+			'ids'      => array_map( static function ( $garuda_mag_post ) { return (int) $garuda_mag_post->ID; }, $posts ),
 			'has_more' => $has_more,
 		)
 	);
@@ -641,12 +604,12 @@ function garuda_mag_latest_more( WP_REST_Request $request ) {
 
 /**
  * Cetak gambar utama kartu dengan width/height + loading yang benar.
- * Tanpa gambar utama: placeholder logo hitam di atas latar abu.
+ * Tanpa gambar utama: placeholder logo kustom situs di atas latar abu.
  *
  * @param string $size  Ukuran gambar terdaftar.
  * @param array  $attrs Atribut tambahan: class, loading, fetchpriority, sizes.
  */
-function garuda_mag_thumbnail( $size = 'garuda-card', array $attrs = array() ) {
+function garuda_mag_thumbnail( $size = 'garuda-mag-card', array $attrs = array() ) {
 	$class = isset( $attrs['class'] ) ? $attrs['class'] : 'gb-card__img';
 	if ( has_post_thumbnail() ) {
 		$img_attrs = array(
@@ -657,16 +620,16 @@ function garuda_mag_thumbnail( $size = 'garuda-card', array $attrs = array() ) {
 		if ( ! empty( $attrs['fetchpriority'] ) ) {
 			$img_attrs['fetchpriority'] = $attrs['fetchpriority'];
 		}
+		if ( isset( $attrs['alt'] ) ) {
+			$img_attrs['alt'] = $attrs['alt'];
+		}
 		if ( ! empty( $attrs['sizes'] ) ) {
 			$img_attrs['sizes'] = $attrs['sizes'];
 		}
 		the_post_thumbnail( $size, $img_attrs );
 		return;
 	}
-	// Host Garuda: placeholder logo hitam tema; situs lain: logo kustom situs.
-	$placeholder_logo = garuda_mag_is_garuda_site()
-		? get_template_directory_uri() . '/assets/img/logo-garuda-hitam.webp'
-		: garuda_mag_custom_logo_url();
+	$placeholder_logo = garuda_mag_custom_logo_url();
 	if ( $placeholder_logo ) {
 		printf(
 			'<span class="gb-card__placeholder" aria-hidden="true"><img class="gb-card__placeholder-logo" src="%s" alt="" width="165" height="36" loading="lazy" decoding="async"></span>',
@@ -687,22 +650,25 @@ function garuda_mag_date_id( $post_id = 0 ) {
 		return get_the_date( 'j F Y', $post_id );
 	}
 	$months = array(
-		1  => 'Januari',
-		2  => 'Februari',
-		3  => 'Maret',
-		4  => 'April',
-		5  => 'Mei',
-		6  => 'Juni',
-		7  => 'Juli',
-		8  => 'Agustus',
-		9  => 'September',
-		10 => 'Oktober',
-		11 => 'November',
-		12 => 'Desember',
+		1  => __( 'Januari', 'garuda-mag' ),
+		2  => __( 'Februari', 'garuda-mag' ),
+		3  => __( 'Maret', 'garuda-mag' ),
+		4  => __( 'April', 'garuda-mag' ),
+		5  => __( 'Mei', 'garuda-mag' ),
+		6  => __( 'Juni', 'garuda-mag' ),
+		7  => __( 'Juli', 'garuda-mag' ),
+		8  => __( 'Agustus', 'garuda-mag' ),
+		9  => __( 'September', 'garuda-mag' ),
+		10 => __( 'Oktober', 'garuda-mag' ),
+		11 => __( 'November', 'garuda-mag' ),
+		12 => __( 'Desember', 'garuda-mag' ),
 	);
 	$day   = (int) get_the_date( 'j', $post_id );
 	$month = (int) get_the_date( 'n', $post_id );
 	$year  = get_the_date( 'Y', $post_id );
+	if ( ! isset( $months[ $month ] ) ) {
+		return get_the_date( 'j F Y', $post_id );
+	}
 	return $day . ' ' . $months[ $month ] . ' ' . $year;
 }
 
@@ -712,22 +678,25 @@ function garuda_mag_modified_date_id( $post_id = 0 ) {
 		return get_the_modified_date( 'j F Y', $post_id );
 	}
 	$months = array(
-		1  => 'Januari',
-		2  => 'Februari',
-		3  => 'Maret',
-		4  => 'April',
-		5  => 'Mei',
-		6  => 'Juni',
-		7  => 'Juli',
-		8  => 'Agustus',
-		9  => 'September',
-		10 => 'Oktober',
-		11 => 'November',
-		12 => 'Desember',
+		1  => __( 'Januari', 'garuda-mag' ),
+		2  => __( 'Februari', 'garuda-mag' ),
+		3  => __( 'Maret', 'garuda-mag' ),
+		4  => __( 'April', 'garuda-mag' ),
+		5  => __( 'Mei', 'garuda-mag' ),
+		6  => __( 'Juni', 'garuda-mag' ),
+		7  => __( 'Juli', 'garuda-mag' ),
+		8  => __( 'Agustus', 'garuda-mag' ),
+		9  => __( 'September', 'garuda-mag' ),
+		10 => __( 'Oktober', 'garuda-mag' ),
+		11 => __( 'November', 'garuda-mag' ),
+		12 => __( 'Desember', 'garuda-mag' ),
 	);
 	$day   = (int) get_the_modified_date( 'j', $post_id );
 	$month = (int) get_the_modified_date( 'n', $post_id );
 	$year  = get_the_modified_date( 'Y', $post_id );
+	if ( ! isset( $months[ $month ] ) ) {
+		return get_the_modified_date( 'j F Y', $post_id );
+	}
 	return $day . ' ' . $months[ $month ] . ' ' . $year;
 }
 
@@ -764,9 +733,10 @@ function garuda_mag_breadcrumb() {
 	if ( is_singular( 'post' ) ) {
 		$categories = get_the_category();
 		if ( ! empty( $categories ) ) {
-			$items[] = array(
+			$category_url = get_category_link( $categories[0]->term_id );
+			$items[]      = array(
 				'label' => $categories[0]->name,
-				'url'   => get_category_link( $categories[0]->term_id ),
+				'url'   => is_wp_error( $category_url ) ? '' : $category_url,
 			);
 		}
 		$items[] = array(
@@ -833,7 +803,7 @@ function garuda_mag_breadcrumb() {
  * Apakah satu elemen pembuka adalah kotak semat/motion/FAQ yang heading
  * di dalamnya bukan struktur artikel (tidak masuk Daftar Isi):
  * pd-embed + kontainer Penjelajah Data (kelas pd-*), wp-block-embed dan
- * pembungkus iframe/embed/motion lain, kotak FAQ/akordeon, TOC plugin,
+ * pembungkus iframe/embed/motion lain, kotak FAQ/akordeon, TOC tema,
  * kotak bio penulis, serta script/style/textarea/pre/code/iframe.
  *
  * @param string $tag   Nama tag huruf kecil.
@@ -856,7 +826,7 @@ function garuda_mag_is_embed_container( $tag, $attrs ) {
 	}
 	// Token kelas/id: pd-*, *embed*, *motion*, *faq*, akordeon, TOC/bio plugin.
 	return (bool) preg_match(
-		'/(?:^|[\s_-])(?:pd-|wp-block-embed|sseo-toc|gb-toc|saboxplugin|author-box)|embed|motion|faq|accordion/i',
+		'/(?:^|[\s_-])(?:pd-|wp-block-embed|gb-toc|author-box)|embed|motion|faq|accordion/i',
 		$haystack
 	);
 }
@@ -888,6 +858,7 @@ function garuda_mag_is_faq_heading( $text ) {
  * @return string Konten dengan id heading.
  */
 function garuda_mag_add_heading_ids( $content ) {
+	$content = (string) $content;
 	// Syaratnya cukup singular: single.php memanggil apply_filters manual
 	// sebelum TOC dicetak, di luar loop utama.
 	if ( ! is_singular() ) {
@@ -1012,27 +983,17 @@ function garuda_mag_toc_items() {
 }
 
 /* -------------------------------------------------------------------------
- * Menu: walker dengan tombol chevron + fallback daftar mockup
+ * Menu: walker dengan tombol chevron + fallback generik
  * ---------------------------------------------------------------------- */
 
 /**
  * Walker menu: menambah tombol chevron untuk item ber-submenu
  * (dipakai JS untuk membuka/tutup submenu di panel mobile).
  */
-class Garuda_Blog_Nav_Walker extends Walker_Nav_Menu {
+class Garuda_Mag_Nav_Walker extends Walker_Nav_Menu {
 	public function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
-		// Item News/root disembunyikan CSS di nav desktop saja
-		// (.gb-nav .gb-menu-desktop-hide); di panel mobile tetap tampil.
-		$gb_url  = trailingslashit( trim( (string) $item->url ) );
-		$gb_host = (string) wp_parse_url( $gb_url, PHP_URL_HOST );
-		$gb_path = (string) wp_parse_url( $gb_url, PHP_URL_PATH );
-		if ( garuda_mag_is_garuda_site()
-			&& ( preg_match( '#/category/news/$#', $gb_url )
-				|| ( preg_match( '/(^|\.)garuda\.website$/i', $gb_host ) && '/' === $gb_path ) ) ) {
-			$item->classes[] = 'gb-menu-desktop-hide';
-		}
 		parent::start_el( $output, $item, $depth, $args, $id );
-		if ( in_array( 'menu-item-has-children', (array) $item->classes, true ) ) {
+		if ( isset( $item->classes ) && is_array( $item->classes ) && in_array( 'menu-item-has-children', $item->classes, true ) ) {
 			$output .= '<button type="button" class="gb-submenu-toggle" aria-expanded="false" aria-label="'
 				. esc_attr(
 					sprintf(
@@ -1047,129 +1008,54 @@ class Garuda_Blog_Nav_Walker extends Walker_Nav_Menu {
 }
 
 /**
- * Daftar menu utama bawaan sesuai mockup, dipakai bila menu "primary"
- * belum diatur di wp-admin. Chevron tampil untuk semua kecuali Website & News.
+ * Daftar menu utama bawaan generik, dipakai bila menu "primary"
+ * belum diatur di wp-admin: Home, kategori situs yang berisi pos,
+ * lalu halaman teratas. Filter 'garuda_mag_primary_fallback_items'
+ * dapat mengganti daftarnya (tiap item array(label, url, chevron)).
  *
  * @return array<int,array{label:string,url:string,chevron:bool}>
  */
 function garuda_mag_primary_fallback_items() {
-	if ( ! garuda_mag_is_garuda_site() ) {
-		$items = array( array( __( 'Home', 'garuda-mag' ), '/', false ) );
-		foreach ( get_categories( array( 'hide_empty' => true, 'number' => 8 ) ) as $category ) {
-			if ( $category->count > 0 && count( $items ) < 5 ) {
-				$items[] = array( $category->name, get_category_link( $category->term_id ), false );
+	$items      = array( array( __( 'Home', 'garuda-mag' ), '/', false ) );
+	$categories = get_categories( array( 'hide_empty' => true, 'number' => 8 ) );
+	if ( is_array( $categories ) ) {
+		foreach ( $categories as $category ) {
+			if ( count( $items ) >= 5 ) {
+				break;
+			}
+			$category_url = get_category_link( $category->term_id );
+			if ( $category->count > 0 && ! is_wp_error( $category_url ) ) {
+				$items[] = array( $category->name, $category_url, false );
 			}
 		}
-		foreach ( get_pages( array( 'number' => 3, 'sort_column' => 'menu_order' ) ) as $page ) {
-			$items[] = array( get_the_title( $page ), get_permalink( $page ), false );
+	}
+	$pages = get_pages( array( 'number' => 3, 'sort_column' => 'menu_order' ) );
+	if ( is_array( $pages ) ) {
+		foreach ( $pages as $page ) {
+			$page_url = get_permalink( $page );
+			if ( $page_url && ! is_wp_error( $page_url ) ) {
+				$items[] = array( get_the_title( $page ), $page_url, false );
+			}
 		}
-		$items = apply_filters( 'garuda_mag_primary_fallback_items', $items );
-		return array_map(
-			static function ( $item ) {
-				return array(
-					'label'   => $item[0],
-					'url'     => preg_match( '#^https?://#', $item[1] ) ? $item[1] : home_url( $item[1] ),
-					'chevron' => ! empty( $item[2] ),
-				);
-			},
-			$items
+	}
+	$items = apply_filters( 'garuda_mag_primary_fallback_items', $items );
+	if ( ! is_array( $items ) ) {
+		return array();
+	}
+	$fallback = array();
+	foreach ( $items as $item ) {
+		if ( ! is_array( $item ) || ! isset( $item[0], $item[1] )
+			|| ! is_scalar( $item[0] ) || ! is_scalar( $item[1] ) ) {
+			continue;
+		}
+		$url = (string) $item[1];
+		$fallback[] = array(
+			'label'   => (string) $item[0],
+			'url'     => preg_match( '#^https?://#', $url ) ? $url : home_url( $url ),
+			'chevron' => ! empty( $item[2] ),
 		);
 	}
-	$items = array(
-		array( 'Home', '/', true ),
-		array( 'SEO', '/seo/', true ),
-		array( 'Link Building', '/link-building/', true ),
-		array( 'Website', '/website/', false ),
-		array( 'Bisnis', '/bisnis/', true ),
-		array( 'Marketing', '/marketing/', true ),
-		array( 'Writing', '/writing/', true ),
-		array( 'News', '/news/', false ),
-	);
-	$items = apply_filters( 'garuda_mag_primary_fallback_items', $items );
-
-	return array_map(
-		static function ( $item ) {
-			return array(
-				'label'   => $item[0],
-				'url'     => home_url( $item[1] ),
-				'chevron' => ! empty( $item[2] ),
-			);
-		},
-		$items
-	);
-}
-
-/**
- * Item baris atas header desktop Garuda:
- * News lalu layanan; Home di baris bawah sesudah logo. Baris bawah
- * header adalah logo + Home + kategori utama blog, rapat ke logo.
- * Panel mobile tetap menu utama utuh.
- *
- * @return array<int,array{label:string,url:string}>
- */
-function garuda_mag_topbar_items() {
-	$news_term = get_term_by( 'slug', 'news', 'category' );
-	$items     = array(
-		array(
-			'label' => __( 'News', 'garuda-mag' ),
-			'url'   => $news_term ? get_category_link( $news_term ) : home_url( '/category/news/' ),
-		),
-		array(
-			'label' => __( 'Jasa SEO', 'garuda-mag' ),
-			'url'   => 'https://www.garuda.website/jasa-seo/',
-		),
-		array(
-			'label' => __( 'Jasa Backlink', 'garuda-mag' ),
-			'url'   => 'https://www.garuda.website/backlink/',
-		),
-		array(
-			'label' => __( 'Jasa Web', 'garuda-mag' ),
-			'url'   => 'https://www.garuda.website/jasa-web/',
-		),
-		array(
-			'label' => __( 'Jasa Iklan', 'garuda-mag' ),
-			'url'   => 'https://www.garuda.website/jasa-iklan-facebook-ads/',
-		),
-		array(
-			'label' => __( 'Content Writer', 'garuda-mag' ),
-			'url'   => 'https://www.garuda.website/content-writer/',
-		),
-	);
-	return apply_filters( 'garuda_mag_topbar_items', $items );
-}
-
-/**
- * Baris bawah header desktop Garuda: Home sesudah logo lalu
- * kategori utama blog. News dan tautan root
- * Garuda SEO tidak diulang di sana. Hanya menu desktop
- * (gb-menu-primary); panel mobile tidak disentuh.
- *
- * @param array    $items Item menu terurut.
- * @param stdClass $args  Argumen wp_nav_menu.
- * @return array
- */
-function garuda_mag_desktop_menu_categories_only( $items, $args ) {
-	if ( empty( $args->menu_id ) || 'gb-menu-primary' !== $args->menu_id || ! garuda_mag_is_garuda_site() ) {
-		return $items;
-	}
-	return array_values(
-		array_filter(
-			$items,
-			static function ( $item ) {
-				// Tanpa cek parent: item yatim (parent terhapus) dirender
-				// walker sebagai tingkat atas, jadi saring semua kedalaman.
-				// Home dipertahankan: ia item pertama baris bawah.
-				$url = trailingslashit( trim( (string) $item->url ) );
-				// Tautan root www.garuda.website (item "Garuda SEO") bukan kategori.
-				$host = (string) wp_parse_url( $url, PHP_URL_HOST );
-				$path = (string) wp_parse_url( $url, PHP_URL_PATH );
-				if ( preg_match( '/(^|\.)garuda\.website$/i', $host ) && '/' === $path ) {
-					return false;
-				}
-				return ! preg_match( '#/category/news/$#', $url );
-			}
-		)
-	);
+	return $fallback;
 }
 
 /**
@@ -1182,14 +1068,14 @@ function garuda_mag_primary_menu( $variant = 'desktop' ) {
 	$list_class = $is_mobile ? 'gb-offcanvas__list' : 'gb-nav__list';
 
 	if ( has_nav_menu( 'primary' ) ) {
-		$gb_menu_html = wp_nav_menu(
+		$garuda_mag_menu_html = wp_nav_menu(
 			array(
 				'theme_location' => 'primary',
 				'container'      => false,
 				'menu_class'     => $list_class,
 				'menu_id'        => $is_mobile ? 'gb-menu-mobile' : 'gb-menu-primary',
 				'depth'          => 0, // 0 = semua kedalaman; submenu bertingkat tidak terpotong diam-diam.
-				'walker'         => new Garuda_Blog_Nav_Walker(),
+				'walker'         => new Garuda_Mag_Nav_Walker(),
 				'fallback_cb'    => false,
 				'echo'           => false,
 			)
@@ -1197,21 +1083,21 @@ function garuda_mag_primary_menu( $variant = 'desktop' ) {
 		if ( $is_mobile ) {
 			// Menu panel adalah salinan server-side menu desktop:
 			// buang id item agar tidak ada id duplikat di satu halaman.
-			$gb_menu_html = preg_replace( '/\s+id="menu-item-\d+"/', '', (string) $gb_menu_html );
+			$garuda_mag_menu_html = preg_replace( '/\s+id="menu-item-\d+"/', '', (string) $garuda_mag_menu_html );
 		}
-		echo $gb_menu_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup wp_nav_menu.
+		echo $garuda_mag_menu_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup wp_nav_menu.
 		return;
 	}
 
 	echo '<ul class="' . esc_attr( $list_class ) . '">';
 	foreach ( garuda_mag_primary_fallback_items() as $item ) {
-		$classes = 'menu-item' . ( $item['chevron'] ? ' menu-item-has-children' : '' );
-		if ( garuda_mag_is_garuda_site() && 'News' === $item['label'] ) {
-			$classes .= ' gb-menu-desktop-hide';
+		if ( ! is_array( $item ) || ! isset( $item['label'], $item['url'] ) ) {
+			continue;
 		}
+		$classes = 'menu-item' . ( ! empty( $item['chevron'] ) ? ' menu-item-has-children' : '' );
 		echo '<li class="' . esc_attr( $classes ) . '">';
 		printf( '<a href="%s">%s</a>', esc_url( $item['url'] ), esc_html( $item['label'] ) );
-		if ( $item['chevron'] ) {
+		if ( ! empty( $item['chevron'] ) ) {
 			echo '<span class="gb-submenu-toggle gb-submenu-toggle--decor" aria-hidden="true">'
 				. '<svg class="gb-submenu-toggle__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>';
 		}
@@ -1357,13 +1243,13 @@ function garuda_mag_related_posts( $count = 6 ) {
 
 	// Kolam kandidat dari tiga jalur, tanpa duplikat, tanpa pos saat ini,
 	// tanpa Previous/Next dan pos yang sudah tampil di header.
-	$gb_exclude_ids = array_merge( array( $current_id ), garuda_mag_page_used_ids() );
-	foreach ( array( get_previous_post(), get_next_post() ) as $gb_nav_post ) {
-		if ( $gb_nav_post ) {
-			$gb_exclude_ids[] = $gb_nav_post->ID;
+	$garuda_mag_exclude_ids = array_merge( array( $current_id ), garuda_mag_page_used_ids() );
+	foreach ( array( get_previous_post(), get_next_post() ) as $garuda_mag_nav_post ) {
+		if ( $garuda_mag_nav_post ) {
+			$garuda_mag_exclude_ids[] = $garuda_mag_nav_post->ID;
 		}
 	}
-	$gb_exclude_ids = array_values( array_unique( array_map( 'intval', $gb_exclude_ids ) ) );
+	$garuda_mag_exclude_ids = array_values( array_unique( array_map( 'intval', $garuda_mag_exclude_ids ) ) );
 	$pool    = array();
 	$queries = array();
 	if ( $tag_ids ) {
@@ -1386,7 +1272,7 @@ function garuda_mag_related_posts( $count = 6 ) {
 					'post_status'         => 'publish',
 					'ignore_sticky_posts' => true,
 					'no_found_rows'       => true,
-					'post__not_in'        => $gb_exclude_ids,
+					'post__not_in'        => $garuda_mag_exclude_ids,
 				),
 				$query_args
 			)
@@ -1442,7 +1328,7 @@ function garuda_mag_related_posts( $count = 6 ) {
 		array_slice( $scored, 0, $count )
 	);
 	if ( count( $posts ) < $count ) {
-		$used  = array_merge( $gb_exclude_ids, wp_list_pluck( $posts, 'ID' ) );
+		$used  = array_merge( $garuda_mag_exclude_ids, wp_list_pluck( $posts, 'ID' ) );
 		$fill_args = $cat_ids ? array( 'category__in' => $cat_ids ) : array();
 		$posts = array_merge(
 			$posts,
@@ -1501,9 +1387,9 @@ function garuda_mag_article_bottom_sections() {
 	$current_id = get_the_ID();
 	// Previous/Next + header sudah tampil: jangan diulang seksi bawah.
 	$used = array_merge( array( $current_id ), garuda_mag_page_used_ids() );
-	foreach ( array( get_previous_post(), get_next_post() ) as $gb_nav_post ) {
-		if ( $gb_nav_post ) {
-			$used[] = $gb_nav_post->ID;
+	foreach ( array( get_previous_post(), get_next_post() ) as $garuda_mag_nav_post ) {
+		if ( $garuda_mag_nav_post ) {
+			$used[] = $garuda_mag_nav_post->ID;
 		}
 	}
 	$used = array_values( array_unique( array_map( 'intval', $used ) ) );
@@ -1708,6 +1594,7 @@ function garuda_mag_annotate_tag( $tag, $attrs, $class, $style_append = '' ) {
  * sudah ada tidak dianotasi ulang).
  */
 function garuda_mag_responsive_embeds( $content ) {
+	$content = (string) $content;
 	if ( false === stripos( $content, '<iframe' ) && false === stripos( $content, '<video' ) ) {
 		return $content;
 	}
@@ -1855,6 +1742,7 @@ add_filter( 'the_content', 'garuda_mag_responsive_embeds', 30 );
  * fetchpriority high, atau di dalam embed/motion tidak disentuh.
  */
 function garuda_mag_content_images( $content ) {
+	$content = (string) $content;
 	if ( false === stripos( $content, '<img' ) ) {
 		return $content;
 	}
@@ -1921,17 +1809,6 @@ function garuda_mag_content_images( $content ) {
 add_filter( 'the_content', 'garuda_mag_content_images', 25 );
 
 /**
- * Satu Daftar Isi saja: TOC otomatis tema yang tampil.
- * Nav Table of Contents dari plugin SEO (sseo-toc) dibuang dari keluaran
- * isi artikel di server, tanpa mengubah isi tersimpan. Rollback: hapus
- * filter ini (dan aturan CSS .sseo-toc) lalu aktifkan lagi fitur plugin.
- */
-function garuda_mag_strip_plugin_toc( $content ) {
-	return preg_replace( '#<nav class="sseo-toc">.*?</nav>#s', '', $content );
-}
-add_filter( 'the_content', 'garuda_mag_strip_plugin_toc', 999 );
-
-/**
  * Label aksesibel textarea kotak semat readonly di isi artikel:
  * PageSpeed menandai "Form elements do not have associated labels"
  * untuk kotak semat infografik (tombol "Salin kode semat") maupun
@@ -1940,6 +1817,7 @@ add_filter( 'the_content', 'garuda_mag_strip_plugin_toc', 999 );
  * berlabel (aria-label/aria-labelledby/label for=id) tidak disentuh.
  */
 function garuda_mag_label_embed_textarea( $content ) {
+	$content = (string) $content;
 	if ( false === stripos( $content, '<textarea' ) ) {
 		return $content;
 	}
@@ -1965,142 +1843,22 @@ function garuda_mag_label_embed_textarea( $content ) {
 add_filter( 'the_content', 'garuda_mag_label_embed_textarea', 1000 );
 
 /**
- * Kotak bio penulis (plugin Simple Author Box, .saboxplugin-wrap) dicabut
- * dari akhir isi artikel agar single.php dapat mencetaknya di bawah tombol
- * Tambah Komentar (template-parts/article-bottom.php), sebelum formulir
- * komentar. Isi tersimpan tidak diubah; bila markup plugin berubah dan
- * ekstraksi gagal, isi dikembalikan utuh dan main.js memindahkan nodenya.
- *
- * @param string $content Isi artikel tersaring the_content (diubah di tempat).
- * @return string HTML kotak bio, atau string kosong bila tidak ada.
- */
-function garuda_mag_extract_author_box( &$content ) {
-	$start = stripos( $content, '<div class="saboxplugin-wrap"' );
-	if ( false === $start ) {
-		return '';
-	}
-	// Pindai penyeimbang <div>/</div> dari awal kotak bio.
-	$depth = 0;
-	$pos   = $start;
-	$len   = strlen( $content );
-	while ( $pos < $len ) {
-		$open  = stripos( $content, '<div', $pos );
-		$close = stripos( $content, '</div>', $pos );
-		if ( false === $close ) {
-			return '';
-		}
-		if ( false !== $open && $open < $close ) {
-			++$depth;
-			$pos = $open + 4;
-		} else {
-			--$depth;
-			$pos = $close + 6;
-			if ( 0 === $depth ) {
-				$box     = substr( $content, $start, $pos - $start );
-				$content = substr( $content, 0, $start ) . substr( $content, $pos );
-				return $box;
-			}
-		}
-	}
-	return '';
-}
-
-/* -------------------------------------------------------------------------
- * Kualitas gambar kartu q75 (Garuda Mag 1.0.40): hanya turunan ukuran tema garuda-card/compact/hero
- * yang dibuat ulang pada kualitas 75. Gambar asli/unggulan dan
- * ukuran isi (medium/large/content) TIDAK disentuh. Filter kualitas
- * WordPress tidak menerima nama ukuran, jadi filter dipasang hanya
- * sesaat selama pembuatan turunan kartu lalu dilepas lagi.
- * ---------------------------------------------------------------------- */
-
-function garuda_mag_card_quality() {
-	return 75;
-}
-
-function garuda_mag_make_card_size( $file, $size_name, $sizes ) {
-	if ( empty( $sizes[ $size_name ] ) ) {
-		return false;
-	}
-	$size = $sizes[ $size_name ];
-	add_filter( 'jpeg_quality', 'garuda_mag_card_quality', 99 );
-	add_filter( 'wp_editor_set_quality', 'garuda_mag_card_quality', 99 );
-	$result = image_make_intermediate_size(
-		$file,
-		(int) $size['width'],
-		(int) $size['height'],
-		! empty( $size['crop'] )
-	);
-	remove_filter( 'jpeg_quality', 'garuda_mag_card_quality', 99 );
-	remove_filter( 'wp_editor_set_quality', 'garuda_mag_card_quality', 99 );
-	return $result;
-}
-
-/**
- * Unggahan baru: turunan kartu yang dibuat WordPress pada kualitas
- * bawaan dibuat ulang q75; ukuran lain dan berkas asli tetap utuh.
- */
-function garuda_mag_card_quality_on_upload( $metadata, $attachment_id ) {
-	if ( ! is_array( $metadata ) || empty( $metadata['sizes'] ) || ! is_array( $metadata['sizes'] ) ) {
-		return $metadata;
-	}
-	$wanted = array( 'garuda-card', 'garuda-compact', 'garuda-hero' );
-	$has    = false;
-	foreach ( $wanted as $size_name ) {
-		if ( ! empty( $metadata['sizes'][ $size_name ]['file'] ) ) {
-			$has = true;
-			break;
-		}
-	}
-	if ( ! $has ) {
-		return $metadata;
-	}
-	$file = get_attached_file( $attachment_id );
-	if ( ! $file || ! file_exists( $file ) ) {
-		return $metadata;
-	}
-	$sizes = wp_get_registered_image_subsizes();
-	foreach ( $wanted as $size_name ) {
-		if ( empty( $metadata['sizes'][ $size_name ]['file'] ) ) {
-			continue;
-		}
-		$result = garuda_mag_make_card_size( $file, $size_name, $sizes );
-		if ( $result && ! empty( $result['file'] ) ) {
-			$metadata['sizes'][ $size_name ] = $result;
-		}
-	}
-	return $metadata;
-}
-add_filter( 'wp_generate_attachment_metadata', 'garuda_mag_card_quality_on_upload', 20, 2 );
-
-/**
- * Kategori dua seksi sidebar kanan bernomor: pengaturan per situs,
- * tidak dikunci di tema. Bawaan:
- * news,algoritma. Situs menyesuaikan lewat Customizer
- * (Garuda Mag > Sidebar Kanan) atau opsi REST
- * garuda_random_right_categories, mis. berita,statistik.
+ * Kategori dua seksi sidebar kanan bernomor: pengaturan per situs
+ * lewat Customizer saja (Garuda Mag > Sidebar Kanan), opsi
+ * garuda_mag_random_right_categories, mis. berita,statistik.
+ * Kosong berarti belum diatur (template memakai kategori situs).
  */
 function garuda_mag_sanitize_category_slugs( $value ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
 	$slugs = array_filter( array_map( 'sanitize_title', explode( ',', (string) $value ) ) );
 	return implode( ',', array_unique( $slugs ) );
 }
 
-function garuda_mag_register_random_right_setting() {
-	register_setting(
-		'general',
-		'garuda_random_right_categories',
-		array(
-			'type'              => 'string',
-			'default'           => 'news,algoritma',
-			'sanitize_callback' => 'garuda_mag_sanitize_category_slugs',
-			'show_in_rest'      => true,
-		)
-	);
-}
-add_action( 'init', 'garuda_mag_register_random_right_setting' );
-
 function garuda_mag_random_right_customizer( $wp_customize ) {
 	$wp_customize->add_section(
-		'garuda_sidebar_kanan',
+		'garuda_mag_sidebar_kanan',
 		array(
 			'title'       => __( 'Garuda Mag: Sidebar Kanan', 'garuda-mag' ),
 			'description' => __( 'Dua kategori seksi sidebar kanan beranda (tab pilihan), per situs.', 'garuda-mag' ),
@@ -2108,20 +1866,20 @@ function garuda_mag_random_right_customizer( $wp_customize ) {
 		)
 	);
 	$wp_customize->add_setting(
-		'garuda_random_right_categories',
+		'garuda_mag_random_right_categories',
 		array(
 			'type'              => 'option',
-			'default'           => 'news,algoritma',
+			'default'           => '',
 			'sanitize_callback' => 'garuda_mag_sanitize_category_slugs',
 			'capability'        => 'edit_theme_options',
 		)
 	);
 	$wp_customize->add_control(
-		'garuda_random_right_categories',
+		'garuda_mag_random_right_categories',
 		array(
-			'section'     => 'garuda_sidebar_kanan',
+			'section'     => 'garuda_mag_sidebar_kanan',
 			'label'       => __( 'Slug kategori sidebar kanan (pisah koma, dua pertama jadi tab)', 'garuda-mag' ),
-			'description' => __( 'Contoh: news,algoritma.', 'garuda-mag' ),
+			'description' => __( 'Contoh: berita,statistik. Kosongkan untuk kategori situs.', 'garuda-mag' ),
 			'type'        => 'text',
 		)
 	);
@@ -2130,45 +1888,12 @@ add_action( 'customize_register', 'garuda_mag_random_right_customizer' );
 
 /** Daftar slug kategori seksi sidebar kanan situs ini. */
 function garuda_mag_random_right_category_slugs() {
-	$value = garuda_mag_sanitize_category_slugs( get_option( 'garuda_random_right_categories', 'news,algoritma' ) );
-	if ( '' === $value ) {
-		$value = 'news,algoritma';
-	}
-	return explode( ',', $value );
+	$value = garuda_mag_sanitize_category_slugs( get_option( 'garuda_mag_random_right_categories', '' ) );
+	return '' === $value ? array() : explode( ',', $value );
 }
 
-/* Seksi Top of the Week: bila markup daftar bernomor belum membawa
-   thumbnail, sisipkan thumbnail artikelnya agar baris tetap seimbang. */
-add_action('template_redirect', function () {
-    if (is_admin() || (!is_front_page() && !is_home())) {
-        return;
-    }
-    ob_start(function ($html) {
-        if (strpos($html, 'gb-section--top-week') === false || strpos($html, 'class="gb-top-week__media"') !== false) {
-            return $html;
-        }
-        $pattern = '/(<li class="gb-numbered-list__item">\s*)(<span class="gb-numbered-list__number"[^>]*>\d+<\/span>)((?:(?!<\/li>).)*?<a class="gb-numbered-list__title-link" href="([^"]+)">)/s';
-        return preg_replace_callback($pattern, function ($m) {
-            $url = html_entity_decode($m[4], ENT_QUOTES, 'UTF-8');
-            $post_id = url_to_postid($url);
-            if (!$post_id || !has_post_thumbnail($post_id)) {
-                return $m[0];
-            }
-            $thumb_id = get_post_thumbnail_id($post_id);
-            $src = wp_get_attachment_image_url($thumb_id, 'full');
-            if (!$src) {
-                return $m[0];
-            }
-            $alt = get_post_meta($thumb_id, '_wp_attachment_image_alt', true);
-            $img = '<img src="' . esc_url($src) . '" class="gb-top-week__img wp-post-image" alt="' . esc_attr($alt) . '" loading="lazy" decoding="async" />';
-            $media = '<a class="gb-top-week__media" href="' . esc_url($url) . '" tabindex="-1" aria-hidden="true">' . $img . '</a>';
-            return $m[1] . $media . $m[2] . $m[3];
-        }, $html);
-    });
-}, 99);
-
 // Komentar ramping: avatar inisial CSS tanpa
-// Gravatar, markup ringkas, tautan komentar nofollow ugc.
+// Gravatar, markup ringkas.
 function garuda_mag_slim_comment( $comment, $args, $depth ) {
 	$author = get_comment_author( $comment );
 	$initial = function_exists( 'mb_substr' ) ? mb_strtoupper( mb_substr( trim( $author ), 0, 1 ) ) : strtoupper( substr( trim( $author ), 0, 1 ) );
@@ -2200,11 +1925,3 @@ function garuda_mag_slim_comment( $comment, $args, $depth ) {
 		</div>
 	<?php
 }
-add_filter( 'comment_text', function ( $text ) {
-	return preg_replace_callback( '/<a\b([^>]*?)>/i', function ( $m ) {
-		if ( preg_match( '/\brel\s*=/i', $m[1] ) ) {
-			return '<a' . preg_replace( '/\brel\s*=\s*(["\'])(.*?)\1/i', 'rel="$2 nofollow ugc"', $m[1] ) . '>';
-		}
-		return '<a' . $m[1] . ' rel="nofollow ugc">';
-	}, $text );
-} );

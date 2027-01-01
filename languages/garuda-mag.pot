@@ -2,51 +2,217 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Project-Id-Version: Garuda Mag 1.0.113\n"
+"Report-Msgid-Bugs-To: https://themes.garuda.website/themes/garuda-mag/\n"
+"POT-Creation-Date: 2027-01-01 21:45+0700\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2027-01-01T11:58:15+00:00\n"
-"Project-Id-Version: Garuda Mag 1.0.112\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/garuda-mag\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "X-Domain: garuda-mag\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
-#. Theme Name of the theme
-#: style.css:2
-msgid "Garuda Mag"
+#: functions.php:43
+msgid "%1$s comment on %2$s"
+msgid_plural "%1$s comments on %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: functions.php:36
+msgid "%1$s komentar untuk %2$s"
+msgid_plural "%1$s komentar untuk %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:25
+msgid "%s Comment"
+msgid_plural "%s Comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:24
+msgid "%s Komentar"
+msgid_plural "%s Komentar"
+msgstr[0] ""
+msgstr[1] ""
+
+#: front-page.php:367
+msgid "%s menit baca"
+msgid_plural "%s menit baca"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:47
+msgid "&larr; Previous"
 msgstr ""
 
-#. Theme URI of the theme
-#: style.css:3
-msgid "https://themes.garuda.website/themes/garuda-mag/"
+#: archive.php:64
+#: comments.php:47
+#: index.php:42
+#: search.php:46
+msgid "&larr; Sebelumnya"
 msgstr ""
 
-#. Author URI of the theme
-#: style.css:5
-msgid "https://www.garuda.website/"
+#: template-parts/article-bottom.php:91
+#: template-parts/article-bottom.php:94
+msgid "About the author"
 msgstr ""
 
-#. Description of the theme
-#: style.css:6
-msgid "A lightweight magazine theme for blogs, news portals and comprehensive content sites, built for Core Web Vitals. No page builder and no jQuery: one stylesheet, one small deferred script, local subset fonts, a three-column magazine homepage, automatic table of contents, dark mode, related posts and a search panel. Works alongside your SEO plugin without duplicating meta or schema output."
+#: front-page.php:48
+#: page-full-hero.php:48
+#: page-narrow.php:73
+#: page.php:67
+#: template-parts/article-bottom.php:67
+#: template-parts/article-bottom.php:71
+msgid "Add a comment"
 msgstr ""
 
-#. Author of the theme
-#: style.css:4
-#: footer.php:53
-#: template-parts/sidebar-archive.php:121
-msgid "Garuda Website"
+#: functions.php:660
+#: functions.php:688
+msgid "Agustus"
 msgstr ""
 
-#: 404.php:24
-msgid "Halaman Tidak Ditemukan"
+#: functions.php:207
+msgid "Aksen Garuda Mag"
+msgstr ""
+
+#: header.php:104
+#: header.php:104
+#: header.php:144
+#: header.php:144
+msgid "Aktifkan mode gelap"
+msgstr ""
+
+#: header.php:104
+#: header.php:144
+msgid "Aktifkan mode terang"
+msgstr ""
+
+#: functions.php:93
+msgid "Alamat email Anda tidak akan dipublikasikan."
 msgstr ""
 
 #: 404.php:25
 msgid "Alamat yang Anda tuju tidak ada atau sudah dipindahkan. Cari artikel lain di bawah ini."
+msgstr ""
+
+#: front-page.php:489
+msgid "Algoritma Update"
+msgstr ""
+
+#: template-parts/article-bottom.php:137
+msgid "Anda mungkin juga suka"
+msgstr ""
+
+#: header.php:202
+msgid "Apa yang Anda Cari?"
+msgstr ""
+
+#: functions.php:656
+#: functions.php:684
+msgid "April"
+msgstr ""
+
+#: 404.php:32
+msgid "Artikel Terbaru"
+msgstr ""
+
+#: template-parts/article-bottom.php:104
+msgid "Artikel sebelum dan sesudah"
+msgstr ""
+
+#: 404.php:31
+#: template-parts/article-bottom.php:136
+msgid "Artikel terbaru"
+msgstr ""
+
+#: front-page.php:357
+msgid "Artikel terbaru dan pilihan"
+msgstr ""
+
+#: template-parts/article-bottom.php:135
+msgid "Artikel terkait"
+msgstr ""
+
+#: functions.php:90
+msgid "Balas Komentar %s"
+msgstr ""
+
+#: footer.php:35
+msgid "Bantuan"
+msgstr ""
+
+#: functions.php:91
+msgid "Batalkan balasan"
+msgstr ""
+
+#: archive.php:72
+msgid "Belum ada artikel di arsip ini."
+msgstr ""
+
+#: index.php:50
+msgid "Belum ada artikel."
+msgstr ""
+
+#: footer.php:16
+msgid "Beranda"
+msgstr ""
+
+#: functions.php:240
+msgid "Beranda — Seksi Bawah Recent Posts"
+msgstr ""
+
+#: functions.php:239
+msgid "Beranda — Sidebar Kanan"
+msgstr ""
+
+#: functions.php:238
+msgid "Beranda — Sidebar Kiri"
+msgstr ""
+
+#: front-page.php:429
+#: sidebar.php:60
+#: template-parts/section-head.php:29
+msgid "Berikutnya"
+msgstr ""
+
+#: archive.php:65
+#: comments.php:48
+#: index.php:43
+#: search.php:47
+msgid "Berikutnya &rarr;"
+msgstr ""
+
+#: functions.php:784
+msgid "Breadcrumb"
+msgstr ""
+
+#: template-parts/toc.php:65
+msgid "Buka daftar isi"
+msgstr ""
+
+#: header.php:81
+msgid "Buka menu"
+msgstr ""
+
+#: header.php:101
+msgid "Buka panel menu"
+msgstr ""
+
+#: header.php:107
+msgid "Buka pencarian"
+msgstr ""
+
+#: functions.php:1001
+msgid "Buka submenu %s"
+msgstr ""
+
+#: searchform.php:28
+#: searchform.php:29
+#: searchform.php:44
+msgid "Cari"
+msgstr ""
+
+#: template-parts/sidebar-archive.php:52
+msgid "Cari Artikel"
 msgstr ""
 
 #: 404.php:26
@@ -54,578 +220,333 @@ msgstr ""
 msgid "Cari artikel"
 msgstr ""
 
-#: 404.php:27
-#: archive.php:73
-#: index.php:41
-#: search.php:55
-msgid "Kembali ke Beranda"
-msgstr ""
-
-#: 404.php:31
-#: template-parts/article-bottom.php:132
-msgid "Artikel terbaru"
-msgstr ""
-
-#: 404.php:32
-msgid "Artikel Terbaru"
-msgstr ""
-
-#: archive.php:64
-#: comments.php:48
-#: index.php:32
-#: search.php:46
-msgid "&larr; Sebelumnya"
-msgstr ""
-
-#: archive.php:65
-#: comments.php:49
-#: index.php:33
-#: search.php:47
-msgid "Berikutnya &rarr;"
-msgstr ""
-
-#: archive.php:72
-msgid "Belum ada artikel di arsip ini."
-msgstr ""
-
-#: comments.php:17
-msgid "Komentar"
+#: search.php:29
+msgid "Cari artikel lain"
 msgstr ""
 
 #: comments.php:17
 msgid "Comments"
 msgstr ""
 
-#: comments.php:24
-#, php-format
-msgid "%s Komentar"
-msgid_plural "%s Komentar"
-msgstr[0] ""
-msgstr[1] ""
-
-#: comments.php:25
-#, php-format
-msgid "%s Comment"
-msgid_plural "%s Comments"
-msgstr[0] ""
-msgstr[1] ""
-
-#: comments.php:48
-msgid "&larr; Previous"
-msgstr ""
-
-#: comments.php:49
-msgid "Next &rarr;"
-msgstr ""
-
-#: comments.php:56
-msgid "Komentar ditutup."
-msgstr ""
-
-#: comments.php:56
+#: comments.php:55
 msgid "Comments are closed."
 msgstr ""
 
-#: comments.php:64
-#: functions.php:124
-msgid "Tinggalkan Komentar"
+#: functions.php:1882
+msgid "Contoh: berita,statistik. Kosongkan untuk kategori situs."
 msgstr ""
 
-#: comments.php:64
-msgid "Leave a Comment"
+#: template-parts/toc.php:52
+#: template-parts/toc.php:71
+msgid "Daftar Isi"
 msgstr ""
 
-#: comments.php:65
-#: functions.php:127
-msgid "Kirim Komentar"
+#: template-parts/toc.php:51
+#: template-parts/toc.php:69
+msgid "Daftar isi artikel"
 msgstr ""
 
-#: comments.php:65
-msgid "Post Comment"
-msgstr ""
-
-#: footer.php:21
-msgid "Beranda"
-msgstr ""
-
-#: footer.php:32
-msgid "Jelajahi"
-msgstr ""
-
-#: footer.php:34
-msgid "Bantuan"
-msgstr ""
-
-#: footer.php:43
-msgid "Perusahaan"
-msgstr ""
-
-#: footer.php:45
-msgid "Tentang Kami"
-msgstr ""
-
-#: footer.php:46
-msgid "Hubungi Kami"
-msgstr ""
-
-#: footer.php:47
-#: footer.php:116
-msgid "Terms of Use"
-msgstr ""
-
-#: footer.php:48
-#: footer.php:117
-msgid "Cookie Policy"
-msgstr ""
-
-#: footer.php:49
-#: footer.php:118
-msgid "Privacy Policy"
-msgstr ""
-
-#: footer.php:55
-msgid "Blog"
-msgstr ""
-
-#: footer.php:56
-msgid "Panduan SEO"
-msgstr ""
-
-#: footer.php:57
-msgid "Statistik"
-msgstr ""
-
-#: footer.php:58
-msgid "Jasa Pembuatan Website"
-msgstr ""
-
-#: footer.php:60
-msgid "Website Portal Berita"
-msgstr ""
-
-#: footer.php:61
-msgid "Web Developer"
-msgstr ""
-
-#: footer.php:62
-msgid "Maintenance Website"
-msgstr ""
-
-#: footer.php:66
-msgid "Garuda SEO"
-msgstr ""
-
-#: footer.php:68
-#: functions.php:1118
-msgid "Jasa SEO"
-msgstr ""
-
-#: footer.php:69
-#: functions.php:1122
-msgid "Jasa Backlink"
-msgstr ""
-
-#: footer.php:70
-msgid "Jasa Local SEO"
-msgstr ""
-
-#: footer.php:71
-msgid "Konsultasi SEO"
-msgstr ""
-
-#: footer.php:72
-#: functions.php:1134
-msgid "Content Writer"
-msgstr ""
-
-#: footer.php:76
-msgid "Source"
-msgstr ""
-
-#: footer.php:78
-msgid "Schema Generator"
-msgstr ""
-
-#: footer.php:79
-msgid "Simulasi BEP"
-msgstr ""
-
-#: footer.php:80
-msgid "Kalkulator HPP"
-msgstr ""
-
-#: footer.php:81
-msgid "Kalkulator Harga Jual"
-msgstr ""
-
-#: footer.php:82
-msgid "Kalkulator ROAS"
-msgstr ""
-
-#: footer.php:129
-msgid "The Next Generation Digital Marketing Agency. We are passionate about making a web that is oriented to business profits."
-msgstr ""
-
-#: footer.php:168
-msgid "The Next Generation Digital Marketing"
-msgstr ""
-
-#: footer.php:168
-msgid "Agency. We are passionate about making"
-msgstr ""
-
-#: footer.php:168
-msgid "a web that is oriented to business profits."
-msgstr ""
-
-#: footer.php:177
-msgid "Follow Us"
-msgstr ""
-
-#: footer.php:198
-#: footer.php:208
-msgid "Tautan legal"
-msgstr ""
-
-#: footer.php:222
-msgid "© 2025 Garuda SEO. All Rights Reserved."
-msgstr ""
-
-#: footer.php:222
-msgid "Theme by"
-msgstr ""
-
-#: footer.php:227
-msgid "Kembali ke atas"
-msgstr ""
-
-#: front-page.php:416
-msgid "Artikel terbaru dan pilihan"
-msgstr ""
-
-#: front-page.php:481
-#: sidebar.php:57
-#: template-parts/section-head.php:26
-msgid "Sebelumnya"
-msgstr ""
-
-#: front-page.php:484
-#: sidebar.php:60
-#: template-parts/section-head.php:29
-msgid "Berikutnya"
-msgstr ""
-
-#: front-page.php:526
-msgid "Sidebar kiri"
-msgstr ""
-
-#: front-page.php:528
-#: sidebar.php:103
-#: template-parts/article-bottom.php:134
-msgid "Editor Pick"
-msgstr ""
-
-#: front-page.php:531
-msgid "Sidebar kanan"
-msgstr ""
-
-#: front-page.php:581
-#: front-page.php:587
-msgid "Top of the Week"
-msgstr ""
-
-#: front-page.php:615
-#: front-page.php:616
-msgid "Trending Now"
-msgstr ""
-
-#: front-page.php:638
-msgid "Newsletter"
-msgstr ""
-
-#: front-page.php:640
-msgid "Dapatkan Insight SEO Terbaru Setiap Minggu"
-msgstr ""
-
-#: front-page.php:641
-msgid "Panduan, data, dan strategi digital marketing langsung ke email Anda. Tanpa spam."
-msgstr ""
-
-#: front-page.php:643
-msgid "Alamat email"
-msgstr ""
-
-#: front-page.php:644
-msgid "Alamat email Anda"
-msgstr ""
-
-#: front-page.php:645
-msgid "Berlangganan newsletter"
-msgstr ""
-
-#: front-page.php:654
-#: front-page.php:655
-msgid "Video"
-msgstr ""
-
-#: front-page.php:673
-#: front-page.php:674
-msgid "Health"
-msgstr ""
-
-#: front-page.php:685
-#: front-page.php:686
-msgid "Latest Posts"
-msgstr ""
-
-#: front-page.php:699
-msgid "Muat Artikel Lainnya"
-msgstr ""
-
-#. translators: 1: jumlah komentar, 2: judul artikel.
-#: functions.php:76
-#, php-format
-msgid "%1$s komentar untuk %2$s"
-msgid_plural "%1$s komentar untuk %2$s"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: 1: jumlah komentar, 2: judul artikel.
-#: functions.php:83
-#, php-format
-msgid "%1$s comment on %2$s"
-msgid_plural "%1$s comments on %2$s"
-msgstr[0] ""
-msgstr[1] ""
-
-#: functions.php:125
-#, php-format
-msgid "Balas Komentar %s"
-msgstr ""
-
-#: functions.php:126
-msgid "Batalkan balasan"
-msgstr ""
-
-#: functions.php:198
-msgid "Menu Utama"
-msgstr ""
-
-#: functions.php:199
-msgid "Menu Footer (Terms/Cookie/Privacy)"
-msgstr ""
-
-#: functions.php:218
-#: functions.php:245
-msgid "Kotak Sorotan"
-msgstr ""
-
-#: functions.php:219
-msgid "Judul singkat dan paragraf di dalam kotak sorotan."
-msgstr ""
-
-#: functions.php:224
-msgid "Poin penting"
-msgstr ""
-
-#: functions.php:227
-msgid "Tulis ringkasan poin penting di sini."
-msgstr ""
-
-#: functions.php:238
-msgid "Aksen Garuda"
-msgstr ""
-
-#: functions.php:255
-msgid "Sidebar Artikel"
-msgstr ""
-
-#: functions.php:257
-msgid "Widget tambahan sesudah Recommended for You, Random Post, dan Editor Pick bawaan tema."
-msgstr ""
-
-#: functions.php:269
-msgid "Beranda — Sidebar Kiri"
-msgstr ""
-
-#: functions.php:270
-msgid "Beranda — Sidebar Kanan"
-msgstr ""
-
-#: functions.php:271
-msgid "Beranda — Seksi Bawah Recent Posts"
-msgstr ""
-
-#: functions.php:278
-msgid "Widget ditambahkan sesudah isi bawaan area ini; isi bawaan tetap tampil (tidak diganti), juga bila area kosong."
-msgstr ""
-
-#: functions.php:759
-#: functions.php:1057
-msgid "Home"
-msgstr ""
-
-#. translators: %s: kata kunci pencarian.
-#: functions.php:785
-#: search.php:24
-#, php-format
-msgid "Hasil pencarian: %s"
-msgstr ""
-
-#: functions.php:792
-msgid "Halaman tidak ditemukan"
-msgstr ""
-
-#: functions.php:814
-msgid "Breadcrumb"
-msgstr ""
-
-#. translators: %s: nama menu.
-#: functions.php:1040
-#, php-format
-msgid "Buka submenu %s"
-msgstr ""
-
-#: functions.php:1114
-msgid "News"
-msgstr ""
-
-#: functions.php:1126
-msgid "Jasa Web"
-msgstr ""
-
-#: functions.php:1130
-msgid "Jasa Iklan"
-msgstr ""
-
-#: functions.php:1960
-msgid "Kode semat artikel"
-msgstr ""
-
-#: functions.php:2105
-msgid "Garuda Mag: Sidebar Kanan"
-msgstr ""
-
-#: functions.php:2106
-msgid "Dua kategori seksi sidebar kanan beranda (tab pilihan), per situs."
-msgstr ""
-
-#: functions.php:2123
-msgid "Slug kategori sidebar kanan (pisah koma, dua pertama jadi tab)"
-msgstr ""
-
-#: functions.php:2124
-msgid "Contoh: news,algoritma."
-msgstr ""
-
-#: functions.php:2189
-msgid "Komentar menunggu moderasi."
-msgstr ""
-
-#: header.php:26
-msgid "Panduan Belajar SEO Untuk Pemula Step By Step Terbaru"
-msgstr ""
-
-#: header.php:54
-msgid "Lewati ke konten"
-msgstr ""
-
-#: header.php:58
-msgid "Menu layanan"
-msgstr ""
-
-#: header.php:71
-msgid "Buka menu"
-msgstr ""
-
-#: header.php:90
-msgid "Menu utama"
-msgstr ""
-
-#: header.php:95
-msgid "Buka panel menu"
-msgstr ""
-
-#: header.php:98
-msgid "Aktifkan mode gelap"
-msgstr ""
-
-#: header.php:101
-msgid "Buka pencarian"
-msgstr ""
-
-#: header.php:106
-msgid "Services"
-msgstr ""
-
-#: header.php:131
-msgid "Panel menu"
-msgstr ""
-
-#: header.php:133
-msgid "Tutup menu"
-msgstr ""
-
-#: header.php:138
+#: header.php:146
 msgid "Dark Mode"
 msgstr ""
 
-#: header.php:142
-msgid "Menu panel"
+#: functions.php:664
+#: functions.php:692
+msgid "Desember"
 msgstr ""
 
-#: header.php:158
-#: sidebar.php:118
+#: functions.php:1864
+msgid "Dua kategori seksi sidebar kanan beranda (tab pilihan), per situs."
+msgstr ""
+
+#: front-page.php:474
+#: sidebar.php:104
+#: template-parts/article-bottom.php:138
+msgid "Editor Pick"
+msgstr ""
+
+#: functions.php:67
+msgid "Email"
+msgstr ""
+
+#: header.php:166
+#: sidebar.php:119
 msgid "Featured"
 msgstr ""
 
-#: header.php:189
-msgid "Pencarian"
+#: functions.php:654
+#: functions.php:682
+msgid "Februari"
 msgstr ""
 
-#: header.php:190
-msgid "Tutup pencarian"
+#: footer.php:160
+msgid "Follow Us"
 msgstr ""
 
-#: index.php:40
-msgid "Belum ada artikel."
+#: functions.php:1863
+msgid "Garuda Mag: Sidebar Kanan"
 msgstr ""
 
-#. Template Name of the theme
-#: page-full-hero.php:3
-msgid "Full Hero (Menyatu Header)"
-msgstr ""
-
+#: front-page.php:41
 #: page-full-hero.php:40
 #: page-narrow.php:65
 #: page.php:59
 msgid "Halaman"
 msgstr ""
 
-#. Template Name of the theme
-#: page-narrow.php:3
-msgid "Narrow (Medium)"
+#: 404.php:24
+msgid "Halaman Tidak Ditemukan"
 msgstr ""
 
-#: search.php:29
-msgid "Cari artikel lain"
+#: single.php:102
+msgid "Halaman artikel"
 msgstr ""
 
-#: search.php:54
-msgid "Tidak ada artikel yang cocok. Coba kata kunci lain."
+#: functions.php:762
+msgid "Halaman tidak ditemukan"
 msgstr ""
 
-#: searchform.php:29
-#: searchform.php:44
-msgid "Cari"
+#: functions.php:755
+#: search.php:24
+msgid "Hasil pencarian: %s"
+msgstr ""
+
+#: front-page.php:609
+#: front-page.php:610
+msgid "Health"
+msgstr ""
+
+#: functions.php:728
+#: functions.php:1019
+msgid "Home"
+msgstr ""
+
+#: functions.php:526
+msgid "ID pos yang sudah tampil, pisah koma."
+msgstr ""
+
+#: single.php:41
+msgid "Ilustrasi"
+msgstr ""
+
+#: functions.php:653
+#: functions.php:681
+msgid "Januari"
+msgstr ""
+
+#: header.php:131
+#: header.php:131
+msgid "Jeda marquee"
+msgstr ""
+
+#: footer.php:33
+msgid "Jelajahi"
+msgstr ""
+
+#: functions.php:188
+msgid "Judul singkat dan paragraf di dalam kotak sorotan."
+msgstr ""
+
+#: functions.php:659
+#: functions.php:687
+msgid "Juli"
+msgstr ""
+
+#: functions.php:534
+msgid "Jumlah artikel berikutnya (1-12)."
+msgstr ""
+
+#: functions.php:658
+#: functions.php:686
+msgid "Juni"
+msgstr ""
+
+#: template-parts/sidebar-archive.php:58
+msgid "Kategori"
+msgstr ""
+
+#: functions.php:100
+msgid "Keluar?"
+msgstr ""
+
+#: 404.php:27
+#: archive.php:73
+#: index.php:51
+#: search.php:55
+msgid "Kembali ke Beranda"
+msgstr ""
+
+#: footer.php:208
+msgid "Kembali ke atas"
 msgstr ""
 
 #: searchform.php:43
 msgid "Ketik kata kunci…"
 msgstr ""
 
-#: sidebar.php:48
-msgid "Sidebar"
+#: comments.php:64
+#: functions.php:92
+msgid "Kirim Komentar"
+msgstr ""
+
+#: functions.php:1838
+msgid "Kode semat artikel"
+msgstr ""
+
+#: functions.php:93
+msgid "Kolom wajib ditandai"
+msgstr ""
+
+#: comments.php:17
+#: functions.php:71
+msgid "Komentar"
+msgstr ""
+
+#: comments.php:55
+msgid "Komentar ditutup."
+msgstr ""
+
+#: functions.php:1914
+msgid "Komentar menunggu moderasi."
+msgstr ""
+
+#: functions.php:187
+#: functions.php:214
+msgid "Kotak Sorotan"
+msgstr ""
+
+#: front-page.php:621
+#: front-page.php:622
+msgid "Latest Posts"
+msgstr ""
+
+#: comments.php:63
+msgid "Leave a Comment"
+msgstr ""
+
+#: header.php:77
+msgid "Lewati ke konten"
+msgstr ""
+
+#: template-parts/section-head.php:35
+msgid "Lihat Semua"
+msgstr ""
+
+#: template-parts/article-bottom.php:99
+msgid "Lihat semua artikel %s"
+msgstr ""
+
+#: functions.php:655
+#: functions.php:683
+msgid "Maret"
+msgstr ""
+
+#: functions.php:98
+msgid "Masuk sebagai %1$s. %2$s"
+msgstr ""
+
+#: functions.php:657
+#: functions.php:685
+msgid "Mei"
+msgstr ""
+
+#: functions.php:289
+msgid "Memuat…"
+msgstr ""
+
+#: functions.php:168
+msgid "Menu Footer (Terms/Cookie/Privacy)"
+msgstr ""
+
+#: functions.php:167
+msgid "Menu Utama"
+msgstr ""
+
+#: header.php:150
+msgid "Menu panel"
+msgstr ""
+
+#: header.php:96
+msgid "Menu utama"
+msgstr ""
+
+#: front-page.php:635
+msgid "Muat Artikel Lainnya"
+msgstr ""
+
+#: functions.php:65
+msgid "Nama"
+msgstr ""
+
+#: front-page.php:486
+#: front-page.php:487
+msgid "News"
+msgstr ""
+
+#: comments.php:48
+msgid "Next &rarr;"
+msgstr ""
+
+#: template-parts/article-bottom.php:108
+msgid "Next Post"
+msgstr ""
+
+#: functions.php:663
+#: functions.php:691
+msgid "November"
+msgstr ""
+
+#: functions.php:662
+#: functions.php:690
+msgid "Oktober"
+msgstr ""
+
+#: template-parts/sidebar-archive.php:80
+msgid "Paling Banyak Dibahas"
+msgstr ""
+
+#: header.php:139
+msgid "Panel menu"
+msgstr ""
+
+#: header.php:205
+msgid "Pencarian Populer"
+msgstr ""
+
+#: template-parts/article-bottom.php:138
+msgid "Pilihan editor"
+msgstr ""
+
+#: functions.php:193
+msgid "Poin penting"
+msgstr ""
+
+#: header.php:205
+msgid "Popular Searches"
+msgstr ""
+
+#: comments.php:64
+msgid "Post Comment"
+msgstr ""
+
+#: template-parts/article-bottom.php:107
+msgid "Previous Post"
+msgstr ""
+
+#: footer.php:107
+msgid "Privacy Policy"
+msgstr ""
+
+#: header.php:131
+msgid "Putar marquee"
+msgstr ""
+
+#: sidebar.php:75
+msgid "Random Post"
+msgstr ""
+
+#: template-parts/article-bottom.php:136
+msgid "Recent Post"
 msgstr ""
 
 #: sidebar.php:55
@@ -634,174 +555,186 @@ msgstr ""
 msgid "Recommended for You"
 msgstr ""
 
-#: sidebar.php:75
-msgid "Random Post"
+#: template-parts/article-bottom.php:135
+msgid "Related Posts"
 msgstr ""
 
-#: sidebar.php:119
-msgid "oleh"
+#: searchform.php:28
+msgid "Search"
 msgstr ""
 
-#: single.php:43
-msgid "Ilustrasi"
+#: front-page.php:426
+#: sidebar.php:57
+#: template-parts/section-head.php:26
+msgid "Sebelumnya"
 msgstr ""
 
-#: single.php:104
-msgid "Halaman artikel"
+#: header.php:219
+msgid "Sedang Tren"
+msgstr ""
+
+#: functions.php:290
+msgid "Semua artikel sudah dimuat."
+msgstr ""
+
+#: functions.php:661
+#: functions.php:689
+msgid "September"
+msgstr ""
+
+#: header.php:111
+msgid "Services"
+msgstr ""
+
+#: sidebar.php:48
+msgid "Sidebar"
+msgstr ""
+
+#: functions.php:224
+msgid "Sidebar Artikel"
+msgstr ""
+
+#: template-parts/sidebar-archive.php:49
+msgid "Sidebar arsip"
+msgstr ""
+
+#: front-page.php:480
+msgid "Sidebar kanan"
+msgstr ""
+
+#: front-page.php:472
+msgid "Sidebar kiri"
+msgstr ""
+
+#: functions.php:75
+msgid "Simpan nama, email, dan situs web saya di peramban ini untuk komentar berikutnya."
+msgstr ""
+
+#: functions.php:69
+msgid "Situs Web"
+msgstr ""
+
+#: functions.php:1881
+msgid "Slug kategori sidebar kanan (pisah koma, dua pertama jadi tab)"
+msgstr ""
+
+#: front-page.php:488
+msgid "Statistik"
 msgstr ""
 
 #: template-parts/article-bottom.php:49
 msgid "Tag:"
 msgstr ""
 
-#: template-parts/article-bottom.php:64
-#: template-parts/article-bottom.php:68
-msgid "Tulis komentar"
+#: footer.php:179
+#: footer.php:189
+msgid "Tautan legal"
 msgstr ""
 
-#: template-parts/article-bottom.php:64
-#: template-parts/article-bottom.php:68
-msgid "Add a comment"
-msgstr ""
-
-#: template-parts/article-bottom.php:88
 #: template-parts/article-bottom.php:91
+#: template-parts/article-bottom.php:94
 msgid "Tentang Penulis"
 msgstr ""
 
-#: template-parts/article-bottom.php:88
-#: template-parts/article-bottom.php:91
-msgid "About the author"
+#: footer.php:203
+msgid "Theme by"
 msgstr ""
 
-#: template-parts/article-bottom.php:96
-#, php-format
-msgid "Lihat semua artikel %s"
+#: search.php:54
+msgid "Tidak ada artikel yang cocok. Coba kata kunci lain."
 msgstr ""
 
-#: template-parts/article-bottom.php:96
-#, php-format
-msgid "View all posts by %s"
+#: comments.php:63
+#: functions.php:89
+msgid "Tinggalkan Komentar"
 msgstr ""
 
-#: template-parts/article-bottom.php:101
-msgid "Artikel sebelum dan sesudah"
+#: front-page.php:533
+#: front-page.php:539
+msgid "Top of the Week"
 msgstr ""
 
-#: template-parts/article-bottom.php:104
-msgid "Previous Post"
-msgstr ""
-
-#: template-parts/article-bottom.php:105
-msgid "Next Post"
-msgstr ""
-
-#: template-parts/article-bottom.php:131
-#: template-parts/related.php:20
-msgid "Related Posts"
-msgstr ""
-
-#: template-parts/article-bottom.php:131
-#: template-parts/related.php:19
-msgid "Artikel terkait"
-msgstr ""
-
-#: template-parts/article-bottom.php:132
-msgid "Recent Post"
-msgstr ""
-
-#: template-parts/article-bottom.php:133
-msgid "You Might Also Like"
-msgstr ""
-
-#: template-parts/article-bottom.php:133
-msgid "Anda mungkin juga suka"
-msgstr ""
-
-#: template-parts/article-bottom.php:134
-msgid "Pilihan editor"
-msgstr ""
-
-#: template-parts/meta.php:37
-msgid "UPDATE"
-msgstr ""
-
-#: template-parts/meta.php:39
-msgid "Update"
-msgstr ""
-
-#: template-parts/meta.php:52
-msgid "by"
-msgstr ""
-
-#: template-parts/section-head.php:35
-msgid "Lihat Semua"
-msgstr ""
-
-#: template-parts/share.php:55
-msgid "Bagikan artikel ini"
-msgstr ""
-
-#: template-parts/share.php:56
-msgid "Bagikan"
-msgstr ""
-
-#. translators: %s: nama platform.
-#: template-parts/share.php:60
-#, php-format
-msgid "Bagikan ke %s"
-msgstr ""
-
-#: template-parts/share.php:66
-msgid "Salin tautan artikel"
-msgstr ""
-
-#: template-parts/sidebar-archive.php:50
-msgid "Sidebar arsip"
-msgstr ""
-
-#: template-parts/sidebar-archive.php:53
-msgid "Cari Artikel"
-msgstr ""
-
-#: template-parts/sidebar-archive.php:59
-msgid "Kategori"
-msgstr ""
-
-#: template-parts/sidebar-archive.php:75
-msgid "Paling Banyak Dibahas"
-msgstr ""
-
-#: template-parts/sidebar-archive.php:105
+#: template-parts/sidebar-archive.php:110
 msgid "Topik Populer"
 msgstr ""
 
-#: template-parts/sidebar-archive.php:122
-msgid "Butuh bantuan SEO?"
+#: front-page.php:568
+#: front-page.php:569
+#: header.php:219
+msgid "Trending Now"
 msgstr ""
 
-#: template-parts/sidebar-archive.php:123
-msgid "Audit, strategi, dan eksekusi SEO yang diukur dari data — bukan janji peringkat."
+#: front-page.php:48
+#: page-full-hero.php:48
+#: page-narrow.php:73
+#: page.php:67
+#: template-parts/article-bottom.php:67
+#: template-parts/article-bottom.php:71
+msgid "Tulis komentar"
 msgstr ""
 
-#: template-parts/sidebar-archive.php:124
-msgid "Lihat Layanan SEO"
-msgstr ""
-
-#: template-parts/toc.php:51
-#: template-parts/toc.php:69
-msgid "Daftar isi artikel"
-msgstr ""
-
-#: template-parts/toc.php:52
-#: template-parts/toc.php:71
-msgid "Daftar Isi"
-msgstr ""
-
-#: template-parts/toc.php:65
-msgid "Buka daftar isi"
+#: functions.php:196
+msgid "Tulis ringkasan poin penting di sini."
 msgstr ""
 
 #: template-parts/toc.php:72
 msgid "Tutup daftar isi"
+msgstr ""
+
+#: header.php:141
+msgid "Tutup menu"
+msgstr ""
+
+#: header.php:198
+msgid "Tutup pencarian"
+msgstr ""
+
+#: template-parts/meta.php:38
+msgid "UPDATE"
+msgstr ""
+
+#: template-parts/meta.php:40
+msgid "Update"
+msgstr ""
+
+#: front-page.php:590
+#: front-page.php:591
+msgid "Video"
+msgstr ""
+
+#: template-parts/article-bottom.php:99
+msgid "View all posts by %s"
+msgstr ""
+
+#: header.php:202
+msgid "What are You Looking For?"
+msgstr ""
+
+#: functions.php:247
+msgid "Widget ditambahkan sesudah isi bawaan area ini; isi bawaan tetap tampil (tidak diganti), juga bila area kosong."
+msgstr ""
+
+#: functions.php:226
+msgid "Widget tambahan sesudah Recommended for You, Random Post, dan Editor Pick bawaan tema."
+msgstr ""
+
+#: template-parts/article-bottom.php:137
+msgid "You Might Also Like"
+msgstr ""
+
+#: template-parts/meta.php:53
+msgid "by"
+msgstr ""
+
+#: front-page.php:266
+#: single.php:48
+msgid "in"
+msgstr ""
+
+#: sidebar.php:120
+msgid "oleh"
+msgstr ""
+
+#: footer.php:203
+msgid "© %1$s %2$s. All Rights Reserved."
 msgstr ""

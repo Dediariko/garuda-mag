@@ -1,10 +1,10 @@
 === Garuda Mag ===
 Contributors: dediariko
-Tags: blog, news, custom-logo, custom-header, custom-background, featured-images, threaded-comments, translation-ready, editor-style, wide-blocks
+Tags: blog, news, three-columns, custom-menu, custom-logo, custom-header, custom-background, featured-images, threaded-comments, translation-ready, editor-style, wide-blocks, block-patterns, block-styles
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.112
+Stable tag: 1.0.113
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,10 @@ Yes. The footer columns, legal links and social links are filterable (`garuda_ma
 
 The theme is translation-ready with the `garuda-mag` text domain and follows the site language for its interface labels.
 
+== Privacy ==
+
+Garuda Mag itself does not collect, store or send visitor data, and it loads no third-party fonts, scripts or trackers. The one exception comes from WordPress core: avatars for commenters and authors are provided by the core Gravatar integration, so when avatars are enabled the visitor's browser requests avatar images from the Gravatar service (Automattic), which can see the visitor's IP address and browser details as part of that request. Site owners who do not want this can turn avatars off in Settings → Discussion.
+
 == Copyright ==
 
 Garuda Mag WordPress Theme, Copyright 2025-2027 Garuda Website
@@ -69,15 +73,19 @@ This program is free software: you can redistribute it and/or modify it under th
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
-== Credits ==
+== Resources ==
 
-* Inter font by Rasmus Andersson, licensed under the SIL Open Font License 1.1 — https://rsms.me/inter/
-* Oswald font by Vernon Adams, licensed under the SIL Open Font License 1.1 — https://fonts.google.com/specimen/Oswald
-* Theme screenshot and bundled logo artwork by Garuda Website, distributed under the GNU General Public License v2 or later.
+* Inter font (assets/fonts/inter.woff2, Latin subset) — Copyright 2016 The Inter Project Authors, licensed under the SIL Open Font License 1.1 (see assets/fonts/OFL.txt), source: https://github.com/rsms/inter
+* Oswald font (assets/fonts/oswald.woff2, Latin subset) — Copyright 2016 The Oswald Project Authors, licensed under the SIL Open Font License 1.1 (see assets/fonts/OFL.txt), source: https://github.com/googlefonts/OswaldFont
+* Inline SVG icons — original artwork drawn for this theme, distributed under the GNU General Public License v2 or later.
+* Screenshot (screenshot.jpg) — taken from a clean installation of this theme with sample content, distributed under the GNU General Public License v2 or later.
 
 == Changelog ==
 
-= 1.0.112 =
+= 1.0.113 =
+* Pre-review cleanup for the WordPress.org directory: removed social share buttons and the newsletter form (plugin territory), removed all site-specific service links, logos and copy from the package, generic footer/header built from the site itself, static front page setting respected, keyboard focus traps for panels, complete tab pattern, widget areas displayed, option and image-size prefixes aligned to the theme slug, REST arguments schema, full Resources credits with the OFL license text, and a new screenshot from a clean installation.
+
+= 1.0.113 =
 * Author URL now uses the www host (https://www.garuda.website/) consistently across the theme header, footer credit, service links and translation template.
 
 = 1.0.111 =

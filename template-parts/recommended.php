@@ -14,8 +14,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$gb_recommended_full = garuda_mag_recommended_for_you_posts( 9 );
-if ( empty( $gb_recommended_full ) ) {
+$garuda_mag_recommended_full = garuda_mag_recommended_for_you_posts( 9 );
+if ( empty( $garuda_mag_recommended_full ) ) {
 	return;
 }
 ?>
@@ -31,10 +31,10 @@ if ( empty( $gb_recommended_full ) ) {
 	);
 	?>
 	<div class="gb-recommended-full__track" id="gb-recommended-full-track" data-gb-carousel-track>
-		<?php foreach ( $gb_recommended_full as $gb_post ) : ?>
+		<?php foreach ( $garuda_mag_recommended_full as $garuda_mag_post ) : ?>
 			<?php
 			garuda_mag_render_card(
-				$gb_post,
+				$garuda_mag_post,
 				'card-overlay',
 				array(
 					'heading'     => 'h3',

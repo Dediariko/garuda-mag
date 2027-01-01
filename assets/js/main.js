@@ -16,15 +16,94 @@
     return !!(window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
+  /* String antarmuka dari PHP (wp_localize_script garudaMagStrings),
+     dengan fallback Inggris bila localize tidak tersedia. */
+  var strings = window.garudaMagStrings || {};
+  function str(key, fallback) {
+    return typeof strings[key] === 'string' && strings[key] ? strings[key] : fallback;
+  }
+
+  /* ---------- Focus trap generik (search overlay/offcanvas/TOC) ----------
+     Saat aktif: latar (anak <body> di luar kontainer, selain elemen
+     pengecualian seperti scrim/overlay penutup) diberi inert, Tab
+     memutar di dalam kontainer, dan fokus dikembalikan ke pemicu
+     saat ditutup. */
+  var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]),' +
+    ' select:not([disabled]), textarea:not([disabled]),' +
+    ' [tabindex]:not([tabindex="-1"])';
+  function focusablesIn(container) {
+    return qa(FOCUSABLE, container).filter(function (el) {
+      return !el.hidden && el.getAttribute('aria-hidden') !== 'true' &&
+        (el.offsetParent !== null || el === doc.activeElement);
+    });
+  }
+  function createFocusTrap(container, exclude) {
+    var inerted = [];
+    var returnFocus = null;
+    var active = false;
+    function onKeydown(ev) {
+      if (!active || ev.key !== 'Tab') return;
+      var items = focusablesIn(container);
+      if (!items.length) { ev.preventDefault(); return; }
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (!container.contains(doc.activeElement)) {
+        ev.preventDefault();
+        (ev.shiftKey ? last : first).focus();
+      } else if (ev.shiftKey && doc.activeElement === first) {
+        ev.preventDefault(); last.focus();
+      } else if (!ev.shiftKey && doc.activeElement === last) {
+        ev.preventDefault(); first.focus();
+      }
+    }
+    return {
+      activate: function (trigger) {
+        if (!container || active) return;
+        active = true;
+        returnFocus = trigger || doc.activeElement;
+        inerted = [];
+        Array.prototype.slice.call(doc.body.children).forEach(function (el) {
+          if (el === container || el.contains(container)) return;
+          if (exclude && exclude.indexOf(el) !== -1) return;
+          if (/^(SCRIPT|STYLE|LINK)$/.test(el.tagName)) return;
+          if (el.hasAttribute('inert')) return;
+          el.setAttribute('inert', '');
+          inerted.push(el);
+        });
+        doc.addEventListener('keydown', onKeydown, true);
+      },
+      deactivate: function (restoreFocus) {
+        if (!active) return;
+        active = false;
+        doc.removeEventListener('keydown', onKeydown, true);
+        inerted.forEach(function (el) { el.removeAttribute('inert'); });
+        inerted = [];
+        if (restoreFocus !== false && returnFocus && returnFocus.focus &&
+            doc.contains(returnFocus)) {
+          returnFocus.focus();
+        }
+        returnFocus = null;
+      },
+      isActive: function () { return active; }
+    };
+  }
 
   /* ---------- Mode gelap: kelas gb-dark di <html>, kunci gb-theme ----------
-     Mode awal sudah ditetapkan skrip inline wp_head (localStorage atau
+     Mode awal sudah ditetapkan skrip inline garuda-mag-dark-mode (localStorage atau
      prefers-color-scheme); di sini cukup sinkronkan tombol + toggle. */
   var themeToggles = qa('[data-gb-theme-toggle]');
   function syncThemeToggles() {
     var dark = root.classList.contains('gb-dark');
     themeToggles.forEach(function (btn) {
       btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      /* Label mengikuti keadaan: data-label-dark = label untuk
+         mengaktifkan mode gelap, data-label-light sebaliknya. */
+      var label = btn.getAttribute(dark ? 'data-label-light' : 'data-label-dark');
+      if (label) {
+        btn.setAttribute('aria-label', label);
+        var labelEl = q('[data-gb-theme-label], .gb-offcanvas__theme-label', btn);
+        if (labelEl) labelEl.textContent = label;
+      }
     });
   }
   themeToggles.forEach(function (btn) {
@@ -47,6 +126,7 @@
   var panelClosers = qa('[data-gb-close-offcanvas]');
   var lastFocus = null;
   var scrimTimer = null;
+  var panelTrap = panel ? createFocusTrap(panel, scrim ? [scrim] : []) : null;
 
   function panelIsOpen() {
     return !!(panel && panel.classList.contains('gb-open'));
@@ -55,6 +135,7 @@
     if (!panel) return;
     if (open) {
       lastFocus = doc.activeElement;
+      if (panelTrap) panelTrap.activate(lastFocus);
       if (scrim) {
         window.clearTimeout(scrimTimer);
         scrim.hidden = false;
@@ -76,7 +157,8 @@
         scrim.classList.remove('gb-open');
         scrimTimer = window.setTimeout(function () { scrim.hidden = true; }, 260);
       }
-      if (lastFocus && lastFocus.focus && doc.contains(lastFocus)) {
+      if (panelTrap) panelTrap.deactivate(true);
+      else if (lastFocus && lastFocus.focus && doc.contains(lastFocus)) {
         lastFocus.focus();
       }
     }
@@ -125,6 +207,7 @@
   var searchOpeners = qa('[data-gb-open-search]');
   var searchClosers = qa('[data-gb-close-search]');
   var searchTimer = null;
+  var searchTrap = searchOverlay ? createFocusTrap(searchOverlay, []) : null;
 
   function searchIsOpen() {
     return !!(searchOverlay && searchOverlay.classList.contains('gb-open'));
@@ -133,6 +216,7 @@
     if (!searchOverlay) return;
     if (open) {
       lastFocus = doc.activeElement;
+      if (searchTrap) searchTrap.activate(lastFocus);
       window.clearTimeout(searchTimer);
       searchOverlay.hidden = false;
       window.requestAnimationFrame(function () {
@@ -149,7 +233,8 @@
       searchTimer = window.setTimeout(function () {
         searchOverlay.hidden = true;
       }, 260);
-      if (lastFocus && lastFocus.focus && doc.contains(lastFocus)) {
+      if (searchTrap) searchTrap.deactivate(true);
+      else if (lastFocus && lastFocus.focus && doc.contains(lastFocus)) {
         lastFocus.focus();
       }
     }
@@ -282,7 +367,28 @@
     });
   });
   window.addEventListener('resize', syncFooterAccordions);
+  var footerMq = window.matchMedia('(max-width: 640px)');
+  if (footerMq.addEventListener) footerMq.addEventListener('change', syncFooterAccordions);
+  /* Keadaan awal: HP mengikuti kelas gb-open kolom, desktop selalu
+     tampil sehingga aria-expanded true. */
   syncFooterAccordions();
+
+  /* ---------- Marquee: tombol jeda/lanjut bila disediakan markup ---------- */
+  qa('[data-gb-marquee-toggle]').forEach(function (btn) {
+    var tracks = qa('.gb-marquee__track');
+    if (!tracks.length) { btn.hidden = true; return; }
+    var paused = false;
+    function syncMarquee() {
+      tracks.forEach(function (track) {
+        track.style.animationPlayState = paused ? 'paused' : '';
+      });
+      btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      var label = btn.getAttribute(paused ? 'data-label-play' : 'data-label-pause');
+      if (label) btn.setAttribute('aria-label', label);
+    }
+    btn.addEventListener('click', function () { paused = !paused; syncMarquee(); });
+    syncMarquee();
+  });
 
   /* ---------- Scroll-top ---------- */
   var scrollTopBtn = q('[data-gb-scroll-top]');
@@ -306,48 +412,12 @@
     });
   }
 
-  /* ---------- Salin tautan artikel ---------- */
-  qa('[data-gb-copy-link]').forEach(function (btn) {
-    var originalLabel = btn.getAttribute('aria-label') || '';
-    var feedbackTimer = null;
-    function feedback() {
-      btn.classList.add('gb-copied');
-      btn.setAttribute('aria-label', 'Tautan tersalin');
-      window.clearTimeout(feedbackTimer);
-      feedbackTimer = window.setTimeout(function () {
-        btn.classList.remove('gb-copied');
-        if (originalLabel) btn.setAttribute('aria-label', originalLabel);
-      }, 2000);
-    }
-    function fallbackCopy(url) {
-      var area = doc.createElement('textarea');
-      area.value = url;
-      area.setAttribute('readonly', '');
-      area.style.position = 'fixed';
-      area.style.opacity = '0';
-      doc.body.appendChild(area);
-      area.select();
-      try { doc.execCommand('copy'); } catch (e) { /* abaikan */ }
-      doc.body.removeChild(area);
-      feedback();
-    }
-    btn.addEventListener('click', function () {
-      var url = btn.getAttribute('data-gb-copy-link') || window.location.href;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(feedback, function () {
-          fallbackCopy(url);
-        });
-      } else {
-        fallbackCopy(url);
-      }
-    });
-  });
-
   /* ---------- Formulir komentar: tersembunyi sampai tombol ditekan ---------- */
   var commentBtn = q('[data-gb-comment-toggle]');
   var respond = doc.getElementById('respond');
   if (commentBtn && respond) {
     var commentsSection = respond.closest ? respond.closest('.gb-comments') : null;
+    if (commentsSection) commentsSection.classList.add('gb-comments--collapsible');
     function commentIsOpen() {
       return !!(commentsSection && commentsSection.classList.contains('gb-open'));
     }
@@ -395,14 +465,6 @@
     openFromHash();
   }
 
-  /* Bio penulis: cadangan bila ekstraksi server tidak menemukan markup
-     plugin — pindahkan node dari isi ke wadah di bawah tombol komentar. */
-  var authorSlot = q('.gb-article-bottom__author');
-  if (authorSlot && !authorSlot.firstElementChild) {
-    var authorBox = q('.gb-article__content .saboxplugin-wrap');
-    if (authorBox) authorSlot.appendChild(authorBox);
-  }
-
   /* ---------- Daftar isi pola Garuda Lite ----------
      HP/tablet: tombol tab tepi kanan membuka panel meluncur dari
      kanan + overlay; klik tautan/overlay/tombol tutup/Escape menutup.
@@ -426,6 +488,8 @@
       link.addEventListener('click', function () { setToc(false, false); });
     });
   }
+  var tocTrap = tocPanel
+    ? createFocusTrap(tocPanel, tocOverlay ? [tocOverlay] : []) : null;
   function tocIsOpen() {
     return !!(tocPanel && tocPanel.classList.contains('gb-open'));
   }
@@ -438,8 +502,14 @@
     if (tocOverlay) tocOverlay.classList.toggle('gb-open', open);
     doc.body.classList.toggle('gb-toc-open', open);
     if (tocBtn) tocBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open && tocClose) tocClose.focus();
-    if (!open && returnFocus && tocBtn) tocBtn.focus();
+    if (open) {
+      if (tocTrap) tocTrap.activate(tocBtn || doc.activeElement);
+      if (tocClose) tocClose.focus();
+    } else if (tocTrap) {
+      tocTrap.deactivate(!!returnFocus);
+    } else if (returnFocus && tocBtn) {
+      tocBtn.focus();
+    }
   }
   if (tocBtn && tocPanel) {
     tocPanel.setAttribute('inert', '');
@@ -505,7 +575,7 @@
       if (loadMoreBusy) return;
       loadMoreBusy = true;
       loadMoreBtn.setAttribute('aria-disabled', 'true');
-      loadMoreBtn.textContent = 'Memuat…';
+      loadMoreBtn.textContent = str('loading', 'Loading…');
       if (loadMoreStatus) loadMoreStatus.hidden = true;
       var url = loadMoreBtn.getAttribute('data-endpoint') +
         '?exclude=' + encodeURIComponent(loadMoreExclude.join(',')) +
@@ -528,7 +598,7 @@
           if (!data || !data.has_more) {
             loadMoreBtn.hidden = true;
             if (loadMoreStatus) {
-              loadMoreStatus.textContent = 'Semua artikel sudah dimuat.';
+              loadMoreStatus.textContent = str('allLoaded', 'All articles have been loaded.');
               loadMoreStatus.hidden = false;
             }
           }
@@ -540,19 +610,62 @@
     });
   }
 
-  /* Tab sidebar kanan LATEST/VIDEOS/GALLERIES. */
-  document.querySelectorAll('[data-gb-tabs]').forEach(function (box) {
-    var tabs = box.querySelectorAll('[data-gb-tab]');
-    var panels = box.querySelectorAll('[data-gb-panel]');
+  /* ---------- Tab (sidebar kanan dsb.) ----------
+     Selektor generik [role=tab] di dalam [data-gb-tabs] atau
+     [role=tablist]; panel dicari lewat aria-controls (id) bila
+     markup menyediakannya, selain itu pasangan data-gb-tab /
+     data-gb-panel. Roving tabindex + panah/Home/End, aktivasi
+     otomatis saat fokus berpindah. */
+  var tabBoxes = qa('[data-gb-tabs], [role="tablist"]');
+  var seenTabBoxes = [];
+  tabBoxes.forEach(function (box) {
+    var scope = box.hasAttribute('data-gb-tabs') ? box
+      : (box.closest && box.closest('[data-gb-tabs]')) || box.parentElement || box;
+    if (seenTabBoxes.indexOf(scope) !== -1) return;
+    seenTabBoxes.push(scope);
+    var tabs = qa('[role="tab"]', scope);
+    if (!tabs.length) tabs = qa('[data-gb-tab]', scope);
+    if (!tabs.length) return;
+    function panelFor(tab) {
+      var controls = tab.getAttribute('aria-controls');
+      if (controls) {
+        var byId = doc.getElementById(controls);
+        if (byId) return byId;
+      }
+      var key = tab.getAttribute('data-gb-tab');
+      return key ? q('[data-gb-panel="' + key + '"]', scope) : null;
+    }
+    function activate(tab, focus) {
+      tabs.forEach(function (t) {
+        var selected = t === tab;
+        t.classList.toggle('is-active', selected);
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        t.setAttribute('tabindex', selected ? '0' : '-1');
+        var panelEl = panelFor(t);
+        if (panelEl) panelEl.hidden = !selected;
+      });
+      if (focus) tab.focus();
+    }
+    var initial = null;
     tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        tabs.forEach(function (t) {
-          t.classList.toggle('is-active', t === tab);
-          t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
-        });
-        panels.forEach(function (p) {
-          p.hidden = p.getAttribute('data-gb-panel') !== tab.getAttribute('data-gb-tab');
-        });
+      if (!initial && (tab.getAttribute('aria-selected') === 'true' ||
+          tab.classList.contains('is-active'))) initial = tab;
+    });
+    activate(initial || tabs[0], false);
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () { activate(tab, false); });
+      tab.addEventListener('keydown', function (ev) {
+        var target = null;
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') {
+          target = tabs[(index + 1) % tabs.length];
+        } else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') {
+          target = tabs[(index - 1 + tabs.length) % tabs.length];
+        } else if (ev.key === 'Home') {
+          target = tabs[0];
+        } else if (ev.key === 'End') {
+          target = tabs[tabs.length - 1];
+        }
+        if (target) { ev.preventDefault(); activate(target, true); }
       });
     });
   });

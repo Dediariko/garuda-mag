@@ -1,11 +1,10 @@
 <?php
 /**
- * Artikel tunggal: kepala dua kolom (label in Kategori + judul + excerpt
+ * Artikel tunggal: kepala dua kolom (label kategori + judul + excerpt
  * subtitle + meta di kiri, gambar utama + caption Ilustrasi di kanan),
  * garis halus, isi artikel (daftar isi pola Garuda Lite:
 tombol tab tepi kanan + panel di HP/tablet, daftar di sidebar desktop) (Ringkasan/Referensi adalah bagian
- * isi, tidak dibuat ulang; tanpa baris bagikan di kepala artikel —
- * bagikan hanya di bawah artikel), aliran akhir artikel
+ * isi, tidak dibuat ulang), aliran akhir artikel
  * (template-parts/article-bottom.php: breadcrumb judul utuh / Update /
  * tanggal / by penulis / tag satu baris), Previous/Next, Related
  * Posts, Recent Post, You Might Also Like, Editor Pick, lalu
@@ -21,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main class="gb-main gb-single" id="gb-main">
+<main class="gb-main gb-single" id="gb-main" tabindex="-1">
 	<div class="gb-container">
 		<?php
 		while ( have_posts() ) :
@@ -29,25 +28,24 @@ get_header();
 
 			// Saring isi lebih dulu agar id heading + daftar TOC siap
 			// sebelum template-parts/toc.php dicetak.
-			$gb_content = apply_filters( 'the_content', get_the_content() );
-			$gb_content = str_replace( ']]>', ']]&gt;', $gb_content );
+			$garuda_mag_content = apply_filters( 'the_content', get_the_content() );
+			$garuda_mag_content = str_replace( ']]>', ']]&gt;', $garuda_mag_content );
 			// Snapshot daftar isi artikel ini; dipulihkan sebelum TOC
 			// dicetak agar saringan konten seksi bawah tidak menimpanya.
-			$gb_toc_snapshot = garuda_mag_toc_items();
-			// Bio penulis dicabut dari isi; dicetak di bawah tombol komentar.
-			$gb_author_box = garuda_mag_extract_author_box( $gb_content );
+			$garuda_mag_toc_snapshot = garuda_mag_toc_items();
 
-			$gb_categories = get_the_category();
-			$gb_caption    = has_post_thumbnail() ? wp_get_attachment_caption( get_post_thumbnail_id() ) : '';
-			if ( ! $gb_caption ) {
-				$gb_caption = apply_filters( 'garuda_mag_featured_caption', __( 'Ilustrasi', 'garuda-mag' ) );
+			$garuda_mag_categories    = get_the_category();
+			$garuda_mag_category_link = ! empty( $garuda_mag_categories ) ? get_category_link( $garuda_mag_categories[0]->term_id ) : '';
+			$garuda_mag_caption    = has_post_thumbnail() ? wp_get_attachment_caption( get_post_thumbnail_id() ) : '';
+			if ( ! $garuda_mag_caption ) {
+				$garuda_mag_caption = apply_filters( 'garuda_mag_featured_caption', __( 'Ilustrasi', 'garuda-mag' ) );
 			}
 			?>
 			<article <?php post_class( 'gb-article' ); ?>>
 				<header class="gb-article__head">
 					<div class="gb-article__intro">
-						<?php if ( ! empty( $gb_categories ) ) : ?>
-							<p class="gb-article__inlabel"><span class="gb-article__inlabel-line" aria-hidden="true"></span><em>in</em> <a href="<?php echo esc_url( get_category_link( $gb_categories[0]->term_id ) ); ?>"><?php echo esc_html( $gb_categories[0]->name ); ?></a></p>
+						<?php if ( ! empty( $garuda_mag_categories ) && ! is_wp_error( $garuda_mag_category_link ) ) : ?>
+							<p class="gb-article__inlabel"><span class="gb-article__inlabel-line" aria-hidden="true"></span><em><?php esc_html_e( 'in', 'garuda-mag' ); ?></em> <a href="<?php echo esc_url( $garuda_mag_category_link ); ?>"><?php echo esc_html( $garuda_mag_categories[0]->name ); ?></a></p>
 						<?php endif; ?>
 						<h1 class="gb-article__title"><?php the_title(); ?></h1>
 						<?php if ( has_excerpt() ) : ?>
@@ -83,7 +81,7 @@ get_header();
 								<?php echo garuda_mag_comment_icon(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- SVG statis dari tema. ?>
 								<span><?php echo esc_html( number_format_i18n( get_comments_number() ) ); ?></span>
 							</a>
-							<figcaption class="gb-article__caption"><?php echo esc_html( $gb_caption ); ?></figcaption>
+							<figcaption class="gb-article__caption"><?php echo esc_html( $garuda_mag_caption ); ?></figcaption>
 						</figure>
 					<?php endif; ?>
 				</header>
@@ -95,7 +93,7 @@ get_header();
 						<div class="gb-article__columns">
 							<div class="gb-article__body">
 									<div class="gb-article__content">
-									<?php echo $gb_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- isi artikel tersaring the_content. ?>
+									<?php echo $garuda_mag_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- isi artikel tersaring the_content. ?>
 								</div>
 
 								<?php
@@ -113,10 +111,10 @@ get_header();
 						<?php /* Bawah artikel memuat Previous/Next, Related Posts,
 						         Recent Post, You Might Also Like, Editor Pick
 						         (satu related saja, tanpa dobel antar-seksi). */ ?>
-						<?php get_template_part( 'template-parts/article-bottom', null, array( 'author_box' => $gb_author_box ) ); ?>
+						<?php get_template_part( 'template-parts/article-bottom', null, array() ); ?>
 					</div>
 
-					<?php $GLOBALS['garuda_mag_toc_items'] = $gb_toc_snapshot; ?>
+					<?php $GLOBALS['garuda_mag_toc_items'] = $garuda_mag_toc_snapshot; ?>
 					<?php get_sidebar(); ?>
 				</div>
 
@@ -126,7 +124,7 @@ get_header();
 				<?php get_template_part( 'template-parts/recommended' ); ?>
 			</article>
 			<?php /* Daftar isi pola Garuda Lite: tombol tab tepi kanan + panel (HP/tablet); desktop di sidebar. */ ?>
-			<?php $GLOBALS['garuda_mag_toc_items'] = $gb_toc_snapshot; ?>
+			<?php $GLOBALS['garuda_mag_toc_items'] = $garuda_mag_toc_snapshot; ?>
 			<?php get_template_part( 'template-parts/toc', null, array( 'variant' => 'panel' ) ); ?>
 		<?php endwhile; ?>
 	</div>

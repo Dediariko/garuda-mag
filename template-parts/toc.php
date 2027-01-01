@@ -21,39 +21,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$gb_toc_items = garuda_mag_toc_items();
-if ( count( $gb_toc_items ) < 2 ) {
+$garuda_mag_toc_items = garuda_mag_toc_items();
+if ( count( $garuda_mag_toc_items ) < 2 ) {
 	return;
 }
-$gb_toc_variant = isset( $args['variant'] ) ? $args['variant'] : 'panel';
+$garuda_mag_toc_variant = isset( $args['variant'] ) ? $args['variant'] : 'panel';
 
 // Penomoran hierarkis.
-$gb_toc_main = 0;
-$gb_toc_sub  = 0;
-foreach ( $gb_toc_items as $gb_i => $gb_item ) {
-	if ( 3 === (int) $gb_item['level'] ) {
-		$gb_toc_sub++;
-		$gb_toc_items[ $gb_i ]['num'] = $gb_toc_main > 0
-			? $gb_toc_main . '.' . $gb_toc_sub
-			: $gb_toc_sub . '.';
+$garuda_mag_toc_main = 0;
+$garuda_mag_toc_sub  = 0;
+foreach ( $garuda_mag_toc_items as $garuda_mag_i => $garuda_mag_item ) {
+	if ( 3 === (int) $garuda_mag_item['level'] ) {
+		$garuda_mag_toc_sub++;
+		$garuda_mag_toc_items[ $garuda_mag_i ]['num'] = $garuda_mag_toc_main > 0
+			? $garuda_mag_toc_main . '.' . $garuda_mag_toc_sub
+			: $garuda_mag_toc_sub . '.';
 	} else {
-		$gb_toc_main++;
-		$gb_toc_sub                   = 0;
-		$gb_toc_items[ $gb_i ]['num'] = $gb_toc_main . '.';
+		$garuda_mag_toc_main++;
+		$garuda_mag_toc_sub                   = 0;
+		$garuda_mag_toc_items[ $garuda_mag_i ]['num'] = $garuda_mag_toc_main . '.';
 	}
 	// Judul yang sudah bernomor manual ("1. Indra...") tidak didobel
 	// nomor daftar isi; teks tampilan saja, heading asli tidak berubah.
-	$gb_toc_items[ $gb_i ]['text'] = preg_replace( '/^\d+[.)]\s+/', '', $gb_toc_items[ $gb_i ]['text'] );
+	$garuda_mag_toc_items[ $garuda_mag_i ]['text'] = preg_replace( '/^\d+[.)]\s+/', '', $garuda_mag_toc_items[ $garuda_mag_i ]['text'] );
 }
 
-if ( 'side' === $gb_toc_variant ) :
+if ( 'side' === $garuda_mag_toc_variant ) :
 	?>
 	<nav class="gb-toc-side" aria-label="<?php esc_attr_e( 'Daftar isi artikel', 'garuda-mag' ); ?>">
 		<p class="gb-toc-side__title"><?php esc_html_e( 'Daftar Isi', 'garuda-mag' ); ?></p>
 		<ol class="gb-toc-list">
-			<?php foreach ( $gb_toc_items as $gb_item ) : ?>
-				<li class="gb-toc-list__item<?php echo 3 === (int) $gb_item['level'] ? ' gb-toc-list__item--sub' : ''; ?>">
-					<a class="gb-toc-list__link" data-gb-toc-link href="#<?php echo esc_attr( $gb_item['id'] ); ?>"><span class="gb-toc-list__num" aria-hidden="true"><?php echo esc_html( $gb_item['num'] ); ?></span><span><?php echo esc_html( $gb_item['text'] ); ?></span></a>
+			<?php foreach ( $garuda_mag_toc_items as $garuda_mag_item ) : ?>
+				<li class="gb-toc-list__item<?php echo 3 === (int) $garuda_mag_item['level'] ? ' gb-toc-list__item--sub' : ''; ?>">
+					<a class="gb-toc-list__link" data-gb-toc-link href="#<?php echo esc_attr( $garuda_mag_item['id'] ); ?>"><span class="gb-toc-list__num" aria-hidden="true"><?php echo esc_html( $garuda_mag_item['num'] ); ?></span><span><?php echo esc_html( $garuda_mag_item['text'] ); ?></span></a>
 				</li>
 			<?php endforeach; ?>
 		</ol>
@@ -75,9 +75,9 @@ endif;
 	</div>
 	<div data-gb-toc-slot>
 		<ol class="gb-toc-list">
-			<?php foreach ( $gb_toc_items as $gb_item ) : ?>
-				<li class="gb-toc-list__item<?php echo 3 === (int) $gb_item['level'] ? ' gb-toc-list__item--sub' : ''; ?>">
-					<a class="gb-toc-list__link" data-gb-toc-link href="#<?php echo esc_attr( $gb_item['id'] ); ?>"><span class="gb-toc-list__num" aria-hidden="true"><?php echo esc_html( $gb_item['num'] ); ?></span><span><?php echo esc_html( $gb_item['text'] ); ?></span></a>
+			<?php foreach ( $garuda_mag_toc_items as $garuda_mag_item ) : ?>
+				<li class="gb-toc-list__item<?php echo 3 === (int) $garuda_mag_item['level'] ? ' gb-toc-list__item--sub' : ''; ?>">
+					<a class="gb-toc-list__link" data-gb-toc-link href="#<?php echo esc_attr( $garuda_mag_item['id'] ); ?>"><span class="gb-toc-list__num" aria-hidden="true"><?php echo esc_html( $garuda_mag_item['num'] ); ?></span><span><?php echo esc_html( $garuda_mag_item['text'] ); ?></span></a>
 				</li>
 			<?php endforeach; ?>
 		</ol>

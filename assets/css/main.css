@@ -67,6 +67,10 @@ html.gb-dark :focus-visible{outline-color:#fff}
 .gb-sr-only,.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .gb-skip-link{position:absolute;left:24px;top:-60px;z-index:500;background:var(--yellow);color:#000;padding:10px 18px;font-weight:600;transition:top .2s}
 .gb-skip-link:focus{top:12px}
+/* Admin bar WP (32px desktop, 46px <=782px): tautan lewati yang
+   terfokus tampil di bawah admin bar, bukan tertutup di belakangnya. */
+body.admin-bar .gb-skip-link:focus{top:44px}
+@media(max-width:782px){body.admin-bar .gb-skip-link:focus{top:46px}}
 .gb-container{max-width:var(--container);margin-inline:auto;padding-inline:var(--pad);width:100%}
 .gb-rule{border:0;border-top:1px solid var(--line);margin:0;width:100%}
 
@@ -90,7 +94,7 @@ html.gb-dark :focus-visible{outline-color:#fff}
 /* Chevron submenu desktop: tombol/span saudara tautan menu (walker PHP) */
 .gb-nav__list>li>.gb-submenu-toggle{
   display:inline-flex;align-items:center;justify-content:center;
-  width:22px;height:76px;margin-left:-8px;color:#fff;flex:none;
+  width:32px;height:76px;margin-left:-8px;color:#fff;flex:none;
 }
 .gb-nav__list>li>.gb-submenu-toggle:hover{color:var(--yellow)}
 .gb-submenu-toggle__icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
@@ -142,9 +146,23 @@ html.gb-dark .gb-nav__list .sub-menu{background:#1e1e1e;color:#fff}
 .gb-hamburger__line--short{width:11.5px}
 
 /* ---------- Marquee ---------- */
-.gb-marquee{background:var(--marquee);height:40px;overflow:hidden;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.gb-marquee{position:relative;background:var(--marquee);height:40px;overflow:hidden;display:flex;align-items:center;border-bottom:1px solid var(--line)}
 .gb-marquee__track{display:flex;width:max-content;animation:garuda-marquee 32s linear infinite}
-.gb-marquee:hover .gb-marquee__track{animation-play-state:paused}
+.gb-marquee:hover .gb-marquee__track,
+.gb-marquee:focus-within .gb-marquee__track,
+.gb-marquee.gb-paused .gb-marquee__track,
+.gb-marquee--paused .gb-marquee__track{animation-play-state:paused}
+/* Tombol jeda/lanjut marquee: target 44x40 menempel tepi kanan di
+   atas track, latar sama dengan strip agar teks tidak menembus. */
+.gb-marquee__pause,.gb-marquee__toggle{
+  position:absolute;right:0;top:0;z-index:2;width:44px;height:40px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--marquee);color:var(--text);
+  border-left:1px solid var(--line);
+}
+.gb-marquee__pause,.gb-marquee__toggle svg{width:16px;height:16px}
+.gb-marquee__pause,.gb-marquee__toggle:hover{color:var(--ink)}
+.gb-marquee__pause,.gb-marquee__toggle[aria-pressed="true"]{color:var(--ink)}
 .gb-marquee__item{flex:none;font-size:14px;line-height:40px;color:var(--text);padding:0 28px;white-space:nowrap}
 @keyframes garuda-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
@@ -295,7 +313,7 @@ html.gb-dark .gb-meta__date{color:var(--muted)}
 .gb-card--overlay .gb-card__img{position:absolute;inset:0;width:100%;height:100%}
 .gb-card--overlay::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,0) 42%,rgba(0,0,0,0) 55%,rgba(0,0,0,.68) 100%);
+  background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.72) 34%,rgba(0,0,0,.18) 52%,rgba(0,0,0,.72) 76%,rgba(0,0,0,.88) 100%);
 }
 .gb-card__overlay{
   position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
@@ -403,24 +421,6 @@ html.gb-dark .gb-meta__date{color:var(--muted)}
 .gb-video-layout{display:grid;grid-template-columns:minmax(0,677fr) minmax(0,1fr);gap:24px;align-items:start}
 .gb-video-layout__main{min-width:0}
 .gb-video-layout__list{display:flex;flex-direction:column;min-width:0}
-/* Newsletter gelap rata kiri */
-.gb-newsletter{background:var(--dark-box);color:#fff;padding:38px 64px;margin-top:80px}
-html.gb-dark .gb-newsletter{border:1px solid var(--line)}
-.gb-newsletter__title{font-family:var(--font-head);font-size:30px;color:#fff;margin:0 0 10px}
-.gb-newsletter__text{color:#cdcdcd;max-width:560px;margin:0 0 24px;font-size:16px;line-height:1.65}
-.gb-newsletter__label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.gb-newsletter__form{display:flex;gap:0;max-width:640px}
-.gb-newsletter__input{
-  flex:1;min-width:0;height:52px;padding:0 18px;border:1px solid #343434;
-  background:#fff;color:#000;border-radius:0;
-}
-.gb-newsletter__submit{
-  flex:none;height:52px;padding:0 26px;background:#fff;color:#000;
-  font-family:var(--font-head);font-size:17px;display:inline-flex;align-items:center;gap:10px;
-  border-left:1px solid #d9d9d9;
-}
-.gb-newsletter__submit:hover{background:var(--yellow)}
-.gb-newsletter__submit svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Muat artikel lainnya */
 .gb-load-more{text-align:center;margin-top:56px}
 .gb-load-more__btn{
@@ -469,7 +469,7 @@ html.gb-dark .gb-article__inlabel em{color:#0be6af}
 .gb-article__comments-badge:hover{background:rgba(0,0,0,.8);color:#fff;text-decoration:none}
 .gb-article__comments-badge .gb-meta__comment-icon{width:14px;height:14px}
 .gb-article__caption{font-size:13px;color:var(--muted);margin-top:8px}
-/* Badan: kolom sempit 720, sidebar 326 (tanpa rel bagikan di kepala) */
+/* Badan: kolom sempit 720, sidebar 326 */
 .gb-article__layout{
   display:grid;grid-template-columns:minmax(0,808px) 326px;
   gap:40px;justify-content:center;padding:44px 0 0;align-items:start;
@@ -477,21 +477,11 @@ html.gb-dark .gb-article__inlabel em{color:#0be6af}
 .gb-article__main{min-width:0}
 .gb-article__columns{display:block}
 .gb-article__body{min-width:0;max-width:720px}
-.gb-share{display:flex;flex-direction:column;align-items:center;gap:12px}
-.gb-share__label{writing-mode:vertical-rl;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.gb-share__list{display:flex;flex-direction:column;gap:10px}
-.gb-share__btn{
-  width:42px;height:42px;border:1px solid var(--line);color:var(--ink);
-  display:inline-flex;align-items:center;justify-content:center;background:var(--bg);
-}
-.gb-share__btn svg{width:18px;height:18px}
-.gb-share__btn:hover,.gb-share__btn.gb-copied{background:var(--yellow);color:#000;border-color:var(--yellow);text-decoration:none}
 
 /* Daftar isi pola Garuda Lite: TIDAK PERNAH kotak inline di artikel.
    HP/tablet (<=1024px): tombol tab fixed tepi kanan tengah vertikal +
    panel meluncur dari kanan. Desktop (>=1025px): daftar di atas
    sidebar kanan. Penomoran hierarkis, penanda aktif scrollspy. */
-.gb-article__content .sseo-toc{display:none!important}
 html.gb-dark .gb-article__content details{background:var(--surface);color:var(--text);border-color:var(--line)}
 /* Kotak semat konten lama (.pd-embed) ber-gaya inline terang:
    di mode gelap ikuti permukaan tema agar tidak menyilaukan. */
@@ -521,7 +511,7 @@ html.gb-dark .gb-toc-list__link.gb-active .gb-toc-list__num{color:#0be6af}
   .gb-toc-side .gb-toc-list__item--sub .gb-toc-list__link{font-size:13.5px}
 }
 /* HP/tablet: tombol tab tepi kanan + panel daftar isi */
-.gb-toc-btn{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:260;width:34px;height:44px;border-radius:12px 0 0 12px;border:1px solid var(--line);border-right:0;background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:-4px 4px 14px rgba(0,0,0,.14)}
+.gb-toc-btn{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:260;width:44px;height:44px;border-radius:12px 0 0 12px;border:1px solid var(--line);border-right:0;background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:-4px 4px 14px rgba(0,0,0,.14)}
 .gb-toc-btn svg{width:18px;height:18px}
 .gb-toc-overlay{position:fixed;inset:0;z-index:270;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .28s ease}
 .gb-toc-overlay.gb-open{opacity:1;pointer-events:auto}
@@ -535,7 +525,7 @@ body.admin-bar .gb-toc-panel{top:32px;height:calc(100vh - 32px);height:calc(100d
 .gb-toc-panel__close:hover{background:var(--chip)}
 .gb-toc-panel__close svg{width:19px;height:19px}
 @media(max-width:760px){
-  .gb-toc-btn{width:32px;height:42px}
+  .gb-toc-btn{width:44px;height:44px}
   .gb-toc-btn svg{width:17px;height:17px}
   .gb-toc-panel .gb-toc-list__link{font-size:14px}
   .gb-toc-panel .gb-toc-list__item--sub .gb-toc-list__link{font-size:13.5px}
@@ -637,7 +627,7 @@ html.gb-dark .gb-page-links .post-page-numbers.current{background:var(--yellow);
 /* Tag artikel: menyatu mengalir dalam aliran akhir artikel (aturan
    .gb-endline__tags di blok bawah artikel); tidak ada blok tag terpisah. */
 
-/* Bawah artikel pola Garuda: meta, bagikan, tombol komentar kuning,
+/* Bawah artikel pola Garuda: meta, tombol komentar kuning,
    Previous/Next dua kolom, Related Posts, Recent Post,
    You Might Also Like, Editor Pick */
 /* Jarak blok bawah disamakan meta bawah Garuda Blog live (diukur
@@ -688,10 +678,6 @@ html.gb-dark .gb-page-links .post-page-numbers.current{background:var(--yellow);
   display:inline;min-height:0;padding:2px 3px;
 }
 .gb-endline__tag:hover{background:var(--yellow);color:#000;text-decoration:none}
-.gb-article-bottom__share{margin-top:24px}
-.gb-share--bottom{flex-direction:row;justify-content:flex-start;align-items:center}
-.gb-share--bottom .gb-share__label{writing-mode:horizontal-tb}
-.gb-share--bottom .gb-share__list{flex-direction:row}
 .gb-article-bottom__comment-btn{
   display:block;margin-top:28px;padding:16px 20px;text-align:center;
   background:var(--yellow);color:#000;
@@ -732,13 +718,14 @@ html.gb-dark .gb-author-card__more{color:#0be6af}
   .gb-author-card__name{font-size:24px}
   .gb-author-card__bio{font-size:15px}
 }
-/* Formulir komentar tersembunyi sampai tombol Tambah Komentar ditekan
-   (kelas gb-js dipasang skrip bootstrap sebelum cat pertama; tanpa JS
-   formulir tetap tampil). Daftar komentar yang sudah ada tetap terlihat. */
+/* Formulir komentar tersembunyi sampai tombol Tambah Komentar ditekan,
+   hanya pada seksi yang ditandai .gb-comments--collapsible (kelas itu
+   dipasang hanya bila tombol + skripnya ada; tanpa itu formulir tetap
+   tampil). Daftar komentar yang sudah ada tetap terlihat. */
 .gb-comments .comment-respond{scroll-margin-top:24px}
-html.gb-js .gb-comments .comment-respond{display:none}
-html.gb-js .gb-comments.gb-open .comment-respond{display:block}
-html.gb-js .gb-article-bottom .gb-comments:not(.gb-open):not(:has(.gb-comments__list,.gb-comments__closed)){display:none}
+.gb-comments--collapsible .comment-respond{display:none}
+.gb-comments--collapsible.gb-open .comment-respond{display:block}
+.gb-article-bottom .gb-comments--collapsible:not(.gb-open):not(:has(.gb-comments__list,.gb-comments__closed)){display:none}
 .gb-article-bottom .gb-comments{margin-top:36px}
 /* Previous/Next: garis atas/bawah halus 1px, teks kedua kolom rata
    kiri, garis pemisah vertikal halus di tengah antar-kolom. */
@@ -921,7 +908,7 @@ html.gb-dark .gb-pagination .page-numbers.current{background:var(--yellow);color
   padding:13px 16px;border-radius:0;margin-bottom:18px;
 }
 .gb-comment-form textarea{min-height:150px;resize:vertical}
-.gb-comment-form input:focus,.gb-comment-form textarea:focus{border-color:var(--ink);outline:none}
+.gb-comment-form input:focus,.gb-comment-form textarea:focus{border-color:var(--ink)}
 .gb-comment-form .comment-form-cookies-consent label{display:inline;font-weight:400;margin-left:8px}
 .gb-comment-form__submit{
   display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;
@@ -996,7 +983,13 @@ html.gb-dark .gb-comment-form__submit{background:var(--yellow);color:#000}
   font-size:20px;line-height:1.3;padding:10px 0;
 }
 .gb-search-overlay__input::placeholder{color:var(--muted)}
-.gb-search-overlay__input:focus{outline:none}
+/* Fokus terlihat sebagai ring pada baris pencarian utuh; outline input
+   sendiri dibuat transparan (tetap muncul di mode forced-colors)
+   agar tidak ada ring ganda di dalam baris. */
+.gb-search-overlay__row:focus-within{
+  border-color:var(--ink);box-shadow:0 0 0 3px var(--yellow);
+}
+.gb-search-overlay__input:focus-visible{outline:2px solid transparent;outline-offset:2px;box-shadow:none}
 .gb-search-overlay__submit{
   flex:none;width:52px;height:52px;background:var(--yellow);color:#000;
   display:inline-flex;align-items:center;justify-content:center;
@@ -1127,7 +1120,7 @@ html.gb-dark .gb-comment-form__submit{background:var(--yellow);color:#000}
   .gb-card--hero-center .gb-card__img{position:absolute;inset:0;width:100%;height:100%}
   .gb-card--hero-center::after{
     content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,0) 42%,rgba(0,0,0,0) 55%,rgba(0,0,0,.68) 100%);
+    background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.72) 34%,rgba(0,0,0,.18) 52%,rgba(0,0,0,.72) 76%,rgba(0,0,0,.88) 100%);
   }
   .gb-card--hero-center .gb-card__body{
     position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
@@ -1160,12 +1153,9 @@ html.gb-dark .gb-comment-form__submit{background:var(--yellow);color:#000}
   .gb-section--desktop-only{display:none}
   .gb-video-layout{grid-template-columns:minmax(0,1fr)}
   .gb-section{margin-top:56px}
-  .gb-newsletter{margin-top:56px;padding:34px 28px}
   .gb-article__head{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 0}
   .gb-article__layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:32px}
   .gb-article__body{max-width:none}
-  .gb-share__label{writing-mode:horizontal-tb}
-  .gb-share__list{flex-direction:row}
   .gb-related__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gb-footer__columns{gap:28px}
   .wp-block-columns{flex-direction:column}
@@ -1195,8 +1185,6 @@ html.gb-dark .gb-comment-form__submit{background:var(--yellow);color:#000}
   .gb-article__content .table-wrap table,.gb-article__content .wp-block-table table{display:table;min-width:640px}
   .gb-article__content th,.gb-article__content td{white-space:nowrap}
   .gb-archive__title,.gb-page__title{font-size:34px}
-  .gb-newsletter{padding:32px 24px}
-  .gb-newsletter__title{font-size:26px}
   .gb-404__head{padding:70px 0 60px}
   .gb-404__code{font-size:96px}
   .gb-404__title{font-size:30px}
@@ -1235,7 +1223,7 @@ html.gb-dark .gb-comment-form__submit{background:var(--yellow);color:#000}
 }
 @media print{
   .gb-header,.gb-footer,.gb-marquee,.gb-offcanvas,.gb-scrim,.gb-search-overlay,
-  .gb-scroll-top,.gb-sidebar,.gb-related,.gb-comments,.gb-newsletter,.gb-toc-btn,.gb-toc-overlay,.gb-toc-panel{display:none!important}
+  .gb-scroll-top,.gb-sidebar,.gb-related,.gb-comments,.gb-toc-btn,.gb-toc-overlay,.gb-toc-panel{display:none!important}
   body{background:#fff;color:#000}
   .gb-article__layout{grid-template-columns:minmax(0,1fr)}
 }
@@ -1658,7 +1646,7 @@ html.gb-dark .gb-article__content thead th{
 .gb-thumb-list__media .gb-card__placeholder{width:100%;height:100%}
 .gb-thumb-list__body{min-width:0}
 .gb-thumb-list__cat{
-  display:inline-block;color:#fff;font-size:11px;font-weight:700;
+  display:inline-block;background:#0a6b73;color:#fff;font-size:11px;font-weight:700;
   letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;line-height:1.4;
 }
 .gb-thumb-list__cat:hover{color:#fff;text-decoration:none;filter:brightness(1.12)}
@@ -1678,7 +1666,7 @@ html.gb-dark .gb-article__content thead th{
 }
 .gb-tabs__tab span{display:inline-block}
 .gb-tabs__tab:hover{color:var(--ink)}
-.gb-tabs__tab.is-active{background:#0e8a94;color:#fff}
+.gb-tabs__tab.is-active{background:#0a6b73;color:#fff}
 .gb-tabs__panel[hidden]{display:none}
 
 /* Random Post sidebar kanan: lencana nomor kuning di thumbnail
@@ -1776,7 +1764,6 @@ html.gb-dark .gb-article__content thead th{
 .gb-meta{gap:8px 12px}
 :root{--muted:#454545;--blue:#155a94;--red:#b91c0c}
 html.gb-dark{--muted:#c9c9c9}
-.gb-tabs__tab.is-active{background:#0a6b73;color:#fff}
 .gb-services-btn{background:#b91c0c;color:#fff}
 .gb-footer{color:#e8e8e8}
 .gb-section--top-week .gb-top-week__media{display:block;margin:0 0 14px;overflow:hidden;background:var(--surface,#111);aspect-ratio:16/10}
@@ -1839,6 +1826,38 @@ body.page-template-page-full-hero .gb-header{background:#062733;border-bottom:0}
 .alignfull{max-width:none;width:100vw;margin-inline:calc(50% - 50vw)}
 .gb-custom-header{line-height:0}
 .gb-custom-header__img{width:100%;height:auto;max-height:400px;object-fit:cover}
-.gb-callout,.is-style-garuda-callout{background:var(--chip);border-left:4px solid var(--yellow);padding:20px 24px;margin:0 0 1.2em}
+.gb-callout,.is-style-garuda-mag-callout{background:var(--chip);border-left:4px solid var(--yellow);padding:20px 24px;margin:0 0 1.2em}
 .gb-callout>:last-child{margin-bottom:0}
-.is-style-garuda-accent{border-left:4px solid var(--yellow);padding-left:20px;font-style:italic}
+.is-style-garuda-mag-accent{border-left:4px solid var(--yellow);padding-left:20px;font-style:italic}
+
+/* ---------- Aksesibilitas: latar kustom gelap + region scroll ---------- */
+/* Custom background pilihan pengguna (body.custom-background dari inti
+   WP) hanya berlaku mode terang; mode gelap tema menang agar teks
+   tetap terbaca di atas latar gelap tema. */
+html.gb-dark body.custom-background{
+  background-color:#161616!important;background-image:none!important;
+}
+/* Region yang bisa digeser (tabel, carousel, blok kode) dan dapat
+   menerima fokus keyboard: ring fokus di dalam tepi region agar
+   tidak terpotong overflow induk. */
+.gb-article__content .table-wrap:focus-visible,
+.gb-article__content .wp-block-table:focus-visible,
+.gb-article__content>table:focus-visible,
+.gb-article__content pre:focus-visible,
+.gb-numbered-list--carousel:focus-visible,
+.gb-recommended-track:focus-visible,
+.gb-recommended-full__track:focus-visible,
+.gb-spotlight-track:focus-visible,
+.gb-toc-side:focus-visible{
+  outline:2px solid var(--ink);outline-offset:-2px;
+  box-shadow:inset 0 0 0 4px var(--yellow);
+}
+html.gb-dark .gb-article__content .table-wrap:focus-visible,
+html.gb-dark .gb-article__content .wp-block-table:focus-visible,
+html.gb-dark .gb-article__content>table:focus-visible,
+html.gb-dark .gb-article__content pre:focus-visible,
+html.gb-dark .gb-numbered-list--carousel:focus-visible,
+html.gb-dark .gb-recommended-track:focus-visible,
+html.gb-dark .gb-recommended-full__track:focus-visible,
+html.gb-dark .gb-spotlight-track:focus-visible,
+html.gb-dark .gb-toc-side:focus-visible{outline-color:#fff}

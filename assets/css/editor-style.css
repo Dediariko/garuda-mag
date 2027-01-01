@@ -22,12 +22,12 @@ blockquote {
 	padding-left: 20px;
 	font-style: italic;
 }
-.gb-callout, .is-style-garuda-callout {
+.gb-callout, .is-style-garuda-mag-callout {
 	background: #f3f3f3;
 	border-left: 4px solid #ffd400;
 	padding: 20px 24px;
 }
-.is-style-garuda-accent {
+.is-style-garuda-mag-accent {
 	border-left: 4px solid #ffd400;
 	padding-left: 20px;
 	font-style: italic;
