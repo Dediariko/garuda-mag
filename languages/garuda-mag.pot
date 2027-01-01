@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2027-01-01T11:58:15+00:00\n"
-"Project-Id-Version: Garuda Mag 1.0.111\n"
+"Project-Id-Version: Garuda Mag 1.0.112\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/garuda-mag\n"
 "X-Domain: garuda-mag\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -20,10 +20,13 @@ msgid "Garuda Mag"
 msgstr ""
 
 #. Theme URI of the theme
-#. Author URI of the theme
 #: style.css:3
+msgid "https://themes.garuda.website/themes/garuda-mag/"
+msgstr ""
+
+#. Author URI of the theme
 #: style.css:5
-msgid "https://garuda.website/"
+msgid "https://www.garuda.website/"
 msgstr ""
 
 #. Description of the theme

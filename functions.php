@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GARUDA_MAG_VERSION', '1.0.111' );
+define( 'GARUDA_MAG_VERSION', '1.0.112' );
 
 /**
  * Apakah situs ini Garuda Website? Default identitas mockup (logo Garuda,
@@ -1160,7 +1160,7 @@ function garuda_mag_desktop_menu_categories_only( $items, $args ) {
 				// walker sebagai tingkat atas, jadi saring semua kedalaman.
 				// Home dipertahankan: ia item pertama baris bawah.
 				$url = trailingslashit( trim( (string) $item->url ) );
-				// Tautan root garuda.website (item "Garuda SEO") bukan kategori.
+				// Tautan root www.garuda.website (item "Garuda SEO") bukan kategori.
 				$host = (string) wp_parse_url( $url, PHP_URL_HOST );
 				$path = (string) wp_parse_url( $url, PHP_URL_PATH );
 				if ( preg_match( '/(^|\.)garuda\.website$/i', $host ) && '/' === $path ) {

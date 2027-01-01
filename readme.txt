@@ -4,7 +4,7 @@ Tags: blog, news, custom-logo, custom-header, custom-background, featured-images
 Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.111
+Stable tag: 1.0.112
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,9 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 * Theme screenshot and bundled logo artwork by Garuda Website, distributed under the GNU General Public License v2 or later.
 
 == Changelog ==
+
+= 1.0.112 =
+* Author URL now uses the www host (https://www.garuda.website/) consistently across the theme header, footer credit, service links and translation template.
 
 = 1.0.111 =
 * Distribution cleanup for the WordPress.org theme directory: `garuda-mag` text domain throughout, readme and copyright notice added, search forms moved to `get_search_form()` with a theme `searchform.php`, oEmbed discovery and host scripts left to WordPress core, comment-reply enqueued for threaded comments, editor style, block pattern and block styles, custom header/background, wide alignment and block styles support, and the standard `.sticky`, `.bypostauthor` and `.gallery-caption` classes.
