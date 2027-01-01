@@ -47,7 +47,7 @@ Actual scores vary with hosting, plugins, and content; the theme removes itself 
 - Social icons in the footer, legal links row, footer credit
 - Translation-ready, following the site language
 - Accessible: skip link, keyboard-friendly panels, visible focus, reduced-motion support
-- Touch targets at least 32px tall on tags, author and comment links, and chips; muted, link, button, tab, and footer colors meet contrast ratios (`accessibility.css` carries the patch)
+- Touch targets at least 32px tall on tags, author and comment links, and chips; muted, link, button, tab, and footer colors meet contrast ratios
 
 ## Requirements
 
@@ -58,12 +58,14 @@ Actual scores vary with hosting, plugins, and content; the theme removes itself 
 
 ## Installation
 
-1. Download `garuda-mag-1.0.0.zip` from [GitHub Releases](../../releases).
+1. Download `garuda-mag.zip` from [GitHub Releases](../../releases).
 2. In WordPress, go to **Appearance → Themes → Add New → Upload Theme**.
 3. Upload the ZIP, install, and activate.
 4. Assign your menus to the **Primary** and **Footer** locations, then add widgets if you want to extend the homepage sidebars.
 
 ## Updates
+
+Current version: **1.0.111** — distribution cleanup for the WordPress.org theme directory (text domain, readme, search forms, comment-reply, editor style, block pattern/styles, custom header/background), verified with the official Theme Check plugin on WordPress 7.2 with no required or warning results. The complete installable package, including fonts and images, is `garuda-mag.zip`.
 
 Garuda Mag is distributed through GitHub Releases. Download the newest ZIP from the Releases page and upload it the same way; your content, menus, and settings stay untouched.
 

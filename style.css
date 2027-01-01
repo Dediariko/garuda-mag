@@ -1,0 +1,22 @@
+/*
+Theme Name: Garuda Mag
+Theme URI: https://garuda.website/
+Author: Garuda Website
+Author URI: https://garuda.website/
+Description: A lightweight magazine theme for blogs, news portals and comprehensive content sites, built for Core Web Vitals. No page builder and no jQuery: one stylesheet, one small deferred script, local subset fonts, a three-column magazine homepage, automatic table of contents, dark mode, related posts and a search panel. Works alongside your SEO plugin without duplicating meta or schema output.
+Version: 1.0.111
+Requires at least: 6.3
+Tested up to: 7.2
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: garuda-mag
+Tags: blog, news, custom-logo, custom-header, custom-background, featured-images, threaded-comments, translation-ready, editor-style, wide-blocks
+
+Garuda Mag WordPress Theme, Copyright 2025-2027 Garuda Website
+Garuda Mag is distributed under the terms of the GNU GPL v2 or later.
+
+All theme styles live in assets/css/main.css (enqueued from
+functions.php). This file only carries the theme header so WordPress
+can recognise the theme.
+*/

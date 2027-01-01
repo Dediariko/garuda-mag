@@ -1,0 +1,37 @@
+/*
+ * Garuda Mag editor style: matches the article typography on the front end.
+ * Garuda Mag WordPress Theme, Copyright 2025-2027 Garuda Website.
+ * Distributed under the GNU General Public License v2 or later.
+ */
+body {
+	font-family: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	font-size: 17px;
+	line-height: 1.7;
+	color: #161616;
+}
+h1, h2, h3, h4, h5, h6 {
+	font-family: "Oswald", "Arial Narrow", Arial, sans-serif;
+	font-weight: 400;
+	line-height: 1.25;
+	color: #000;
+}
+a { color: #0645ad; }
+blockquote {
+	border-left: 4px solid #ffd400;
+	margin-left: 0;
+	padding-left: 20px;
+	font-style: italic;
+}
+.gb-callout, .is-style-garuda-callout {
+	background: #f3f3f3;
+	border-left: 4px solid #ffd400;
+	padding: 20px 24px;
+}
+.is-style-garuda-accent {
+	border-left: 4px solid #ffd400;
+	padding-left: 20px;
+	font-style: italic;
+}
+.sticky { position: relative; }
+.bypostauthor { border-left: 3px solid #ffd400; padding-left: 12px; }
+.gallery-caption { font-size: 13px; color: #525252; text-align: center; }

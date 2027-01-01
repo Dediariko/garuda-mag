@@ -1,0 +1,1844 @@
+/* Garuda Mag — satu berkas CSS tema klasik ringan.
+   Garuda Mag WordPress Theme, Copyright 2025-2027 Garuda Website.
+   Distributed under the GNU General Public License v2 or later. Tanpa framework.
+   Nama kelas mengikuti markup PHP (awalan gb-, BEM); kelas bawaan
+   WordPress (menu-item, sub-menu, comment-*, page-numbers, wp-block-*,
+   align*, custom-logo, admin-bar) tetap dipakai apa adanya. */
+
+/* ---------- Font lokal (subset latin, variabel) ---------- */
+@font-face{
+  font-family:"Oswald";font-style:normal;font-weight:400 600;font-display:swap;
+  src:url("../fonts/oswald.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;
+  src:url("../fonts/inter.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* ---------- Token ---------- */
+:root{
+  --bg:#fff;--surface:#fff;--ink:#000;--text:#161616;--muted:#525252;
+  --line:#d9d9d9;--chip:#f3f3f3;--marquee:#f3f3f3;
+  --yellow:#ffd400;--red:#ea3315;--blue:#1e73be;
+  --link:#0645ad;--link-hover:#003d8f;--link-visited:#5b3a8e;--link-mint:#0be6af;
+  --header-bg:#161616;--footer-bg:#040404;--dark-box:#161616;
+  --overlay-line:rgba(255,255,255,.3);
+  --font-head:"Oswald","Arial Narrow",Arial,sans-serif;
+  --font-body:"Inter",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --container:1448px;--pad:24px;
+}
+html.gb-dark{
+  --bg:#161616;--surface:#1e1e1e;--ink:#fff;--text:#f2f2f2;--muted:#b8b8b8;
+  --line:#343434;--chip:#262626;--marquee:#1e1e1e;--dark-box:#000;
+  --link:#8ec5ff;--link-hover:#b9d9ff;--link-visited:#c4a7f5;
+  color-scheme:dark;
+}
+
+/* ---------- Dasar ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+body.gb-panel-open,body.gb-search-open,body.gb-toc-open{overflow:hidden}
+[hidden]{display:none!important}
+h1,h2,h3,h4,h5,h6{
+  font-family:var(--font-head);font-weight:400;line-height:1.2;
+  color:var(--ink);margin:0 0 .6em;
+}
+p{margin:0 0 1em}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:2px;text-underline-offset:3px}
+ul,ol{margin:0;padding:0}
+li{list-style:none}
+img,video{max-width:100%;height:auto;display:block;border-radius:0}
+iframe,embed,object{max-width:100%;border:0}
+figure{margin:0}
+figcaption{font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+input,textarea,select{font:inherit;color:var(--text)}
+::selection{background:var(--yellow);color:#000}
+:focus-visible{outline:2px solid #000;outline-offset:2px;box-shadow:0 0 0 4px var(--yellow)}
+html.gb-dark :focus-visible{outline-color:#fff}
+.gb-sr-only,.screen-reader-text{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gb-skip-link{position:absolute;left:24px;top:-60px;z-index:500;background:var(--yellow);color:#000;padding:10px 18px;font-weight:600;transition:top .2s}
+.gb-skip-link:focus{top:12px}
+.gb-container{max-width:var(--container);margin-inline:auto;padding-inline:var(--pad);width:100%}
+.gb-rule{border:0;border-top:1px solid var(--line);margin:0;width:100%}
+
+/* ---------- Header ---------- */
+.gb-header{background:var(--header-bg);color:#fff;position:relative;z-index:120;border-bottom:1px solid rgba(255,230,0,.35)}
+.gb-header__inner{display:flex;align-items:center;gap:24px;height:76px}
+.gb-logo{flex:none;display:flex;align-items:center}
+.gb-logo__link,.gb-logo .custom-logo-link{display:block;line-height:0}
+.gb-logo__img,.gb-logo .custom-logo{width:auto;height:36px;max-width:216px;object-fit:contain;object-position:left center}
+@media(max-width:1400px){.gb-logo__img,.gb-logo .custom-logo{height:34.2px}}
+@media(max-width:1240px){.gb-logo__img,.gb-logo .custom-logo{height:32.4px}}
+.gb-nav{margin-left:0}
+.gb-nav__list{display:flex;align-items:center;gap:4px}
+.gb-nav__list>li{position:relative;display:flex;align-items:center}
+.gb-nav__list>li>a{
+  display:flex;align-items:center;gap:6px;height:76px;padding:0 12px;
+  font-family:var(--font-head);font-size:20px;font-weight:400;color:#fff;white-space:nowrap;
+}
+.gb-nav__list>li>a:hover{color:var(--yellow);text-decoration:none}
+.gb-nav__list .current-menu-item>a{color:var(--yellow)}
+/* Chevron submenu desktop: tombol/span saudara tautan menu (walker PHP) */
+.gb-nav__list>li>.gb-submenu-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:76px;margin-left:-8px;color:#fff;flex:none;
+}
+.gb-nav__list>li>.gb-submenu-toggle:hover{color:var(--yellow)}
+.gb-submenu-toggle__icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.gb-submenu-toggle[aria-expanded="true"] .gb-submenu-toggle__icon{transform:rotate(180deg)}
+/* Submenu desktop: putih 252px, item 16px */
+.gb-nav__list .sub-menu{
+  position:absolute;top:100%;left:0;width:252px;background:#fff;color:#000;
+  box-shadow:0 12px 32px rgba(0,0,0,.18);padding:10px 0;
+  opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .18s,transform .18s,visibility .18s;z-index:130;
+}
+html.gb-dark .gb-nav__list .sub-menu{background:#1e1e1e;color:#fff}
+.gb-nav__list li:hover>.sub-menu,.gb-nav__list li:focus-within>.sub-menu,.gb-nav__list li.gb-open>.sub-menu{
+  opacity:1;visibility:visible;transform:none;
+}
+.gb-nav__list .sub-menu li{position:relative}
+.gb-nav__list .sub-menu li a{display:block;padding:10px 20px;font-size:16px;line-height:1.4;color:inherit}
+.gb-nav__list .sub-menu li.menu-item-has-children>a{padding-right:44px}
+.gb-nav__list .sub-menu li a:hover{background:var(--chip);text-decoration:none}
+.gb-nav__list .sub-menu li>.gb-submenu-toggle{
+  position:absolute;top:0;right:0;width:40px;height:100%;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;color:inherit;
+}
+.gb-nav__list .sub-menu li>.gb-submenu-toggle .gb-submenu-toggle__icon{transform:rotate(-90deg)}
+.gb-nav__list .sub-menu li>.gb-submenu-toggle[aria-expanded="true"] .gb-submenu-toggle__icon{transform:rotate(90deg)}
+/* Submenu bertingkat kedalaman penuh: tingkat 3+ melayang ke samping. */
+.gb-nav__list .sub-menu .sub-menu{top:0;left:100%}
+/* Item atas paling kanan: submenu + tingkat dalamnya membuka ke kiri
+   agar tidak keluar layar. */
+.gb-nav__list>li:last-child>.sub-menu,.gb-nav__list>li:nth-last-child(2)>.sub-menu{left:auto;right:0}
+.gb-nav__list>li:last-child .sub-menu .sub-menu,
+.gb-nav__list>li:nth-last-child(2) .sub-menu .sub-menu{left:auto;right:100%}
+.gb-header__actions{display:flex;align-items:center;gap:2px;margin-left:auto}
+.gb-icon-btn{
+  width:48px;height:48px;flex:none;display:inline-flex;align-items:center;justify-content:center;
+  color:#fff;border-radius:0;
+}
+.gb-icon-btn svg{width:24px;height:24px}
+.gb-icon-btn:hover{color:var(--yellow)}
+.gb-services-btn{
+  flex:none;width:102px;height:40px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--red);color:#fff;font-family:var(--font-head);font-size:17px;letter-spacing:.02em;
+}
+.gb-services-btn:hover{background:#c92a10;text-decoration:none;color:#fff}
+/* Hamburger dua garis (glyph 24px, garis 17,5 & 11,5px, tebal 2px) */
+.gb-hamburger{display:none;width:48px;height:48px;flex:none;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;color:#fff}
+.gb-hamburger__line{display:block;height:2px;background:#fff}
+.gb-hamburger__line--long{width:17.5px}
+.gb-hamburger__line--short{width:11.5px}
+
+/* ---------- Marquee ---------- */
+.gb-marquee{background:var(--marquee);height:40px;overflow:hidden;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.gb-marquee__track{display:flex;width:max-content;animation:garuda-marquee 32s linear infinite}
+.gb-marquee:hover .gb-marquee__track{animation-play-state:paused}
+.gb-marquee__item{flex:none;font-size:14px;line-height:40px;color:var(--text);padding:0 28px;white-space:nowrap}
+@keyframes garuda-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- Panel menu mobile (offcanvas putih) ---------- */
+.gb-scrim{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:290;
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+}
+.gb-scrim.gb-open{opacity:1;visibility:visible}
+.gb-offcanvas{
+  position:fixed;top:0;left:0;height:100dvh;width:100%;z-index:300;
+  background:#fff;color:#000;overflow-y:auto;overscroll-behavior:contain;
+  transform:translateX(-105%);visibility:hidden;
+  transition:transform .3s ease,visibility 0s .3s;
+  box-shadow:8px 0 32px rgba(0,0,0,.2);
+}
+@media(min-width:576px){.gb-offcanvas{width:420px}}
+.gb-offcanvas.gb-open{transform:none;visibility:visible;transition:transform .3s ease}
+html.gb-dark .gb-offcanvas{background:#161616;color:#fff}
+body.admin-bar .gb-offcanvas{top:32px;height:calc(100dvh - 32px)}
+.gb-offcanvas__head{
+  height:73px;flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;border-bottom:1px solid var(--line);
+}
+.gb-offcanvas__close{width:48px;height:48px;margin-left:-12px;display:inline-flex;align-items:center;justify-content:center;color:inherit}
+.gb-offcanvas__theme{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:inherit}
+.gb-offcanvas__list>li{border-bottom:1px solid var(--line);position:relative}
+.gb-offcanvas__list>li>a{
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--font-head);font-size:20px;line-height:1.2;color:inherit;
+  padding:13px 56px 13px 24px;min-height:50px;
+}
+.gb-offcanvas__list>li>a:hover{color:inherit;text-decoration:none;background:var(--chip)}
+.gb-offcanvas__list>li>.gb-submenu-toggle{
+  position:absolute;top:0;right:0;width:56px;height:50px;
+  display:inline-flex;align-items:center;justify-content:center;color:inherit;
+}
+.gb-offcanvas__list>li>.gb-submenu-toggle .gb-submenu-toggle__icon{width:18px;height:18px}
+.gb-offcanvas__list .sub-menu{display:none;padding:4px 0 12px}
+.gb-offcanvas__list li.gb-open>.sub-menu{display:block}
+.gb-offcanvas__list .sub-menu li{position:relative}
+.gb-offcanvas__list .sub-menu li a{display:block;padding:9px 56px 9px 40px;font-size:16px;color:var(--muted)}
+.gb-offcanvas__list .sub-menu li a:hover{color:var(--ink);text-decoration:none}
+.gb-offcanvas__list .sub-menu li>.gb-submenu-toggle{
+  position:absolute;top:0;right:0;width:56px;height:44px;
+  display:inline-flex;align-items:center;justify-content:center;color:inherit;
+}
+/* Indentasi bertingkat mengikuti kedalaman menu (tingkat 3, 4, 5+). */
+.gb-offcanvas__list .sub-menu .sub-menu li a{padding-left:56px}
+.gb-offcanvas__list .sub-menu .sub-menu .sub-menu li a{padding-left:72px}
+.gb-offcanvas__list .sub-menu .sub-menu .sub-menu .sub-menu li a{padding-left:88px}
+.gb-offcanvas__featured{padding:28px 24px 36px}
+
+/* Chip umum (Featured di panel) */
+.gb-chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 7px;border-radius:2px;line-height:1.3}
+.gb-chip--featured{background:var(--yellow);color:#000}
+
+/* ---------- Daftar bernomor (panel, carousel, sidebar) ---------- */
+.gb-numbered-list__number{
+  flex:none;width:34px;height:34px;border-radius:50%;background:var(--yellow);color:#000;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:17px;line-height:1;
+}
+.gb-numbered-list__body{min-width:0}
+.gb-numbered-list__title{font-family:var(--font-head);font-weight:400;line-height:1.2;margin:0;color:inherit}
+.gb-numbered-list__title-link{color:inherit}
+.gb-numbered-list__title-link:hover{text-decoration:none}
+a.gb-numbered-list__title{display:block}
+a.gb-numbered-list__title:hover{text-decoration:none}
+/* Panel + sidebar: baris nomor di kiri, garis halus antar item */
+.gb-numbered-list--offcanvas .gb-numbered-list__item,
+.gb-numbered-list--sidebar .gb-numbered-list__item{
+  display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);
+}
+.gb-numbered-list--sidebar .gb-numbered-list__item:first-child{padding-top:0}
+.gb-numbered-list--offcanvas .gb-numbered-list__item:last-child,
+.gb-numbered-list--sidebar .gb-numbered-list__item:last-child{border-bottom:0}
+.gb-numbered-list--offcanvas .gb-numbered-list__body{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.gb-numbered-list--offcanvas .gb-numbered-list__title{font-size:18px}
+.gb-numbered-list--sidebar .gb-numbered-list__title{font-size:18px}
+.gb-numbered-list--sidebar .gb-meta__date{display:block;margin-top:6px;font-size:12px;font-weight:500}
+/* Carousel Top of the Week: nomor di atas judul */
+.gb-numbered-list--carousel{
+  display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;padding-bottom:4px;
+}
+.gb-numbered-list--carousel::-webkit-scrollbar{display:none}
+.gb-numbered-list--carousel .gb-numbered-list__item{flex:0 0 calc((100% - 72px)/4);scroll-snap-align:start;min-width:0}
+.gb-numbered-list--carousel .gb-numbered-list__number{margin-bottom:14px}
+.gb-numbered-list--carousel .gb-numbered-list__title{font-size:20px;margin:10px 0 6px}
+.gb-numbered-list--carousel .gb-meta__date{display:block;font-size:12px;font-weight:500}
+
+/* ---------- Meta kartu ---------- */
+.gb-meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;
+  font-size:12px;font-weight:500;line-height:1.4;color:var(--muted);
+}
+.gb-meta__chip{
+  display:inline-block;background:var(--chip);color:var(--ink);
+  padding:4px 6px;border-radius:2px;font-size:12px;font-weight:500;
+  letter-spacing:.03em;text-transform:uppercase;line-height:1.3;
+}
+.gb-meta__chip:hover{background:var(--yellow);color:#000;text-decoration:none}
+.gb-meta__date{color:#525252}
+html.gb-dark .gb-meta__date{color:var(--muted)}
+.gb-meta__author{font-weight:500;color:var(--muted)}
+.gb-meta__author-link{color:var(--ink);font-weight:500}
+.gb-meta__comments{margin-left:auto;color:var(--blue);display:inline-flex;align-items:center;gap:5px;font-weight:500}
+.gb-meta__comment-icon{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gb-meta__comments:hover{text-decoration:underline}
+/* Varian meta */
+.gb-meta--overlay{color:#fff}
+.gb-meta--overlay .gb-meta__chip{background:#fff;color:#000}
+.gb-meta--overlay .gb-meta__chip:hover{background:var(--yellow);color:#000}
+.gb-meta--overlay .gb-meta__date,
+.gb-meta--overlay .gb-meta__author,
+.gb-meta--overlay .gb-meta__author-link{color:#fff}
+.gb-meta--overlay .gb-meta__comments{color:#fff}
+.gb-meta--center{justify-content:center}
+.gb-meta--center .gb-meta__comments{margin-left:0}
+/* Meta artikel satu baris: chip Update + tanggal + by penulis tidak
+   membungkus; huruf diperkecil, nama penulis memendek elipsis bila perlu. */
+.gb-meta--article{font-size:12px;flex-wrap:nowrap;white-space:nowrap;gap:6px 8px;min-width:0}
+.gb-meta--article .gb-meta__chip{font-size:11px;padding:3px 5px;flex:none}
+.gb-meta--article .gb-meta__date{flex:none}
+.gb-meta--article .gb-meta__author{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.gb-meta--compact .gb-meta__comments{margin-left:0}
+
+/* ---------- Kartu ---------- */
+.gb-card{position:relative;min-width:0}
+.gb-card__media{display:block;overflow:hidden;background:var(--chip);border-radius:0}
+.gb-card__img{width:100%;height:100%;object-fit:cover;border-radius:0;transition:transform .35s ease}
+.gb-card:hover .gb-card__img{transform:scale(1.03)}
+.gb-card__placeholder{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;background:var(--chip);
+}
+.gb-card__placeholder-logo{max-width:70%;height:auto}
+.gb-card__title{font-family:var(--font-head);font-weight:400;line-height:1.2;margin:0}
+.gb-card__title-link{color:inherit}
+.gb-card__title-link:hover{text-decoration:none;color:inherit}
+.gb-card__excerpt{font-size:16px;line-height:1.65;color:var(--muted);margin:10px 0 0}
+.gb-card__rule{border:0;border-top:1px solid var(--line);margin:16px 0 12px;width:100%}
+
+/* Kartu overlay: judul di atas badan gambar, garis halus, meta dalam gambar */
+.gb-card--overlay{aspect-ratio:4/3;background:#000;overflow:hidden;color:#fff}
+.gb-card--overlay .gb-card__media{position:absolute;inset:0}
+.gb-card--overlay .gb-card__img{position:absolute;inset:0;width:100%;height:100%}
+.gb-card--overlay::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,0) 42%,rgba(0,0,0,0) 55%,rgba(0,0,0,.68) 100%);
+}
+.gb-card__overlay{
+  position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
+  padding:20px;color:#fff;
+}
+.gb-card--overlay .gb-card__title{font-size:24px;color:#fff}
+.gb-card--overlay .gb-card__rule{margin-top:auto;border-top-color:var(--overlay-line)}
+
+/* Kartu besar + grid non-overlay */
+.gb-card--large .gb-card__media,.gb-card--grid .gb-card__media{aspect-ratio:16/9}
+.gb-card--large .gb-card__body,.gb-card--grid .gb-card__body{padding-top:16px}
+.gb-card--large .gb-card__title,.gb-card--grid .gb-card__title{font-size:24px}
+
+.gb-compact-list{min-width:0}
+/* Kartu kompak horizontal: thumbnail 95x95 */
+.gb-card--compact{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.gb-card--compact:first-child{padding-top:0}
+.gb-card--compact:last-child{border-bottom:0;padding-bottom:0}
+.gb-card--compact .gb-card__media{flex:none;width:95px;height:95px;aspect-ratio:1/1}
+.gb-card--compact .gb-card__body{min-width:0;padding:0}
+.gb-card--compact .gb-card__title{font-size:20px}
+.gb-card--compact .gb-meta{margin-top:8px}
+
+/* Kartu kompak lebar (horizontal hero tengah, Video, hasil pencarian):
+   thumbnail 326px + teks */
+.gb-card--compact-wide{
+  display:grid;grid-template-columns:326px minmax(0,1fr);gap:24px;align-items:start;
+  padding:0;border-bottom:0;
+}
+.gb-card--compact-wide .gb-card__media{width:auto;height:auto;aspect-ratio:16/9}
+.gb-card--compact-wide .gb-card__title{font-size:24px}
+.gb-card--compact-wide .gb-meta{margin-top:14px}
+/* Daftar Video + hasil pencarian: thumbnail lebih kecil, garis antar item */
+.gb-video-layout__list .gb-card--compact-wide,
+.gb-search__list .gb-card--compact-wide{
+  grid-template-columns:180px minmax(0,1fr);gap:18px;
+  padding:18px 0;border-bottom:1px solid var(--line);
+}
+.gb-video-layout__list .gb-card--compact-wide:first-child,
+.gb-search__list .gb-card--compact-wide:first-child{padding-top:0}
+.gb-video-layout__list .gb-card--compact-wide:last-child,
+.gb-search__list .gb-card--compact-wide:last-child{border-bottom:0;padding-bottom:0}
+.gb-video-layout__list .gb-card--compact-wide .gb-card__excerpt{display:none}
+.gb-video-layout__list .gb-card--compact-wide .gb-card__title,
+.gb-search__list .gb-card--compact-wide .gb-card__title{font-size:20px}
+
+/* ---------- Hero beranda 326 / 677 / 326 ---------- */
+/* DOM tengah dulu (LCP + urutan HP); desktop ditata grid-area. */
+.gb-hero{
+  padding-top:36px;display:grid;gap:24px;justify-content:center;
+  grid-template-columns:326fr 677fr 326fr;
+  grid-template-areas:"left center right";
+}
+@media(min-width:1425px){.gb-hero{grid-template-columns:326px 677px 326px}}
+.gb-hero__left{grid-area:left}
+.gb-hero__center{grid-area:center}
+.gb-hero__right{grid-area:right}
+.gb-hero__left,.gb-hero__center,.gb-hero__right{
+  display:flex;flex-direction:column;gap:32px;min-width:0;position:relative;
+}
+.gb-hero__center::before,.gb-hero__right::before{
+  content:"";position:absolute;left:-12px;top:0;bottom:0;width:1px;background:var(--line);
+}
+/* Kartu tengah hero desktop: judul 40px rata tengah di bawah gambar */
+.gb-card--hero-center .gb-card__media{aspect-ratio:16/9}
+.gb-card--hero-center .gb-card__body{padding-top:22px;text-align:center}
+.gb-card--hero-center .gb-card__title{font-size:40px}
+.gb-card--hero-center .gb-card__excerpt{max-width:600px;margin-inline:auto}
+.gb-hero__center .gb-card--compact-wide{border-top:1px solid var(--line);padding-top:32px}
+
+/* ---------- Seksi beranda ---------- */
+.gb-section{margin-top:80px}
+.gb-section-head{
+  border-top:2px solid var(--ink);padding-top:16px;margin-bottom:32px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+.gb-section-head__title{font-family:var(--font-head);font-size:20px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin:0}
+.gb-section-head__link{font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap}
+.gb-section-head__link:hover{color:var(--ink)}
+.gb-section-head__arrows{display:flex;gap:8px}
+.gb-carousel-btn{
+  width:40px;height:40px;border:1px solid var(--line);color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;background:var(--bg);
+}
+.gb-carousel-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gb-carousel-btn:hover{background:var(--yellow);color:#000;border-color:var(--yellow)}
+.gb-carousel-btn[disabled]{opacity:.35;cursor:default}
+.gb-carousel-btn[disabled]:hover{background:var(--bg);color:var(--ink);border-color:var(--line)}
+/* Grid 677 / 326 / 326 (Trending Now, Most Popular) */
+.gb-three-columns{
+  display:grid;gap:24px;justify-content:center;
+  grid-template-columns:677fr 326fr 326fr;
+}
+@media(min-width:1425px){.gb-three-columns{grid-template-columns:677px 326px 326px}}
+.gb-three-columns__wide,.gb-three-columns__side{
+  display:flex;flex-direction:column;gap:32px;min-width:0;position:relative;
+}
+.gb-three-columns__side::before{
+  content:"";position:absolute;left:-12px;top:0;bottom:0;width:1px;background:var(--line);
+}
+/* Grid kartu (Latest Posts, Health, arsip, 404) */
+.gb-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 24px}
+.gb-section--health .gb-card-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+/* Video */
+.gb-video-layout{display:grid;grid-template-columns:minmax(0,677fr) minmax(0,1fr);gap:24px;align-items:start}
+.gb-video-layout__main{min-width:0}
+.gb-video-layout__list{display:flex;flex-direction:column;min-width:0}
+/* Newsletter gelap rata kiri */
+.gb-newsletter{background:var(--dark-box);color:#fff;padding:38px 64px;margin-top:80px}
+html.gb-dark .gb-newsletter{border:1px solid var(--line)}
+.gb-newsletter__title{font-family:var(--font-head);font-size:30px;color:#fff;margin:0 0 10px}
+.gb-newsletter__text{color:#cdcdcd;max-width:560px;margin:0 0 24px;font-size:16px;line-height:1.65}
+.gb-newsletter__label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gb-newsletter__form{display:flex;gap:0;max-width:640px}
+.gb-newsletter__input{
+  flex:1;min-width:0;height:52px;padding:0 18px;border:1px solid #343434;
+  background:#fff;color:#000;border-radius:0;
+}
+.gb-newsletter__submit{
+  flex:none;height:52px;padding:0 26px;background:#fff;color:#000;
+  font-family:var(--font-head);font-size:17px;display:inline-flex;align-items:center;gap:10px;
+  border-left:1px solid #d9d9d9;
+}
+.gb-newsletter__submit:hover{background:var(--yellow)}
+.gb-newsletter__submit svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Muat artikel lainnya */
+.gb-load-more{text-align:center;margin-top:56px}
+.gb-load-more__btn{
+  display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);color:var(--ink);
+  font-family:var(--font-head);font-size:17px;padding:14px 34px;
+}
+.gb-load-more__btn:hover{background:var(--yellow);color:#000;border-color:var(--yellow);text-decoration:none}
+.gb-load-more__btn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+.gb-load-more__status{margin:16px 0 0;color:var(--muted);font-size:15px}
+
+/* ---------- Breadcrumb ---------- */
+.gb-breadcrumb{margin:28px 0 0}
+.gb-breadcrumb__list{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.gb-breadcrumb__item{display:inline-flex;align-items:center;gap:8px;min-width:0;flex:none}
+.gb-breadcrumb__item:last-child{flex:1 1 auto;overflow:hidden}
+.gb-breadcrumb__current{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gb-breadcrumb__item+.gb-breadcrumb__item::before{content:"/";color:var(--line)}
+.gb-breadcrumb__link{color:var(--muted)}
+.gb-breadcrumb__link:hover{color:var(--ink)}
+.gb-breadcrumb__current{color:var(--ink);font-weight:500}
+
+/* ---------- Artikel (single) ---------- */
+.gb-article__head{
+  display:grid;grid-template-columns:minmax(0,1fr);
+  gap:28px;padding:40px 0 36px;
+}
+.gb-article__intro{min-width:0}
+.gb-article__category{margin-bottom:16px}
+.gb-article__inlabel{font-size:15px;color:var(--muted);margin:0 0 2px;display:flex;align-items:center;gap:8px}
+.gb-article__inlabel-line{display:inline-block;width:28px;height:1px;background:#d9d9d9;flex:none}
+.gb-article__inlabel em{font-style:italic;font-weight:700;color:#00796b}
+html.gb-dark .gb-article__inlabel em{color:#0be6af}
+.gb-article__inlabel a{color:var(--text);font-weight:400}
+.gb-article__title{font-size:52px;font-weight:500;line-height:1.12;margin:0 0 18px}
+.gb-article__subtitle{font-size:16px;line-height:1.4;color:var(--muted);margin:0 0 22px}
+.gb-article__featured{position:relative;min-width:0;width:100%}
+.gb-article__featured-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;background:var(--chip)}
+/* Ikon + angka komentar menempel di pojok atas badan gambar unggulan */
+.gb-article__comments-badge{
+  position:absolute;top:12px;right:12px;z-index:2;
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 9px;border-radius:999px;
+  background:rgba(0,0,0,.62);color:#fff;
+  font-size:12px;font-weight:600;line-height:1.3;
+}
+.gb-article__comments-badge:hover{background:rgba(0,0,0,.8);color:#fff;text-decoration:none}
+.gb-article__comments-badge .gb-meta__comment-icon{width:14px;height:14px}
+.gb-article__caption{font-size:13px;color:var(--muted);margin-top:8px}
+/* Badan: kolom sempit 720, sidebar 326 (tanpa rel bagikan di kepala) */
+.gb-article__layout{
+  display:grid;grid-template-columns:minmax(0,808px) 326px;
+  gap:40px;justify-content:center;padding:44px 0 0;align-items:start;
+}
+.gb-article__main{min-width:0}
+.gb-article__columns{display:block}
+.gb-article__body{min-width:0;max-width:720px}
+.gb-share{display:flex;flex-direction:column;align-items:center;gap:12px}
+.gb-share__label{writing-mode:vertical-rl;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.gb-share__list{display:flex;flex-direction:column;gap:10px}
+.gb-share__btn{
+  width:42px;height:42px;border:1px solid var(--line);color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;background:var(--bg);
+}
+.gb-share__btn svg{width:18px;height:18px}
+.gb-share__btn:hover,.gb-share__btn.gb-copied{background:var(--yellow);color:#000;border-color:var(--yellow);text-decoration:none}
+
+/* Daftar isi pola Garuda Lite: TIDAK PERNAH kotak inline di artikel.
+   HP/tablet (<=1024px): tombol tab fixed tepi kanan tengah vertikal +
+   panel meluncur dari kanan. Desktop (>=1025px): daftar di atas
+   sidebar kanan. Penomoran hierarkis, penanda aktif scrollspy. */
+.gb-article__content .sseo-toc{display:none!important}
+html.gb-dark .gb-article__content details{background:var(--surface);color:var(--text);border-color:var(--line)}
+/* Kotak semat konten lama (.pd-embed) ber-gaya inline terang:
+   di mode gelap ikuti permukaan tema agar tidak menyilaukan. */
+html.gb-dark .gb-article__content .pd-embed{color:var(--text)}
+html.gb-dark .gb-article__content .pd-embed textarea{
+  background:var(--surface)!important;color:var(--text)!important;
+  border-color:var(--line)!important;
+}
+html.gb-dark .gb-article__content summary{color:var(--ink)}
+.gb-toc-list{list-style:none;margin:0;padding:0}
+.gb-toc-list__item{margin:0}
+.gb-toc-list__link{display:flex;gap:9px;font-size:15px;font-weight:500;line-height:1.45;color:var(--text);padding:6px 4px;border-radius:8px}
+.gb-toc-list__link:hover{color:var(--ink);background:var(--chip);text-decoration:none}
+.gb-toc-list__link.gb-active{background:var(--chip);font-weight:700;color:var(--ink)}
+.gb-toc-list__num{flex:none;font-weight:600;color:var(--ink);min-width:26px}
+.gb-toc-list__link.gb-active .gb-toc-list__num{color:#00796b}
+html.gb-dark .gb-toc-list__link.gb-active .gb-toc-list__num{color:#0be6af}
+.gb-toc-list__item--sub .gb-toc-list__link{padding-left:22px;font-size:14px}
+.gb-toc-list__item--sub .gb-toc-list__num{min-width:34px}
+/* Desktop: daftar di sidebar */
+.gb-toc-side{display:none}
+@media(min-width:1025px){
+  .gb-toc-btn,.gb-toc-overlay,.gb-toc-panel{display:none!important}
+  .gb-toc-side{display:block;margin-bottom:44px;max-height:calc(100vh - 104px);overflow-y:auto;overflow-x:hidden;padding:2px 6px 10px 0}
+  .gb-toc-side__title{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--muted)}
+  .gb-toc-side .gb-toc-list__link{font-size:14px}
+  .gb-toc-side .gb-toc-list__item--sub .gb-toc-list__link{font-size:13.5px}
+}
+/* HP/tablet: tombol tab tepi kanan + panel daftar isi */
+.gb-toc-btn{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:260;width:34px;height:44px;border-radius:12px 0 0 12px;border:1px solid var(--line);border-right:0;background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:-4px 4px 14px rgba(0,0,0,.14)}
+.gb-toc-btn svg{width:18px;height:18px}
+.gb-toc-overlay{position:fixed;inset:0;z-index:270;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .28s ease}
+.gb-toc-overlay.gb-open{opacity:1;pointer-events:auto}
+.gb-toc-panel{position:fixed;top:0;right:0;z-index:280;width:330px;max-width:86vw;height:100vh;height:100dvh;background:var(--surface);color:var(--text);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.22);padding:18px 20px 24px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateX(106%);visibility:hidden;transition:transform .32s ease,visibility 0s linear .32s}
+.gb-toc-panel.gb-open{transform:translateX(0);visibility:visible;transition:transform .32s ease}
+body.admin-bar .gb-toc-panel{top:32px;height:calc(100vh - 32px);height:calc(100dvh - 32px)}
+@media(max-width:782px){body.admin-bar .gb-toc-panel{top:46px;height:calc(100vh - 46px);height:calc(100dvh - 46px)}}
+.gb-toc-panel__head{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.gb-toc-panel__title{margin:0;font-size:15px;font-weight:600;color:var(--muted)}
+.gb-toc-panel__close{margin-left:auto;width:38px;height:38px;border-radius:50%;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.gb-toc-panel__close:hover{background:var(--chip)}
+.gb-toc-panel__close svg{width:19px;height:19px}
+@media(max-width:760px){
+  .gb-toc-btn{width:32px;height:42px}
+  .gb-toc-btn svg{width:17px;height:17px}
+  .gb-toc-panel .gb-toc-list__link{font-size:14px}
+  .gb-toc-panel .gb-toc-list__item--sub .gb-toc-list__link{font-size:13.5px}
+}
+
+/* Badan artikel */
+.gb-article__content{font-size:20px;line-height:1.8;color:var(--text);min-width:0;overflow-wrap:break-word}
+.gb-article__content>*:first-child{margin-top:0}
+.gb-article__content p{margin:0 0 1.35em}
+.gb-article__content h2{font-size:34px;font-weight:500;margin:1.7em 0 .55em;scroll-margin-top:24px}
+.gb-article__content h3{font-size:27px;font-weight:500;margin:1.5em 0 .5em;scroll-margin-top:24px}
+.gb-article__content h4{font-size:22px;font-weight:500;margin:1.4em 0 .45em}
+.gb-article__content h5,.gb-article__content h6{font-size:19px;font-weight:500;margin:1.3em 0 .4em}
+/* Gaya tautan isi artikel = Garuda Citizen live (diukur 14 Des 2026):
+   teks biru, garis bawah putus-putus mint 1,5px offset 3px;
+   hover garis jadi solid, visited ungu, fokus outline jelas.
+   Berlaku Referensi + Baca juga; tautan gambar/tombol dikecualikan. */
+.gb-article__content a{color:var(--link);font-weight:400;text-decoration:underline dashed var(--link-mint);text-decoration-thickness:1.5px;text-underline-offset:3px;overflow-wrap:anywhere}
+.gb-article__content a:visited{color:var(--link-visited)}
+.gb-article__content a:hover{color:var(--link-hover);text-decoration-style:solid}
+.gb-article__content a:focus-visible{outline:2px solid var(--link-hover);outline-offset:2px}
+.gb-article__content figure a,.gb-article__content a:has(>img){text-decoration:none}
+.gb-article__content figure a:hover,.gb-article__content a:has(>img):hover{text-decoration:none}
+.gb-article__content ul,.gb-article__content ol{margin:0 0 1.35em;padding-left:1.4em}
+.gb-article__content ul li{list-style:disc;margin-bottom:.45em}
+.gb-article__content ol li{list-style:decimal;margin-bottom:.45em}
+.gb-article__content li>ul,.gb-article__content li>ol{margin:.45em 0 0}
+.gb-article__content strong{font-weight:600;color:var(--ink)}
+.gb-article__content blockquote{
+  border-left:4px solid var(--yellow);margin:1.6em 0;padding:4px 0 4px 24px;
+  font-family:var(--font-head);font-size:24px;line-height:1.4;color:var(--ink);
+}
+.gb-article__content blockquote p{margin:0 0 .6em}
+.gb-article__content blockquote cite{font-family:var(--font-body);font-size:14px;color:var(--muted);font-style:normal}
+/* Gambar isi artikel (infografik dsb): rasio asli wajib. JANGAN
+   aspect-ratio:auto — itu membunuh rasio atribut width/height dan
+   gambar lazy memanjang 1500px tercoreng (temuan 14 Des 2026). */
+.gb-article__content img{margin:1.4em auto;width:auto;max-width:100%;height:auto!important;object-fit:contain}
+.gb-article__content figure.alignfull img,.gb-article__content figure.alignwide img{width:auto;max-width:100%;margin-inline:auto}
+.gb-article__content figure{margin:1.6em 0}
+.gb-article__content figure img{margin:0}
+.gb-article__content figcaption{text-align:left}
+/* Iframe/video semat: rasio/tinggi asli dihormati (anotasi PHP
+   gb-embed--ratio/--fixed-height + style inline asli menang);
+   tanpa rasio jelas fallback responsif aman 16/9. */
+.gb-article__content iframe,.gb-article__content video{
+  display:block;width:100%;max-width:100%;height:auto;margin:1.4em auto;
+}
+.gb-article__content iframe{aspect-ratio:16/9}
+.gb-article__content video{aspect-ratio:auto}
+.gb-article__content iframe.gb-embed--ratio,
+.gb-article__content video.gb-embed--ratio{height:auto}
+.gb-article__content iframe.gb-embed--fixed-height,
+.gb-article__content video.gb-embed--fixed-height{aspect-ratio:auto}
+.gb-article__content hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+.gb-article__content code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.86em;background:var(--chip);padding:2px 6px}
+.gb-article__content pre{background:#161616;color:#f2f2f2;padding:20px;overflow-x:auto;font-size:15px;line-height:1.6;margin:1.4em 0}
+.gb-article__content pre code{background:none;padding:0;color:inherit}
+/* Blok kode berteks gelap eksplisit (#161616) wajib berlatar putih: tanpa latar,
+   teksnya hitam di atas latar pre gelap tema dan tak terlihat di mode gelap
+   (preseden tangkapan layar, artikel XML Sitemap). */
+.gb-article__content pre[style*="color:#161616"]:not([style*="background"]){background:#fff;border:1px solid #D9D9D9;border-radius:8px}
+/* Kotak inline berlatar terang/gelap tanpa warna teks eksplisit mewarisi
+   warna teks mode aktif: di mode gelap teks terang di atas kotak putih
+   tak terbaca, di mode terang teks gelap di atas kotak gelap sama saja
+   (preseden screenshot 348 kotak berlatar tanpa color). Warna inline artikel
+   tetap menang atas aturan ini. */
+.gb-article__content [style*="background:#f" i],
+.gb-article__content [style*="background:#e" i],
+.gb-article__content [style*="background-color:#ffef00" i]{color:#161616}
+.gb-article__content [style*="background:#0" i],
+.gb-article__content [style*="background:#1" i],
+.gb-article__content [style*="background:#222" i]{color:#f2f2f2}
+
+/* Tabel: scroll horizontal di HP, kata tidak pecah */
+.gb-article__content .table-wrap,.gb-article__content .wp-block-table{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.6em 0}
+.gb-article__content table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.55}
+.gb-article__content th{
+  font-family:var(--font-head);font-weight:500;font-size:16px;text-align:left;
+  background:var(--chip);color:var(--ink);padding:12px 14px;border:1px solid var(--line);
+}
+.gb-article__content td{padding:12px 14px;border:1px solid var(--line);vertical-align:top}
+.gb-article__content tr:nth-child(even) td{background:color-mix(in srgb,var(--chip) 45%,transparent)}
+/* Kotak Ringkasan/Referensi konten lama (markup isi tidak diubah) */
+.gb-article__content .summary-box,.gb-article__content .ringkasan-box{background:var(--chip);padding:26px 28px;margin:1.8em 0}
+.gb-article__content .summary-box h2,.gb-article__content .ringkasan-box h2{margin-top:0}
+.gb-article__content .references,.gb-article__content .referensi{font-size:16px;line-height:1.7}
+.gb-article__content .references li,.gb-article__content .referensi li{padding:8px 0;border-bottom:1px solid var(--line);list-style:none}
+/* Halaman artikel (wp_link_pages) + tag */
+.gb-page-links{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:36px;font-size:14px;font-weight:600;color:var(--muted)}
+.gb-page-links .post-page-numbers{
+  min-width:42px;height:42px;padding:0 12px;border:1px solid var(--line);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:16px;color:var(--ink);background:var(--bg);
+}
+.gb-page-links a.post-page-numbers:hover{background:var(--yellow);color:#000;border-color:var(--yellow);text-decoration:none}
+.gb-page-links .post-page-numbers.current{background:#000;color:#fff;border-color:#000}
+html.gb-dark .gb-page-links .post-page-numbers.current{background:var(--yellow);color:#000;border-color:var(--yellow)}
+/* Tag artikel: menyatu mengalir dalam aliran akhir artikel (aturan
+   .gb-endline__tags di blok bawah artikel); tidak ada blok tag terpisah. */
+
+/* Bawah artikel pola Garuda: meta, bagikan, tombol komentar kuning,
+   Previous/Next dua kolom, Related Posts, Recent Post,
+   You Might Also Like, Editor Pick */
+/* Jarak blok bawah disamakan meta bawah Garuda Blog live (diukur
+   14 Des 2026): margin atas 40px, garis halus, padding atas 8px. */
+.gb-article-bottom{margin-top:40px;border-top:1px solid var(--line);padding-top:8px;container-type:inline-size}
+/* Baris akhir artikel mengalir alami:
+   breadcrumb judul UTUH / UPDATE polos tanpa kotak + tanggal langsung
+   sesudahnya tanpa pemisah / / by penulis, aliran inline yang sama;
+   boleh turun ke baris
+   berikutnya, tidak dipaksa satu baris, tanpa elipsis, huruf wajar.
+   Garis halus pemisahnya border-top .gb-article-bottom di atasnya. */
+/* Jarak aliran akhir = meta bawah Garuda Blog live: huruf 12px,
+   line-height 14,4px (1,2), jarak antar-unsur 8px (pemisah / diberi
+   margin 4px tiap sisi). */
+.gb-article-bottom__endline{font-size:12px;line-height:1.5;color:var(--muted)}
+.gb-article-bottom__endline .gb-breadcrumb{display:inline;margin:0}
+.gb-article-bottom__endline .gb-breadcrumb__list{
+  display:inline;font-size:12px;white-space:normal;overflow:visible;
+}
+.gb-article-bottom__endline .gb-breadcrumb__item{display:inline}
+.gb-article-bottom__endline .gb-breadcrumb__item+.gb-breadcrumb__item::before{margin:0 4px}
+.gb-article-bottom__endline .gb-breadcrumb__current{
+  white-space:normal;overflow:visible;text-overflow:clip;
+}
+.gb-meta--bottom{display:inline;font-size:12px;white-space:normal}
+/* UPDATE aliran akhir: teks biasa, TANPA kotak/chip latar/padding. */
+.gb-meta--bottom .gb-meta__update{
+  background:none;padding:0;border:0;border-radius:0;
+  font-size:12px;font-weight:600;letter-spacing:.03em;color:var(--ink);
+}
+.gb-meta--bottom .gb-meta__date{margin-left:.35em}
+/* Pemisah aliran akhir artikel: tanda / antar-segmen, margin 4px
+   tiap sisi = jarak antar-unsur 8px seperti meta bawah Garuda. */
+.gb-endline__sep{margin:0 4px;color:var(--muted);opacity:.55}
+.gb-endline__sep--tag{margin:0 .35em}
+/* Tag menyatu dengan meta: tag mengalir
+   inline menyambung breadcrumb / UPDATE / penulis dalam aliran yang
+   sama, membungkus per tag mengikuti lebar kolom HP. Bukan satu blok
+   inline-flex tak terputus — blok seperti itu turun utuh ke baris
+   sendiri di HP dan meninggalkan ruang kosong sesudah penulis.
+   Tinggi baris disamakan unsur meta lain (tanpa min-height 32px
+   aksesibilitas di aliran akhir ini) agar ritmenya satu. */
+.gb-endline__tags{display:inline;font-size:12px;line-height:1.5}
+.gb-endline__tags-label{font-weight:600;color:var(--ink);white-space:nowrap;margin-right:.35em}
+.gb-endline__tag{font-weight:500;color:var(--ink);white-space:nowrap}
+.gb-article-bottom__endline .gb-endline__tag,
+.gb-article-bottom__endline .gb-meta__author-link{
+  display:inline;min-height:0;padding:2px 3px;
+}
+.gb-endline__tag:hover{background:var(--yellow);color:#000;text-decoration:none}
+.gb-article-bottom__share{margin-top:24px}
+.gb-share--bottom{flex-direction:row;justify-content:flex-start;align-items:center}
+.gb-share--bottom .gb-share__label{writing-mode:horizontal-tb}
+.gb-share--bottom .gb-share__list{flex-direction:row}
+.gb-article-bottom__comment-btn{
+  display:block;margin-top:28px;padding:16px 20px;text-align:center;
+  background:var(--yellow);color:#000;
+  font-family:var(--font-head);font-size:18px;font-weight:600;letter-spacing:.02em;
+}
+.gb-article-bottom__comment-btn:hover{background:#000;color:var(--yellow);text-decoration:none}
+html.gb-dark .gb-article-bottom__comment-btn:hover{background:#fff;color:#000}
+button.gb-article-bottom__comment-btn{width:100%;border:0;cursor:pointer}
+/* Bio penulis gaya Wow Japan di bawah kolom komentar, TANPA kotak:
+   hanya garis halus di atas dan di bawah blok bio; label kapital
+   aksen teal/mint, foto lingkaran berbingkai aksen di kiri, nama
+   besar, bio, tautan semua artikel. */
+.gb-author-card{
+  display:flex;gap:22px;align-items:flex-start;margin-top:36px;
+  padding:28px 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:transparent;
+}
+.gb-author-card__avatar{
+  flex:none;width:104px;height:104px;border-radius:50%;object-fit:cover;
+  border:4px solid #0be6af;
+}
+.gb-author-card__body{min-width:0}
+.gb-author-card__label{
+  display:block;font-size:13px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:#00796b;margin-bottom:8px;
+}
+html.gb-dark .gb-author-card__label{color:#0be6af}
+.gb-author-card__name{font-size:28px;line-height:1.15;margin:0 0 10px}
+.gb-author-card__bio{font-size:16px;line-height:1.65;color:var(--muted);margin:0 0 16px}
+html.gb-dark .gb-author-card__bio{color:#c9c4e8}
+.gb-author-card__more{font-weight:600;color:#00796b}
+html.gb-dark .gb-author-card__more{color:#0be6af}
+.gb-author-card__more:hover{text-decoration:underline;text-decoration-color:currentColor}
+@media (max-width:640px){
+  .gb-author-card{gap:16px;padding:22px 0}
+  .gb-author-card__avatar{width:76px;height:76px;border-width:3px}
+  .gb-author-card__name{font-size:24px}
+  .gb-author-card__bio{font-size:15px}
+}
+/* Formulir komentar tersembunyi sampai tombol Tambah Komentar ditekan
+   (kelas gb-js dipasang skrip bootstrap sebelum cat pertama; tanpa JS
+   formulir tetap tampil). Daftar komentar yang sudah ada tetap terlihat. */
+.gb-comments .comment-respond{scroll-margin-top:24px}
+html.gb-js .gb-comments .comment-respond{display:none}
+html.gb-js .gb-comments.gb-open .comment-respond{display:block}
+html.gb-js .gb-article-bottom .gb-comments:not(.gb-open):not(:has(.gb-comments__list,.gb-comments__closed)){display:none}
+.gb-article-bottom .gb-comments{margin-top:36px}
+/* Previous/Next: garis atas/bawah halus 1px, teks kedua kolom rata
+   kiri, garis pemisah vertikal halus di tengah antar-kolom. */
+.gb-prev-next{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;
+  margin-top:56px;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:28px 0;
+  text-align:left;
+}
+.gb-prev-next__item{min-width:0;text-align:left;padding-right:24px}
+.gb-prev-next__item:last-child{
+  text-align:left;padding-right:0;padding-left:24px;
+  border-left:1px solid var(--line);
+}
+.gb-prev-next__label{
+  display:block;font-size:12px;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:10px;
+}
+.gb-prev-next__title{font-size:22px;font-weight:500;line-height:1.3;margin:0 0 14px}
+.gb-prev-next__title a{color:var(--ink)}
+.gb-prev-next__title a:hover{text-decoration:underline}
+.gb-prev-next__date{display:block;margin-top:10px;font-size:12px;font-weight:500;color:var(--muted)}
+/* Seksi bawah artikel sesudah Previous/Next, urutan tetap:
+   Related Posts, Recent Post, You Might Also Like, Editor Pick. */
+.gb-bottom-section{margin-top:64px}
+.gb-bottom-section .gb-card__title{font-size:20px}
+
+/* Recommended for You lebar penuh di single post (pola Garuda Mag):
+   kartu overlay berjajar, judul di atas badan gambar, meta chip
+   kategori + by penulis + komentar di dalam gambar bawah, panah
+   geser kiri/kanan. Desktop 3 kartu, tablet 2, HP 1 + intip kartu
+   berikutnya agar judul tetap terbaca. */
+.gb-recommended-full{margin-top:72px;margin-bottom:8px}
+.gb-recommended-full .gb-section-head{
+  border-top:1px solid var(--line);padding-top:18px;margin-bottom:24px;
+}
+.gb-recommended-full .gb-section-head__title{
+  font-family:var(--font-body);font-size:18px;font-weight:500;
+  letter-spacing:0;text-transform:none;
+}
+.gb-recommended-full .gb-carousel-btn{border-radius:50%;background:var(--chip)}
+.gb-recommended-full__track{
+  display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;padding-bottom:4px;
+}
+.gb-recommended-full__track::-webkit-scrollbar{display:none}
+.gb-recommended-full__track .gb-card--overlay{
+  flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;min-width:0;
+}
+.gb-recommended-full__track .gb-card__title{font-size:20px}
+.gb-recommended-full__track .gb-meta--overlay{flex-wrap:nowrap;gap:6px 8px}
+.gb-recommended-full__track .gb-meta__author{
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+@media (max-width:1024px){
+  .gb-recommended-full__track .gb-card--overlay{flex-basis:calc((100% - 24px)/2)}
+}
+@media (max-width:640px){
+  .gb-recommended-full{margin-top:56px}
+  .gb-recommended-full__track{gap:16px}
+  .gb-recommended-full__track .gb-card--overlay{flex-basis:86%}
+  .gb-recommended-full__track .gb-card__overlay{padding:16px}
+}
+@media print{
+  .gb-recommended-full{display:none!important}
+}
+
+/* Artikel terkait */
+.gb-related{margin-top:72px}
+.gb-related__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.gb-related .gb-card__title{font-size:20px}
+
+/* ---------- Sidebar & widget ---------- */
+.gb-sidebar{min-width:0}
+.gb-widget{margin-bottom:44px}
+.gb-widget__title{
+  font-family:var(--font-head);font-size:20px;font-weight:500;letter-spacing:.04em;
+  text-transform:uppercase;border-top:2px solid var(--ink);
+  padding-top:14px;margin:0 0 20px;
+}
+.gb-widget .gb-card--compact .gb-card__title{font-size:18px}
+/* Widget wp-admin (dynamic_sidebar): daftar tautan pola garis halus */
+.gb-widget>ul>li{padding:13px 0;border-bottom:1px solid var(--line)}
+.gb-widget>ul>li:first-child{padding-top:0}
+.gb-widget>ul>li:last-child{border-bottom:0}
+.gb-widget>ul>li>a{font-family:var(--font-head);font-size:18px;line-height:1.3;color:var(--ink)}
+/* Komentar terbaru sidebar */
+.gb-recent-comments__item{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:13px 0;border-bottom:1px solid var(--line);
+  font-size:15px;line-height:1.6;color:var(--muted);
+}
+.gb-recent-comments__item:first-child{padding-top:0}
+.gb-recent-comments__item:last-child{border-bottom:0;padding-bottom:0}
+.gb-recent-comments__avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.gb-recent-comments__body{min-width:0}
+.gb-recent-comments__author{display:block;font-weight:600;color:var(--ink)}
+.gb-recent-comments__link{font-size:15px;color:var(--text)}
+.gb-recent-comments__link:hover{color:var(--ink)}
+
+/* ---------- Arsip / pencarian / halaman / 404 ---------- */
+.gb-archive__head{padding:44px 0 32px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.gb-archive__title{font-size:44px;font-weight:500;margin:0}
+.gb-archive__description{font-size:18px;line-height:1.65;color:var(--muted);max-width:720px;margin-top:14px}
+.gb-archive__description p{margin:0}
+.gb-search__query{color:var(--ink)}
+.gb-search__list{display:flex;flex-direction:column}
+.gb-empty{padding:56px 0;text-align:center}
+.gb-empty__text{font-size:18px;color:var(--muted);margin:0 0 24px}
+.gb-empty__btn{
+  display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;
+  font-family:var(--font-head);font-size:17px;padding:14px 30px;
+}
+html.gb-dark .gb-empty__btn{background:var(--yellow);color:#000}
+.gb-empty__btn:hover{background:var(--yellow);color:#000;text-decoration:none}
+/* Halaman statis */
+.gb-page__head{padding:44px 0 32px}
+.gb-page__title{font-size:44px;font-weight:500;margin:0 0 18px}
+.gb-page__subtitle{font-size:20px;line-height:1.6;color:var(--muted);margin:0}
+.gb-page__featured{margin:0 0 8px}
+.gb-page__featured-img{width:100%;aspect-ratio:16/9;object-fit:cover}
+/* Form pencarian inline (hasil pencarian + 404) */
+.gb-search-form{display:flex;max-width:560px;margin:28px auto 0;width:100%}
+.gb-archive__head .gb-search-form{margin-inline:0}
+.gb-search-form__label{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gb-search-form__row{display:flex;flex:1;min-width:0}
+.gb-search-form__input{
+  flex:1;min-width:0;height:52px;padding:0 18px;border:1px solid var(--line);
+  background:var(--bg);color:var(--text);border-radius:0;
+}
+.gb-search-form__submit{flex:none;height:52px;padding:0 24px;background:#000;color:#fff;font-family:var(--font-head);font-size:17px}
+html.gb-dark .gb-search-form__submit{background:var(--yellow);color:#000}
+.gb-search-form__submit:hover{background:var(--yellow);color:#000}
+/* 404 */
+.gb-404__head{text-align:center;padding:110px 0 90px}
+.gb-404__code{font-family:var(--font-head);font-size:140px;line-height:1;color:var(--yellow);-webkit-text-stroke:2px var(--ink);margin:0}
+.gb-404__title{font-size:40px;font-weight:500;margin:18px 0 12px}
+.gb-404__text{color:var(--muted);font-size:18px;max-width:520px;margin-inline:auto}
+.gb-404__head .gb-empty__btn{margin-top:28px}
+.gb-section--404-latest{margin-top:0}
+
+/* Pagination (the_posts_pagination: nav.gb-pagination > .nav-links) */
+.gb-pagination{margin:52px 0 8px}
+.gb-pagination .nav-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.gb-pagination .page-numbers{
+  min-width:42px;height:42px;padding:0 12px;border:1px solid var(--line);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-head);font-size:16px;color:var(--ink);background:var(--bg);
+}
+.gb-pagination a.page-numbers:hover{background:var(--yellow);color:#000;border-color:var(--yellow);text-decoration:none}
+.gb-pagination .page-numbers.current{background:#000;color:#fff;border-color:#000}
+html.gb-dark .gb-pagination .page-numbers.current{background:var(--yellow);color:#000;border-color:var(--yellow)}
+.gb-pagination .page-numbers.dots{border:0}
+
+/* ---------- Komentar bawaan WP ---------- */
+.gb-comments{margin-top:72px;border-top:2px solid var(--ink);padding-top:28px}
+.gb-comments__title{font-size:26px;font-weight:500;margin-bottom:8px}
+.gb-comments__list .comment{border-bottom:1px solid var(--line)}
+.gb-comments__list .comment-body{padding:24px 0}
+.gb-comments__list .comment-author{display:flex;align-items:center;gap:14px}
+.gb-comments__list .comment-author .avatar{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.gb-comments__list .comment-author .fn{font-family:var(--font-head);font-size:17px;font-style:normal;color:var(--ink)}
+.gb-comments__list .comment-author .says{display:none}
+.gb-comments__list .comment-metadata{font-size:13px;color:var(--muted);margin:6px 0 10px 62px}
+.gb-comments__list .comment-content{font-size:16px;line-height:1.7;margin-left:62px}
+.gb-comments__list .comment-content p{margin-bottom:.8em}
+.gb-comments__list .comment .reply{margin:10px 0 0 62px}
+.gb-comments__list .comment-reply-link{font-size:14px;font-weight:600;color:var(--blue)}
+.gb-comments__list .children{margin-left:40px}
+.gb-comments .comment-navigation{margin-top:24px}
+.gb-comments .comment-navigation .nav-links{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.gb-comments .comment-navigation a{font-family:var(--font-head);font-size:16px;color:var(--ink)}
+.gb-comments__closed{font-size:15px;color:var(--muted);margin-top:24px}
+.gb-comments .comment-respond{margin-top:40px}
+.gb-comments .comment-reply-title{font-size:24px;font-weight:500}
+.gb-comment-form label{display:block;font-size:14px;font-weight:600;margin-bottom:7px;color:var(--ink)}
+.gb-comment-form input[type="text"],.gb-comment-form input[type="email"],
+.gb-comment-form input[type="url"],.gb-comment-form textarea{
+  width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);
+  padding:13px 16px;border-radius:0;margin-bottom:18px;
+}
+.gb-comment-form textarea{min-height:150px;resize:vertical}
+.gb-comment-form input:focus,.gb-comment-form textarea:focus{border-color:var(--ink);outline:none}
+.gb-comment-form .comment-form-cookies-consent label{display:inline;font-weight:400;margin-left:8px}
+.gb-comment-form__submit{
+  display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff;
+  font-family:var(--font-head);font-size:17px;padding:14px 30px;border:0;cursor:pointer;
+}
+html.gb-dark .gb-comment-form__submit{background:var(--yellow);color:#000}
+.gb-comment-form__submit:hover{background:var(--yellow);color:#000}
+.gb-comment-form .comment-notes,.gb-comment-form .logged-in-as{font-size:14px;color:var(--muted)}
+
+/* ---------- Footer ---------- */
+.gb-footer{background:var(--footer-bg);color:#cdcdcd;margin-top:96px;padding:64px 0 30px}
+.gb-footer .gb-container{display:flex;flex-direction:column}
+.gb-footer__columns{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;
+  padding-bottom:48px;width:100%;
+}
+.gb-footer__heading{margin:0 0 20px}
+.gb-footer__accordion-btn{
+  font-family:var(--font-head);font-size:20px;font-weight:500;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;text-align:left;cursor:default;
+}
+.gb-footer__accordion-icon{display:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.gb-footer__link-item{margin-bottom:11px}
+.gb-footer__link{font-size:16px;color:#cdcdcd;line-height:1.5}
+.gb-footer__link:hover{color:var(--yellow);text-decoration:none}
+.gb-footer__rule{border:0;border-top:1px solid #2b2b2b;margin:0;width:100%}
+.gb-footer__middle{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:56px;
+  padding:40px 0 8px;width:100%;
+}
+.gb-footer__logo-link{display:block;line-height:0;margin-bottom:18px}
+.gb-footer__logo{width:auto;height:36px;max-width:200px;object-fit:contain;object-position:left center}
+.gb-footer__tagline{font-size:16px;line-height:1.7;color:#cdcdcd;max-width:400px;margin:0}
+.gb-footer__follow{flex:none}
+.gb-footer__follow-title{font-family:var(--font-head);font-size:20px;font-weight:500;color:#fff;margin:0 0 16px}
+.gb-footer__social{display:flex;gap:18px;align-items:center}
+.gb-footer__social-link{color:#fff;display:inline-flex}
+.gb-footer__social-link svg{width:20px;height:20px}
+.gb-footer__social-link:hover{color:var(--yellow)}
+.gb-footer__bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  border-top:1px solid #2b2b2b;padding-top:24px;margin-top:32px;width:100%;
+  font-size:14px;color:#9a9a9a;
+}
+.gb-footer__legal-list{display:flex;gap:26px;flex-wrap:wrap}
+.gb-footer__legal-list a,.gb-footer__legal-link{color:#cdcdcd}
+.gb-footer__legal-list a:hover,.gb-footer__legal-link:hover{color:var(--yellow);text-decoration:none}
+.gb-footer__copyright{margin:0}
+
+/* ---------- Overlay pencarian ---------- */
+.gb-search-overlay{
+  position:fixed;inset:0;z-index:320;background:var(--bg);color:var(--text);
+  overflow-y:auto;padding:64px 24px 48px;
+  opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+}
+.gb-search-overlay.gb-open{opacity:1;visibility:visible}
+.gb-search-overlay__close{position:absolute;top:20px;right:24px;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+.gb-search-overlay__close:hover{color:var(--yellow)}
+.gb-search-overlay__inner{width:100%;max-width:760px;margin:0 auto}
+.gb-search-overlay__title{
+  font-family:var(--font-head);font-size:34px;line-height:1.2;
+  color:var(--ink);margin:0 0 24px;text-align:center;
+}
+.gb-search-overlay__form{width:100%}
+.gb-search-overlay__row{
+  display:flex;align-items:center;gap:12px;background:var(--surface);
+  border:1px solid var(--line);padding:8px 8px 8px 20px;
+}
+.gb-search-overlay__input{
+  flex:1;min-width:0;background:transparent;border:0;color:var(--text);
+  font-size:20px;line-height:1.3;padding:10px 0;
+}
+.gb-search-overlay__input::placeholder{color:var(--muted)}
+.gb-search-overlay__input:focus{outline:none}
+.gb-search-overlay__submit{
+  flex:none;width:52px;height:52px;background:var(--yellow);color:#000;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.gb-search-overlay__submit svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gb-search-overlay__heading{
+  font-family:var(--font-head);font-size:18px;color:var(--ink);
+  margin:36px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line);
+}
+.gb-search-overlay__chips{display:flex;flex-wrap:wrap;gap:10px}
+.gb-search-overlay__chip{
+  background:var(--chip);color:var(--ink);font-size:14px;font-weight:500;
+  padding:8px 16px;border-radius:999px;
+}
+.gb-search-overlay__chip:hover{background:var(--yellow);color:#000;text-decoration:none}
+.gb-search-overlay__trending{margin:0;padding:0}
+.gb-search-overlay__trend{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:16px 0;border-bottom:1px solid var(--line);
+}
+.gb-search-overlay__trend-media{flex:none;width:95px;height:95px;overflow:hidden;background:var(--chip)}
+.gb-search-overlay__trend-media img{width:100%;height:100%;object-fit:cover}
+.gb-search-overlay__trend-body{min-width:0}
+.gb-search-overlay__trend-title{
+  display:block;font-family:var(--font-head);font-size:19px;
+  line-height:1.3;color:var(--ink);margin-bottom:6px;
+}
+.gb-search-overlay__trend-meta{font-size:13px;color:var(--muted)}
+@media(max-width:640px){
+  .gb-search-overlay{padding:56px 20px 40px}
+  .gb-search-overlay__title{font-size:27px}
+  .gb-search-overlay__input{font-size:18px}
+}
+
+/* ---------- Scroll-top kuning 38x38 ---------- */
+.gb-scroll-top{
+  position:fixed;right:24px;bottom:24px;z-index:250;width:38px;height:38px;
+  background:var(--yellow);color:#000;display:inline-flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transform:translateY(10px);
+  transition:opacity .25s,transform .25s,visibility .25s;box-shadow:0 6px 18px rgba(0,0,0,.22);
+}
+.gb-scroll-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gb-scroll-top.gb-visible{opacity:1;visibility:visible;transform:none}
+
+/* ---------- Gaya blok esensial (pengganti wp-block-library) ---------- */
+.aligncenter{margin-inline:auto}
+.alignleft{float:left;margin:0 24px 16px 0}
+.alignright{float:right;margin:0 0 16px 24px}
+.alignwide{max-width:1100px;margin-inline:auto}
+.alignfull{width:100vw;max-width:100vw;margin-inline:calc(50% - 50vw)}
+.wp-block-image img{border-radius:0}
+.wp-block-image figcaption,.wp-caption-text{font-size:13px;color:var(--muted);margin-top:8px}
+.wp-caption{max-width:100%}
+.wp-block-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:1.6em 0}
+.wp-block-gallery figure{margin:0}
+.wp-block-gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.wp-block-columns{display:flex;gap:28px;margin:1.6em 0}
+.wp-block-column{flex:1;min-width:0}
+.wp-block-button__link,.wp-element-button{
+  display:inline-flex;align-items:center;gap:10px;background:#000;color:#fff!important;
+  font-family:var(--font-head);font-size:17px;padding:14px 30px;text-decoration:none!important;border-radius:0;
+}
+.wp-block-button__link:hover,.wp-element-button:hover{background:var(--yellow);color:#000!important}
+.wp-block-separator{border:0;border-top:1px solid var(--line);margin:2.2em auto;max-width:220px}
+.wp-block-quote{border-left:4px solid var(--yellow);margin:1.6em 0;padding:4px 0 4px 24px}
+.wp-block-pullquote{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:28px 0;margin:1.8em 0;text-align:center}
+.wp-block-pullquote blockquote{border:0;padding:0;font-size:28px}
+.wp-block-embed{margin:1.6em 0}
+/* Pembungkus embed: rasio dari kelas wp-embed-aspect-* blok, bukan
+   dipaksa 16/9; 16/9 hanya fallback bila blok tidak menyebut rasio.
+   Wrapper ber-aspect-ratio/tinggi/padding inline (gb-embed-wrapper--keep
+   dari PHP) mengikuti gaya inline aslinya. */
+.wp-block-embed__wrapper{position:relative;aspect-ratio:16/9}
+.wp-block-embed.wp-embed-aspect-21-9 .wp-block-embed__wrapper{aspect-ratio:21/9}
+.wp-block-embed.wp-embed-aspect-18-9 .wp-block-embed__wrapper{aspect-ratio:18/9}
+.wp-block-embed.wp-embed-aspect-16-9 .wp-block-embed__wrapper{aspect-ratio:16/9}
+.wp-block-embed.wp-embed-aspect-4-3 .wp-block-embed__wrapper{aspect-ratio:4/3}
+.wp-block-embed.wp-embed-aspect-1-1 .wp-block-embed__wrapper{aspect-ratio:1/1}
+.wp-block-embed.wp-embed-aspect-9-16 .wp-block-embed__wrapper{aspect-ratio:9/16}
+.wp-block-embed.wp-embed-aspect-1-2 .wp-block-embed__wrapper{aspect-ratio:1/2}
+.wp-block-embed__wrapper.gb-embed-wrapper--keep{aspect-ratio:auto}
+.wp-block-embed__wrapper iframe{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;
+  margin:0;aspect-ratio:auto;
+}
+.wp-block-latest-posts li{padding:12px 0;border-bottom:1px solid var(--line);list-style:none}
+.wp-block-details{border:1px solid var(--line);padding:18px 22px;margin:1.4em 0}
+.wp-block-details summary{font-family:var(--font-head);font-size:19px;cursor:pointer;color:var(--ink)}
+.has-text-align-center{text-align:center}
+.has-text-align-right{text-align:right}
+.is-layout-flex{display:flex;gap:20px;flex-wrap:wrap}
+.is-layout-flow>*{margin-block-start:0;margin-block-end:0}
+.is-layout-flow>*+*{margin-block-start:1.2em}
+
+/* ---------- Responsif ---------- */
+@media(max-width:1240px){
+  .gb-nav__list>li>a{padding:0 8px;font-size:19px}
+  .gb-header__inner{gap:14px}
+}
+/* Header HP: 56px, hamburger kiri, logo 159px tengah, cari kanan */
+@media(max-width:1100px){
+  .gb-header__inner{height:56px;position:relative;justify-content:space-between}
+  .gb-hamburger{display:inline-flex}
+  .gb-nav,.gb-services-btn,.gb-icon-btn--dots,.gb-icon-btn--theme{display:none}
+  .gb-header__actions{margin-left:0}
+  .gb-logo{position:absolute;left:50%;transform:translateX(-50%)}
+  .gb-logo__img,.gb-logo .custom-logo{width:auto;height:34.7px;max-width:180px;object-position:center}
+  .gb-marquee{display:none}
+  /* Artikel: sidebar turun ke bawah kolom badan */
+  .gb-article__layout{grid-template-columns:minmax(0,808px)}
+  .gb-article__layout .gb-sidebar{margin-top:56px}
+}
+@media(max-width:1024px){
+  .gb-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
+  .gb-section--health .gb-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}
+  .gb-numbered-list--carousel .gb-numbered-list__item{flex-basis:calc((100% - 48px)/3)}
+  .gb-article__title{font-size:42px}
+}
+@media(max-width:900px){
+  .gb-article__featured{margin-left:-24px;margin-right:-24px;width:auto}
+  .gb-article__caption{padding:0 24px}
+  .gb-hero{padding-top:24px;display:flex;flex-direction:column;gap:36px}
+  .gb-hero__center::before,.gb-hero__right::before{display:none}
+  /* Kartu besar hero HP: overlay di atas badan gambar rasio 4/3 —
+     judul putih di bagian atas, garis halus, meta dalam gambar bawah */
+  .gb-card--hero-center{position:relative;overflow:hidden;background:#000;color:#fff;aspect-ratio:4/3}
+  .gb-card--hero-center .gb-card__media{position:absolute;inset:0;aspect-ratio:auto}
+  .gb-card--hero-center .gb-card__img{position:absolute;inset:0;width:100%;height:100%}
+  .gb-card--hero-center::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,0) 42%,rgba(0,0,0,0) 55%,rgba(0,0,0,.68) 100%);
+  }
+  .gb-card--hero-center .gb-card__body{
+    position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
+    text-align:left;padding:20px;color:#fff;
+  }
+  .gb-card--hero-center .gb-card__title{font-size:30px;color:#fff}
+  .gb-card--hero-center .gb-card__excerpt{display:none}
+  .gb-card--hero-center .gb-card__rule{margin-top:auto;border-top-color:var(--overlay-line)}
+  .gb-card--hero-center .gb-meta{justify-content:flex-start;color:#fff}
+  .gb-card--hero-center .gb-meta__chip{background:#fff;color:#000}
+  .gb-card--hero-center .gb-meta__date{color:#fff}
+  .gb-card--hero-center .gb-meta__author{display:none}
+  .gb-card--hero-center .gb-meta__comments{margin-left:auto;color:#fff}
+  .gb-card--compact-wide{grid-template-columns:128px minmax(0,1fr)}
+  .gb-card--compact-wide .gb-card__title{font-size:20px}
+  .gb-card--compact-wide .gb-card__excerpt{display:none}
+  /* Kartu horizontal bawah kolom tengah hero di HP menjadi kartu besar
+     pola Garuda Mag: gambar penuh, judul + ringkasan di bawah gambar,
+     garis halus, lalu meta. Desktop tetap horizontal. */
+  .gb-hero__center .gb-card--compact-wide{display:block;border-top:0;padding-top:0}
+  .gb-hero__center .gb-card--compact-wide .gb-card__media{width:100%;aspect-ratio:16/9}
+  .gb-hero__center .gb-card--compact-wide .gb-card__body{padding-top:16px}
+  .gb-hero__center .gb-card--compact-wide .gb-card__title{font-size:24px}
+  .gb-hero__center .gb-card--compact-wide .gb-card__excerpt{display:block}
+  .gb-hero__center .gb-card--compact-wide .gb-meta{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+  .gb-video-layout__list .gb-card--compact-wide,
+  .gb-search__list .gb-card--compact-wide{grid-template-columns:128px minmax(0,1fr)}
+  .gb-three-columns{display:flex;flex-direction:column;gap:36px}
+  .gb-three-columns__side::before{display:none}
+  .gb-section--desktop-only{display:none}
+  .gb-video-layout{grid-template-columns:minmax(0,1fr)}
+  .gb-section{margin-top:56px}
+  .gb-newsletter{margin-top:56px;padding:34px 28px}
+  .gb-article__head{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 0}
+  .gb-article__layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:32px}
+  .gb-article__body{max-width:none}
+  .gb-share__label{writing-mode:horizontal-tb}
+  .gb-share__list{flex-direction:row}
+  .gb-related__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gb-footer__columns{gap:28px}
+  .wp-block-columns{flex-direction:column}
+}
+@media(max-width:640px){
+  .gb-card-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .gb-section--health .gb-card-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .gb-related__grid{grid-template-columns:minmax(0,1fr)}
+  .gb-numbered-list--carousel .gb-numbered-list__item{flex-basis:78%}
+  .gb-article__title{font-size:34px}
+  .gb-meta--article{font-size:12px;gap:6px}
+  .gb-meta--article .gb-meta__chip{font-size:12px;padding:3px 5px}
+  /* Meta kartu HP satu baris: ikon komentar tidak membungkus ke baris
+     kedua; nama penulis memendek elipsis bila ruang sempit. */
+  .gb-meta{flex-wrap:nowrap;gap:6px 8px;min-width:0}
+  .gb-meta__chip,.gb-meta__date,.gb-meta__comments{flex:none}
+  .gb-meta__chip{max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gb-meta__author{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gb-meta--bottom{display:inline;white-space:normal}
+  .gb-page__subtitle{font-size:17px}
+  .gb-article__content{font-size:18px;line-height:1.8}
+  .gb-article__content h2{font-size:28px}
+  .gb-article__content h3{font-size:23px}
+  .gb-article__content blockquote{font-size:21px;padding-left:18px}
+  /* Tabel HP: scroll horizontal, kata tidak pecah */
+  .gb-article__content table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .gb-article__content .table-wrap table,.gb-article__content .wp-block-table table{display:table;min-width:640px}
+  .gb-article__content th,.gb-article__content td{white-space:nowrap}
+  .gb-archive__title,.gb-page__title{font-size:34px}
+  .gb-newsletter{padding:32px 24px}
+  .gb-newsletter__title{font-size:26px}
+  .gb-404__head{padding:70px 0 60px}
+  .gb-404__code{font-size:96px}
+  .gb-404__title{font-size:30px}
+  .gb-comments__list .comment-metadata,
+  .gb-comments__list .comment-content,
+  .gb-comments__list .comment .reply{margin-left:0}
+  .gb-comments__list .children{margin-left:18px}
+  /* Footer HP: logo+tagline, akordeon 3 kolom, Follow Us, Terms, copyright.
+     DOM tengah (brand+follow) dipecah urutannya lewat display:contents. */
+  .gb-footer{margin-top:64px;padding:48px 0 28px}
+  .gb-footer__middle{display:contents}
+  .gb-footer__brand{order:-1;padding-bottom:32px}
+  /* Teks agency footer HP: tepat 3 baris, terbaca, tanpa overflow */
+  .gb-footer__tagline{font-size:14px;line-height:1.65;max-width:100%}
+  .gb-footer__tagline-line{display:block}
+  .gb-footer__columns{display:block;padding-bottom:8px;order:0}
+  .gb-footer__rule{display:none}
+  .gb-footer__column{border-bottom:1px solid #2b2b2b}
+  .gb-footer__heading{margin:0}
+  .gb-footer__accordion-btn{padding:18px 0;cursor:pointer}
+  .gb-footer__accordion-icon{display:block}
+  .gb-footer__column.gb-open .gb-footer__accordion-icon{transform:rotate(180deg)}
+  html.gb-js .gb-footer__column:not(.gb-open) .gb-footer__links{display:none}
+  .gb-footer__links{padding-bottom:18px}
+  .gb-footer__follow{order:1;padding-top:32px}
+  .gb-footer__bottom{order:2;flex-direction:column;align-items:flex-start;gap:14px}
+  .gb-footer__legal-list{gap:16px;font-size:13px;flex-wrap:nowrap;white-space:nowrap}
+}
+@media(max-width:782px){
+  body.admin-bar .gb-offcanvas{top:46px;height:calc(100dvh - 46px)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .gb-marquee__track{animation:none}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+@media print{
+  .gb-header,.gb-footer,.gb-marquee,.gb-offcanvas,.gb-scrim,.gb-search-overlay,
+  .gb-scroll-top,.gb-sidebar,.gb-related,.gb-comments,.gb-newsletter,.gb-toc-btn,.gb-toc-overlay,.gb-toc-panel{display:none!important}
+  body{background:#fff;color:#000}
+  .gb-article__layout{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Identitas generik (situs tanpa logo gambar): nama situs sebagai logo teks */
+.gb-logo__text{font-family:var(--font-head);font-size:26px;line-height:1.1;color:#fff;white-space:nowrap}
+.gb-footer .gb-logo__text{font-size:22px}
+/* Menu berlabel panjang: kecilkan bertahap agar header tidak overflow */
+@media(max-width:1400px){
+  .gb-nav__list>li>a{font-size:18px;padding:0 9px}
+}
+@media(max-width:1240px){
+}
+/* Cegah scroll horizontal dari marquee/carousel (html, bukan hanya body) */
+html,body{overflow-x:clip}
+
+/* Sidebar artikel: Recommended geser, Random bernombor, Editor Pick.
+   Proporsi daftar: thumbnail seimbang,
+   badan teks mengisi sisa lebar sidebar penuh (grid 2 kolom), judul
+   terbaca, chip/meta rapi — tanpa ruang kosong janggal di kanan. */
+.gb-widget__head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.gb-widget__head .gb-widget__title{flex:1}
+.gb-widget__arrows{display:flex;gap:8px;padding-top:14px}
+.gb-recommended-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.gb-recommended-track::-webkit-scrollbar{display:none}
+.gb-recommended-track .gb-card--overlay{flex:0 0 100%;scroll-snap-align:start}
+.gb-side-list{margin:0;padding:0}
+.gb-side-list__item{
+  display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);
+}
+.gb-side-list__item:first-child{padding-top:0}
+.gb-side-list__item:last-child{border-bottom:0;padding-bottom:0}
+.gb-side-list__media{position:relative;flex:none;width:95px;height:95px;overflow:hidden;background:var(--chip)}
+.gb-side-list__media img{width:100%;height:100%;object-fit:cover}
+.gb-side-list__number{position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;background:var(--yellow);color:#000;font-family:var(--font-head);font-size:14px;display:flex;align-items:center;justify-content:center}
+.gb-side-list__body{min-width:0}
+.gb-side-list__title{font-family:var(--font-head);font-size:18px;font-weight:400;line-height:1.25;margin:0 0 8px;color:var(--ink)}
+.gb-side-list__title a{color:inherit}
+.gb-side-list__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:4px}
+.gb-side-list__body .gb-meta__date{font-size:12px;font-weight:500}
+/* Desktop saja: daftar sidebar
+   proporsional selebar sidebar — thumbnail 112px, badan teks mengisi
+   sisa lebar, judul 20px, jarak/garis halus seimbang. */
+@media(min-width:641px){
+  .gb-side-list__item{
+    display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;
+    padding:18px 0;
+  }
+  .gb-side-list__media{width:112px;height:112px}
+  .gb-side-list__media img{display:block}
+  .gb-side-list__number{top:8px;left:8px;width:28px;height:28px;font-size:15px}
+  .gb-side-list__body{padding-top:2px}
+  .gb-side-list__title{font-size:20px;line-height:1.3;margin-bottom:10px}
+  .gb-side-list__meta{gap:6px 8px;margin-bottom:6px}
+}
+
+/* Widget beranda ditempel sesudah isi bawaan: jarak seksi yang sama. */
+.gb-home>.gb-container>.gb-widget{margin-top:80px}
+@media(max-width:900px){.gb-home>.gb-container>.gb-widget{margin-top:56px}}
+@media(max-width:640px){
+  .gb-prev-next__item{padding-right:14px}
+  .gb-prev-next__item:last-child{padding-right:0;padding-left:14px}
+}
+
+/* Beranda atas: sidebar kiri, Recent Posts tengah, sidebar kanan */
+.gb-home-top{padding-top:36px;display:grid;gap:24px;justify-content:center;grid-template-columns:326fr 677fr 326fr;grid-template-areas:"left center right"}
+@media(min-width:1425px){.gb-home-top{grid-template-columns:326px 677px 326px}}
+.gb-home-top__left{grid-area:left;min-width:0;position:relative}
+.gb-home-top__center{grid-area:center;min-width:0;position:relative;display:flex;flex-direction:column;gap:36px}
+.gb-home-top__right{grid-area:right;min-width:0;position:relative}
+.gb-home-top__center::before,.gb-home-top__right::before{content:"";position:absolute;left:-12px;top:0;bottom:0;width:1px;background:var(--line)}
+.gb-home-top__center .gb-section-head{margin-bottom:0}
+@media(max-width:900px){
+  .gb-home-top{display:flex;flex-direction:column;gap:44px;padding-top:24px}
+  .gb-home-top__center::before,.gb-home-top__right::before{display:none}
+}
+
+/* Koreksi gabungan 46 WIB): lebar judul/meta = kolom teks (gambar unggulan tetap
+   full); Recommended/Random/Editor sidebar + Recommended lebar
+   penuh tidak ada di versi desktop >=768px (termasuk tampilan
+   desktop dari HP), seksi bawah Related/Recent/You Might Also
+   Like/Editor Pick tetap; judul Previous/Next lebih kecil, chip
+   utuh; bio foto+label+nama baris atas, deskripsi full, outline
+   foto kuning; foto penulis outline kuning di arsip penulis. */
+.gb-article__intro{max-width:720px}
+@media(min-width:1101px){
+  .gb-article__intro{margin-left:max(0px,calc((100% - 1174px)/2))}
+  .gb-article__caption{max-width:720px;margin-left:max(0px,calc((100% - 1174px)/2))}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .gb-article__intro{margin-left:max(0px,calc((100% - 808px)/2))}
+  .gb-article__caption{max-width:720px;margin-left:max(0px,calc((100% - 808px)/2))}
+}
+@media(min-width:768px){
+  .gb-sidebar .gb-widget--recommended,
+  .gb-sidebar .gb-widget--random,
+  .gb-sidebar .gb-widget--editor-pick,
+  .gb-recommended-full{display:none}
+}
+.gb-prev-next__title{font-size:20px}
+.gb-prev-next .gb-meta__chip{max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap}
+@media(max-width:640px){
+  .gb-prev-next__title{font-size:18px}
+}
+.gb-author-card{display:grid;grid-template-columns:auto minmax(0,1fr);max-width:720px;
+  column-gap:22px;row-gap:0;align-items:center}
+.gb-author-card__body{display:contents}
+.gb-author-card__avatar{border-color:#FFD400;grid-row:1/3}
+.gb-author-card__label{grid-column:2;align-self:end;margin-bottom:6px}
+.gb-author-card__name{grid-column:2;align-self:start;margin-bottom:0}
+.gb-author-card__bio{grid-column:1/-1;margin-top:18px}
+.gb-author-card__more{grid-column:1/-1;justify-self:start}
+@media(max-width:640px){
+  .gb-author-card{column-gap:16px}
+  .gb-author-card__bio{margin-top:14px}
+}
+.gb-archive__head--author{display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  column-gap:24px;row-gap:0;align-items:center}
+.gb-archive__author-avatar{grid-row:1;width:120px;height:120px;
+  border-radius:50%;object-fit:cover;border:4px solid #FFD400}
+.gb-archive__head--author .gb-archive__title{grid-column:2}
+.gb-archive__head--author .gb-archive__description{
+  grid-column:1/-1;max-width:720px;margin-top:20px}
+@media(max-width:640px){
+  .gb-archive__head--author{column-gap:16px}
+  .gb-archive__author-avatar{width:88px;height:88px;border-width:3px}
+  .gb-archive__head--author .gb-archive__description{margin-top:16px}
+}
+
+/* Perbaikan aman audit kualitas 15 Des 2026 (Garuda Mag 1.0.31):
+   ikon komentar mode gelap kontras cukup, target sentuh ikon sosial
+   footer 40px, kredit Theme by Garuda Website di baris copyright. */
+html.gb-dark .gb-meta__comments{color:#8ec5ff}
+html.gb-dark .gb-meta--overlay .gb-meta__comments,
+html.gb-dark .gb-card--hero-center .gb-meta__comments{color:#fff}
+.gb-footer__social{gap:2px}
+.gb-footer__social-link{padding:10px;margin:-10px 0}
+.gb-footer__credit{white-space:nowrap}
+.gb-footer__credit a{color:#cdcdcd}
+.gb-footer__credit a:hover{color:var(--yellow);text-decoration:none}
+
+/* Garuda Mag 1.0.33: kredit footer bergaris bawah terlihat agar tautan
+   tidak hanya dibedakan warna (aksesibilitas link-in-text-block). */
+.gb-footer__credit a{text-decoration:underline;text-underline-offset:3px}
+.gb-footer__credit a:hover{text-decoration:underline}
+
+/* Arsip: sorotan besar atas + kartu ringkas dua kolom kiri + sidebar
+   lengket kanan.
+   Kotak layanan di akhir sidebar sticky mengikuti scroll; HP satu
+   kolom, sidebar turun sesudah daftar, tidak lengket. */
+.gb-archive__layout{
+  display:grid;grid-template-columns:minmax(0,1fr) 330px;
+  gap:48px;align-items:stretch;
+}
+.gb-archive__main{min-width:0}
+.gb-archive__highlight{margin-bottom:12px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.gb-archive__highlight .gb-card--large .gb-card__title{font-size:34px;line-height:1.2}
+.gb-archive__highlight .gb-card__excerpt{font-size:17px;line-height:1.65;color:var(--muted);margin-top:10px}
+.gb-archive__compact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 32px}
+.gb-archive-side{min-width:0}
+.gb-archive-side .gb-widget{margin-bottom:40px}
+.gb-archive-side__search{margin:0;max-width:none}
+.gb-archive-side__search .gb-search-form__input{min-width:0}
+.gb-archive-side__cats{margin:0;padding:0}
+.gb-archive-side__cats li{border-bottom:1px solid var(--line)}
+.gb-archive-side__cats li:last-child{border-bottom:0}
+.gb-archive-side__cats a{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 2px;font-family:var(--font-head);font-size:18px;
+  line-height:1.3;color:var(--ink);
+}
+.gb-archive-side__cats a:hover{color:var(--ink);text-decoration:none;background:var(--chip)}
+.gb-archive-side__cats a.is-current{box-shadow:inset 3px 0 0 var(--yellow);padding-left:12px}
+.gb-archive-side__count{
+  flex:none;min-width:34px;text-align:center;padding:2px 8px;
+  background:var(--chip);color:var(--muted);
+  font-family:var(--font-body);font-size:13px;font-weight:600;
+}
+.gb-archive-side__cats a.is-current .gb-archive-side__count{background:var(--yellow);color:#000}
+.gb-archive-side__list .gb-side-list__item{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:15px 0}
+.gb-archive-side__list .gb-side-list__item:first-child{padding-top:0}
+.gb-archive-side__list .gb-side-list__media{width:84px;height:84px}
+.gb-archive-side__list .gb-side-list__title{font-size:18px;line-height:1.3;margin-bottom:6px}
+.gb-archive-side__comments{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-weight:600}
+html.gb-dark .gb-archive-side__comments{color:#8ec5ff}
+.gb-archive-side__tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+.gb-archive-side__tags a{
+  display:inline-flex;padding:7px 12px;border:1px solid var(--line);
+  font-size:14px;line-height:1.35;color:var(--ink);background:var(--bg);
+}
+.gb-archive-side__tags a:hover{background:var(--yellow);color:#000;border-color:var(--yellow);text-decoration:none}
+.gb-archive-side__sticky{position:sticky;top:24px}
+.gb-archive-side__cta{background:#000;color:#fff;padding:30px 28px;border-top:4px solid var(--yellow)}
+html.gb-dark .gb-archive-side__cta{background:var(--dark-box);border:1px solid var(--line);border-top:4px solid var(--yellow)}
+.gb-archive-side__cta-kicker{
+  margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--yellow);
+}
+.gb-archive-side__cta-title{font-size:30px;line-height:1.15;color:#fff;margin:0 0 12px}
+.gb-archive-side__cta-text{margin:0 0 22px;color:#d8d8d8;font-size:16px;line-height:1.65}
+.gb-archive-side__cta-btn{
+  display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:#000;
+  font-family:var(--font-head);font-size:17px;padding:13px 22px;
+}
+.gb-archive-side__cta-btn:hover{background:#fff;color:#000;text-decoration:none}
+@media(max-width:1180px){
+  .gb-archive__layout{grid-template-columns:minmax(0,1fr) 292px;gap:34px}
+  .gb-archive__compact-grid{gap:6px 24px}
+}
+@media(max-width:900px){
+  .gb-archive__layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .gb-archive-side{margin-top:64px}
+  .gb-archive-side__sticky{position:static}
+  .gb-archive-side__list .gb-side-list__item{grid-template-columns:84px minmax(0,1fr)}
+}
+@media(max-width:640px){
+  .gb-archive__compact-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .gb-archive__highlight{padding-bottom:28px}
+  .gb-archive__highlight .gb-card--large .gb-card__title{font-size:27px}
+  .gb-archive-side{margin-top:56px}
+  .gb-archive-side .gb-widget{margin-bottom:36px}
+  .gb-archive-side__cta{padding:28px 24px}
+  .gb-archive-side__cta-title{font-size:28px}
+}
+@media print{
+  .gb-archive__layout{grid-template-columns:minmax(0,1fr)}
+}
+/* standar-tabel-2026-12-16: standar tabel themes Garuda Mag/News untuk
+   semua tabel artikel blog. Kepala cyan, aksen warna kiri per baris
+   siklus kuning-cyan-pink-violet-oranye-hijau, kolom pertama tebal,
+   caption tidak ikut geser/terpotong, HP geser di dalam pembungkus. */
+.gb-article__content .table-wrap,.gb-article__content .wp-block-table{
+  overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  container-type:inline-size;
+}
+.gb-article__content table caption{
+  caption-side:top;text-align:left;font-size:14px;line-height:1.5;font-weight:600;
+  color:var(--muted);padding:0 0 10px;white-space:normal;overflow-wrap:break-word;
+}
+.gb-article__content .wp-block-table figcaption,
+.gb-article__content .table-wrap figcaption{
+  text-align:left;white-space:normal;overflow-wrap:break-word;
+}
+.gb-article__content thead th{
+  /* kepala-tabel-2026-12-16: kepala tabel sedikit lebih besar + lebih tebal */
+  font-size:17px;font-weight:800;line-height:1.35;
+  color:#0e7490;background:rgba(34,211,238,.12);border-top:2px solid #22d3ee;
+}
+html.gb-dark .gb-article__content thead th{
+  color:#22d3ee;background:rgba(34,211,238,.10);
+}
+.gb-article__content tbody td:first-child,
+.gb-article__content tbody th:first-child{
+  font-weight:700;color:var(--ink);border-left:3px solid var(--yellow);
+}
+.gb-article__content tbody tr:nth-child(6n+2)>td:first-child,
+.gb-article__content tbody tr:nth-child(6n+2)>th:first-child{border-left-color:#22d3ee}
+.gb-article__content tbody tr:nth-child(6n+3)>td:first-child,
+.gb-article__content tbody tr:nth-child(6n+3)>th:first-child{border-left-color:#f472b6}
+.gb-article__content tbody tr:nth-child(6n+4)>td:first-child,
+.gb-article__content tbody tr:nth-child(6n+4)>th:first-child{border-left-color:#8b5cf6}
+.gb-article__content tbody tr:nth-child(6n+5)>td:first-child,
+.gb-article__content tbody tr:nth-child(6n+5)>th:first-child{border-left-color:#fb923c}
+.gb-article__content tbody tr:nth-child(6n+6)>td:first-child,
+.gb-article__content tbody tr:nth-child(6n+6)>th:first-child{border-left-color:#28c840}
+@media(max-width:640px){
+  .gb-article__content .table-wrap table,
+  .gb-article__content .wp-block-table table{display:table;min-width:560px}
+  .gb-article__content th,.gb-article__content td{white-space:normal;min-width:128px}
+  .gb-article__content th:first-child,.gb-article__content td:first-child{min-width:112px}
+  /* Caption menempel di kiri area terlihat selebar kolom artikel,
+     tidak ikut lebar tabel yang digeser. */
+  .gb-article__content .wp-block-table table caption,
+  .gb-article__content .table-wrap table caption{
+    position:sticky;left:0;
+    width:calc(100vw - 48px);width:100cqw;max-width:100cqw;box-sizing:border-box;
+  }
+  .gb-article__content>table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+  .gb-article__content>table caption{
+    position:sticky;left:0;width:calc(100vw - 48px);box-sizing:border-box;
+  }
+  .gb-article__content .wp-block-table figcaption,
+  .gb-article__content .table-wrap figcaption{
+    display:block;position:sticky;left:0;
+    width:calc(100vw - 48px);width:100cqw;max-width:100cqw;box-sizing:border-box;
+  }
+}
+
+/* Hero sinematik acuan tangkapan layar: sidebar tetap, sorotan tinggi label kuning judul putih di
+   atas gambar + ringkasan penulis tanggal waktu baca panah, slider
+   tepat 2 kartu label judul putih tanggal waktu panah, rapat atas
+   bawah, tanpa teks artikel terbaru, seksi bawah tetap. */
+.gb-home-top{padding-top:12px}
+.gb-home-top__center{gap:18px}
+.gb-home-top+.gb-section{margin-top:48px}
+.gb-spotlight-wrap{position:relative}
+.gb-spotlight-track{
+  display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.gb-spotlight-track::-webkit-scrollbar{display:none}
+.gb-spotlight{
+  position:relative;flex:0 0 100%;scroll-snap-align:start;min-width:0;
+  height:700px;overflow:hidden;background:#000;color:#fff;
+}
+.gb-spotlight__media{position:absolute;inset:0;display:block}
+.gb-spotlight__media .gb-card__img{width:100%;height:100%;object-fit:cover}
+.gb-spotlight__media .gb-card__placeholder{width:100%;height:100%}
+.gb-spotlight::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,.18) 52%,rgba(0,0,0,.88) 100%);
+}
+.gb-spotlight__content{
+  position:absolute;inset:auto 0 0 0;z-index:2;padding:28px 84px 26px 28px;color:#fff;
+}
+.gb-spotlight__label{
+  display:inline-block;background:var(--yellow);color:#000;font-weight:700;
+  font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+  padding:5px 9px;line-height:1.3;
+}
+.gb-spotlight__label:hover{background:#fff;color:#000;text-decoration:none}
+.gb-spotlight__title{font-size:40px;line-height:1.15;color:#fff;margin:14px 0 10px}
+.gb-spotlight__title a{color:#fff}
+.gb-spotlight__title a:hover{text-decoration:none}
+.gb-spotlight__excerpt{
+  font-size:16px;line-height:1.6;color:rgba(255,255,255,.92);margin:0 0 14px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.gb-spotlight__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:rgba(255,255,255,.9)}
+.gb-spotlight__author{font-weight:700;color:#fff}
+.gb-spotlight__arrows{position:absolute;right:20px;bottom:22px;z-index:3;display:flex;gap:8px}
+.gb-spotlight__arrow{
+  width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  color:#fff;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.65);
+  backdrop-filter:blur(4px);
+}
+.gb-spotlight__arrow:hover{background:var(--yellow);color:#000;border-color:var(--yellow)}
+.gb-spotlight__arrow[disabled]{opacity:.35;cursor:default}
+.gb-spotlight__arrow[disabled]:hover{background:rgba(0,0,0,.42);color:#fff;border-color:rgba(255,255,255,.65)}
+.gb-hero-cards__grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.gb-slider-card{
+  position:relative;min-width:0;
+  aspect-ratio:4/3;overflow:hidden;background:#000;color:#fff;
+}
+.gb-slider-card__media{position:absolute;inset:0;display:block}
+.gb-slider-card__media .gb-card__img{width:100%;height:100%;object-fit:cover}
+.gb-slider-card__media .gb-card__placeholder{width:100%;height:100%}
+.gb-slider-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 36%,rgba(0,0,0,.86) 100%);
+}
+.gb-slider-card__content{position:absolute;inset:auto 0 0 0;z-index:2;padding:18px;color:#fff}
+.gb-slider-card__title{font-size:22px;line-height:1.25;color:#fff;margin:10px 0 8px}
+.gb-slider-card__title a{color:#fff}
+.gb-slider-card__title a:hover{text-decoration:none}
+.gb-slider-card__meta{display:flex;align-items:center;gap:6px 8px;font-size:12.5px;color:rgba(255,255,255,.9)}
+@media(max-width:900px){
+  .gb-home-top{padding-top:10px;gap:32px}
+  .gb-home-top+.gb-section{margin-top:40px}
+  .gb-spotlight{height:580px}
+}
+@media(max-width:640px){
+  .gb-spotlight{height:540px}
+  .gb-spotlight__content{padding:22px 20px 72px}
+  .gb-spotlight__title{font-size:30px;margin:12px 0 8px}
+  .gb-spotlight__excerpt{font-size:14.5px;line-height:1.55;-webkit-line-clamp:4}
+  .gb-spotlight__content{box-sizing:border-box;max-width:100%}
+  .gb-spotlight__meta{flex-wrap:nowrap;white-space:nowrap;font-size:11.5px;gap:5px;max-width:100%;overflow:hidden}
+  .gb-spotlight__arrows{right:14px;bottom:16px}
+  .gb-spotlight__arrow{width:38px;height:38px}
+  .gb-hero-cards__grid{grid-template-columns:1fr;gap:16px}
+  .gb-slider-card__title{font-size:20px}
+}
+
+/* Kartu bawah hero statis tanpa slider/panah: desktop berjajar dua,
+   HP bertumpuk; hanya kartu utama sorotan yang slider. */
+.gb-home-top__center{gap:14px}
+
+/* Widget sidebar kiri: struktur/layout persis pezmp3, warna Garuda Mag.
+   Gambar besar sudut siku di atas, daftar 01/02/03 tanggal — in kategori,
+   judul besar, ringkasan, garis pemisah. */
+.gb-num-list__hero{display:block;position:relative;aspect-ratio:2/1;overflow:hidden;background:var(--chip);border-radius:0;margin-bottom:6px}
+.gb-num-list__hero .gb-card__img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
+.gb-num-list__hero .gb-card__placeholder{position:absolute;inset:0;border-radius:0}
+.gb-num-list{list-style:none;margin:0;padding:0}
+.gb-num-list__item{display:flex;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.gb-num-list__item:last-child{border-bottom:0;padding-bottom:4px}
+.gb-num-list__number{
+  font-family:var(--font-body,inherit);font-size:14px;font-weight:600;line-height:1.4;
+  color:var(--muted);flex:0 0 auto;min-width:26px;padding-top:34px;
+}
+.gb-num-list__body{min-width:0}
+.gb-num-list__meta{
+  display:flex;flex-wrap:wrap;gap:4px 6px;font-size:13.5px;line-height:1.4;
+  color:var(--muted);margin-bottom:8px;
+}
+.gb-num-list__meta a{color:var(--muted);font-weight:600}
+.gb-num-list__meta a:hover{color:var(--ink)}
+.gb-num-list__title{font-size:23px;font-weight:500;line-height:1.28;margin:0 0 10px;color:var(--ink)}
+.gb-num-list__title a{color:inherit}
+.gb-num-list__excerpt{
+  font-size:15px;line-height:1.55;color:var(--muted);margin:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+/* Sidebar kanan: meta satu baris tanggal / penulis di atas judul,
+   deskripsi dua baris di bawah judul. */
+.gb-widget--numbered-right .gb-num-list__meta{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.gb-widget--numbered-right .gb-num-list__title{margin-bottom:6px}
+.gb-num-list__author{font-size:13.5px;line-height:1.4;color:var(--muted);margin:0;overflow:hidden;text-overflow:ellipsis}
+
+/* Widget sidebar kanan thumbnail kiri kategori berwarna waktu relatif
+   judul tebal; kiri tetap bernomor. */
+.gb-thumb-list{display:flex;flex-direction:column}
+.gb-thumb-list__item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.gb-thumb-list__item:first-child{padding-top:4px}
+.gb-thumb-list__item:last-child{border-bottom:0;padding-bottom:4px}
+.gb-thumb-list__media{flex:0 0 25%;width:25%;aspect-ratio:1/1;overflow:hidden;display:block;background:#000}
+.gb-thumb-list__media .gb-card__img{width:100%;height:100%;object-fit:cover;display:block}
+.gb-thumb-list__media .gb-card__placeholder{width:100%;height:100%}
+.gb-thumb-list__body{min-width:0}
+.gb-thumb-list__cat{
+  display:inline-block;color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;line-height:1.4;
+}
+.gb-thumb-list__cat:hover{color:#fff;text-decoration:none;filter:brightness(1.12)}
+.gb-thumb-list__title{font-family:var(--font-head);font-size:19px;font-weight:600;line-height:1.25;margin:7px 0 5px;color:var(--ink)}
+.gb-thumb-list__time{font-size:12.5px;color:var(--muted)}
+.gb-thumb-list__media{position:relative;background:var(--chip)}
+.gb-thumb-list__media .gb-card__placeholder{position:absolute;inset:0}
+
+/* Tab lurus sidebar kanan News Update teal, Algoritma Update abu; warna
+   aksen Garuda. */
+.gb-tabs{display:flex;gap:6px;margin-bottom:14px}
+.gb-tabs__tab{
+  border:0;cursor:pointer;padding:11px 8px;flex:1 1 0;white-space:nowrap;
+  background:var(--chip);color:var(--muted);
+  font-family:var(--font-head);font-size:14px;font-weight:600;
+  letter-spacing:.06em;text-transform:uppercase;line-height:1;
+}
+.gb-tabs__tab span{display:inline-block}
+.gb-tabs__tab:hover{color:var(--ink)}
+.gb-tabs__tab.is-active{background:#0e8a94;color:#fff}
+.gb-tabs__panel[hidden]{display:none}
+
+/* Random Post sidebar kanan: lencana nomor kuning di thumbnail
+   persegi, kategori abu polos, judul tebal kondensasi. */
+.gb-thumb-list__badge{
+  position:absolute;top:0;left:0;z-index:2;background:var(--yellow);color:#000;
+  font-family:var(--font-head);font-size:13px;font-weight:600;line-height:1;
+  padding:4px 7px;letter-spacing:.04em;
+}
+.gb-widget--random-right .gb-thumb-list__cat{
+  background:none;color:var(--muted);padding:0;font-size:11.5px;
+}
+.gb-widget--random-right .gb-thumb-list__cat:hover{color:var(--ink);filter:none}
+.gb-widget--random-right .gb-thumb-list__title{font-size:20px;font-weight:600;margin-top:4px}
+
+/* Sidebar kanan seperti kiri: dua seksi pilihan News/Statistik tab
+   lurus khas Garuda Mag, panel gambar siku + daftar bernomor. */
+.gb-widget--numbered-right .gb-tabs{margin-bottom:16px}
+.gb-widget--numbered-right .gb-tabs__tab{font-size:15px;padding:12px 8px}
+.gb-widget--numbered-right .gb-widget--numbered{margin:0}
+/* tabel-wrap-2026-12-17: teks sel tabel membungkus dalam lebar kolom
+   wajar (maks 220px HP, kolom pertama maks 176px), bukan memanjang
+   satu baris; tabel tetap geser kiri-kanan di HP. */
+.gb-article__content th,.gb-article__content td{
+  white-space:normal;overflow-wrap:break-word;max-width:260px;
+}
+@media(max-width:640px){
+  .gb-article__content .table-wrap table,
+  .gb-article__content .wp-block-table table{
+    display:table;width:max-content;min-width:100%;max-width:none;
+  }
+  .gb-article__content th,.gb-article__content td{
+    white-space:normal;overflow-wrap:break-word;min-width:128px;max-width:220px;
+  }
+  .gb-article__content th:first-child,.gb-article__content td:first-child{
+    min-width:112px;max-width:176px;
+  }
+  .gb-article__content>table{
+    display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;
+  }
+}
+
+/* Header desktop dua baris Garuda: baris atas
+   tipis Home/News/layanan, baris bawah logo + kategori utama blog.
+   HP (<=1100px) utuh: baris atas disembunyikan, hamburger + panel
+   menu utama penuh seperti sebelumnya. */
+.gb-topbar{display:none}
+@media(min-width:1101px){
+  .gb-topbar{display:block;border-bottom:1px solid rgba(255,255,255,.14)}
+  .gb-topbar__inner{display:flex;align-items:center;height:38px}
+  .gb-topbar__list{display:flex;align-items:center;gap:28px}
+  .gb-topbar__list a{font-size:13.5px;line-height:38px;color:#c9c9c9;white-space:nowrap}
+  .gb-topbar__list a:hover{color:var(--yellow);text-decoration:none}
+  .gb-topbar__list a[aria-current="page"]{color:var(--yellow)}
+}
+@media(min-width:1101px) and (max-width:1240px){
+  .gb-topbar__list{gap:18px}
+  .gb-topbar__list a{font-size:13px}
+}
+
+/* tabel-hp-2026-12-29: akar teks tabel terputus di HP.
+   Sebab: tabel HP lama min-width 560-640px + sel min-width 112-128px
+   memaksa geser, lalu worker menimpa inline fixed/word-break sehingga
+   kata dan angka pecah di tengah (Rp1.350.00/0, tergantun/g).
+   Aturan HP sekarang: tabel pas lebar kolom, layout auto membagi
+   kolom menurut isi, padding/font sel diperkecil, kata TIDAK pecah.
+   !important pada sel mengalahkan gaya inline worker lama. */
+@media(max-width:640px){
+  .gb-article__content .table-wrap table,
+  .gb-article__content .wp-block-table table{
+    width:100%;min-width:0;max-width:100%;table-layout:auto;
+  }
+  .gb-article__content>table{
+    display:table;width:100%;min-width:0;max-width:100%;table-layout:auto;
+  }
+  .gb-article__content table{font-size:14px;line-height:1.45}
+  .gb-article__content thead th{font-size:14.5px}
+  .gb-article__content th,.gb-article__content td{
+    min-width:0;max-width:none;padding:9px 8px!important;
+    white-space:normal;overflow-wrap:normal!important;
+    word-break:normal!important;hyphens:none;
+  }
+  .gb-article__content th:first-child,.gb-article__content td:first-child{
+    min-width:0;max-width:none;
+  }
+  .gb-article__content td a,.gb-article__content th a{overflow-wrap:anywhere}
+}
+
+/* Pemangkasan HTML aman 2026-12-30: inline CSS tema + muse-* digabung
+   ke stylesheet utama; item menu News/root disembunyikan di desktop. */
+.gb-nav .gb-menu-desktop-hide{display:none}
+.gb-endline__tag,.gb-meta__author-link,.gb-meta__comments,.gb-meta__chip,.gb-chip,.gb-thumb-list__cat,.gb-search-overlay__chip{display:inline-flex;align-items:center;min-height:32px;padding-top:6px;padding-bottom:6px}
+.gb-endline__tag{padding-left:4px;padding-right:4px}
+.gb-meta__author-link,.gb-meta__comments{padding-left:2px;padding-right:2px}
+.gb-meta{gap:8px 12px}
+:root{--muted:#454545;--blue:#155a94;--red:#b91c0c}
+html.gb-dark{--muted:#c9c9c9}
+.gb-tabs__tab.is-active{background:#0a6b73;color:#fff}
+.gb-services-btn{background:#b91c0c;color:#fff}
+.gb-footer{color:#e8e8e8}
+.gb-section--top-week .gb-top-week__media{display:block;margin:0 0 14px;overflow:hidden;background:var(--surface,#111);aspect-ratio:16/10}
+.gb-section--top-week .gb-top-week__img{display:block;width:100%;height:100%;object-fit:cover}
+.gb-article__content [class*="garuda-motion"]{margin-bottom:28.8px}.gb-article__content div[class*="-embed"]{margin-bottom:28.8px}
+.gb-article__content .gb-ref-kecil-judul,.gb-article__content h2#referensi,.gb-article__content h2#references,.gb-article__content h2#daftar-pustaka{font-size:16px;line-height:1.25;color:var(--muted,#525252)}.gb-article__content .gb-ref-kecil,.gb-article__content h2#referensi+ul,.gb-article__content h2#referensi+ol,.gb-article__content h2#referensi+p,.gb-article__content h2#referensi+p+p,.gb-article__content h2#referensi+p+p+p,.gb-article__content h2#referensi+p+p+p+p,.gb-article__content h2#referensi+p+p+p+p+p,.gb-article__content h2#referensi+p+p+p+p+p+p,.gb-article__content h2#references+ul,.gb-article__content h2#references+ol,.gb-article__content h2#references+p,.gb-article__content h2#references+p+p,.gb-article__content h2#references+p+p+p,.gb-article__content h2#references+p+p+p+p,.gb-article__content h2#daftar-pustaka+ul,.gb-article__content h2#daftar-pustaka+ol,.gb-article__content h2#daftar-pustaka+p,.gb-article__content h2#daftar-pustaka+p+p,.gb-article__content h2#daftar-pustaka+p+p+p,.gb-article__content h2#daftar-pustaka+p+p+p+p,.gb-article__content .referensi,.gb-article__content .references{font-size:13.5px;line-height:1.6;color:var(--muted,#525252)}.gb-article__content .gb-ref-kecil li,.gb-article__content .gb-ref-kecil p{font-size:13.5px;line-height:1.6}.gb-article__content .gb-ref-kecil a,.gb-article__content h2#referensi+ul a,.gb-article__content h2#referensi+ol a,.gb-article__content h2#referensi+p a,.gb-article__content h2#referensi+p+p a,.gb-article__content h2#referensi+p+p+p a,.gb-article__content h2#referensi+p+p+p+p a,.gb-article__content h2#referensi+p+p+p+p+p a,.gb-article__content h2#referensi+p+p+p+p+p+p a,.gb-article__content .referensi a,.gb-article__content .references a{color:var(--muted,#525252);text-decoration:underline}
+
+.gb-c{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.gb-c__ava{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:var(--yellow,#ffd400);color:#161616;font-weight:700;display:flex;align-items:center;justify-content:center}
+.gb-c__body{min-width:0;flex:1}
+.gb-c__meta{margin:0 0 4px;font-size:14px}
+.gb-c__author{font-weight:700}
+.gb-c__meta time{color:var(--muted);margin-left:8px;font-size:13px}
+.gb-c__text p{margin:0 0 8px}
+.gb-c__reply{margin:4px 0 0;font-size:13px}
+.gb-comments__list .children{margin-left:48px}
+@media(max-width:640px){.gb-comments__list .children{margin-left:20px}}
+
+/* ---------- Halaman narrow pola Medium (template page-narrow.php) ----------
+   Satu kolom baca 720px di tengah: breadcrumb, judul, subjudul,
+   gambar utama, isi, komentar, dan sidebar (turun ke bawah) sejajar
+   dalam kolom yang sama. Ruang kosong lega di kiri-kanan desktop. */
+.gb-container--narrow{max-width:768px}
+.gb-page--narrow .gb-page__head{padding:48px 0 24px}
+.gb-page--narrow .gb-page__title{font-size:42px;line-height:1.15;margin:0 0 14px}
+.gb-page--narrow .gb-page__subtitle{font-size:20px;line-height:1.6}
+.gb-page--narrow .gb-page__featured{margin:8px 0 40px}
+.gb-page--narrow .gb-article__layout{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}
+.gb-page--narrow .gb-article__layout .gb-sidebar{margin-top:72px}
+.gb-page--narrow .gb-toc-side{display:none!important}
+@media(min-width:1025px){
+  body.page-template-page-narrow .gb-toc-btn{display:flex!important}
+  body.page-template-page-narrow .gb-toc-overlay,
+  body.page-template-page-narrow .gb-toc-panel{display:block!important}
+}
+@media(max-width:640px){
+  .gb-container--narrow{padding-inline:20px}
+  .gb-page--narrow .gb-page__head{padding:32px 0 20px}
+  .gb-page--narrow .gb-page__title{font-size:34px}
+  .gb-page--narrow .gb-page__subtitle{font-size:17px}
+  .gb-page--narrow .gb-page__featured{margin-bottom:32px}
+  .gb-page--narrow .gb-article__layout .gb-sidebar{margin-top:56px}
+}
+
+/* ---------- Halaman Full Hero menyatu header (page-full-hero.php) ----------
+   Hero isi memakai alignfull bawaan tema selebar viewport dan menempel
+   langsung di bawah header; latar header disamakan warna atas hero
+   (#062733) tanpa garis pemisah, marquee dimatikan di header.php.
+   Sisa isi tetap kolom narrow. */
+body.page-template-page-full-hero .gb-header{background:#062733;border-bottom:0}
+.gb-page--full-hero .gb-article__layout{padding-top:0}
+.gb-page--full-hero .gb-article__content>*:first-child{margin-top:0}
+
+/* ---------- Kelas bawaan WordPress & blok ---------- */
+.sticky{position:relative}
+.sticky .gb-card__title::after{content:"";display:block;width:44px;height:3px;background:var(--yellow);margin-top:6px}
+.bypostauthor{border-left:3px solid var(--yellow);padding-left:12px}
+.gallery-caption{font-size:13px;line-height:1.5;color:var(--muted);margin-top:8px;text-align:center}
+.alignwide{max-width:calc(var(--container) - (var(--pad) * 2));margin-inline:auto}
+.alignfull{max-width:none;width:100vw;margin-inline:calc(50% - 50vw)}
+.gb-custom-header{line-height:0}
+.gb-custom-header__img{width:100%;height:auto;max-height:400px;object-fit:cover}
+.gb-callout,.is-style-garuda-callout{background:var(--chip);border-left:4px solid var(--yellow);padding:20px 24px;margin:0 0 1.2em}
+.gb-callout>:last-child{margin-bottom:0}
+.is-style-garuda-accent{border-left:4px solid var(--yellow);padding-left:20px;font-style:italic}
